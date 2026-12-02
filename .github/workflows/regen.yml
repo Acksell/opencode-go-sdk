@@ -163,7 +163,9 @@ jobs:
             echo "Mirrors upstream release [anomalyco/opencode ${upstream}](https://github.com/anomalyco/opencode/releases/tag/${upstream})."
             echo
             echo '```'
-            echo "go get $module@$tag"
+            # Go resolves the plain version to the sdk/-prefixed tag itself;
+            # `@sdk/vX.Y.Z` is rejected as an invalid version.
+            echo "go get $module@$upstream"
             echo '```'
           } >"$notes_file"
 

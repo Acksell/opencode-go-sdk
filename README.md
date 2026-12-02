@@ -20,18 +20,18 @@ go get github.com/acksell/opencode-go-sdk/sdk@latest      # opencode 1.x
 go get github.com/acksell/opencode-go-sdk/sdk/v2@latest   # opencode 2.x
 ```
 
-Both modules live in the `sdk/` subdirectory, so their tags are prefixed
-`sdk/`. SDK tags mirror the upstream release the SDK was generated from (for
+SDK versions mirror the upstream release the SDK was generated from (for
 1.x from `v1.17.x` onward): running opencode `1.17.18` or `2.4.3` means
 
 ```bash
-go get github.com/acksell/opencode-go-sdk/sdk@sdk/v1.17.18
-go get github.com/acksell/opencode-go-sdk/sdk/v2@sdk/v2.4.3
+go get github.com/acksell/opencode-go-sdk/sdk@v1.17.18
+go get github.com/acksell/opencode-go-sdk/sdk/v2@v2.4.3
 ```
 
-The version selector is always the full tag — `@sdk/v2.4.3`, not a bare
-`@v2.4.3`. The daily sync takes only the newest upstream release of each
-line, so a version published and superseded within the same day may have no
+Use the plain version after `@`. Both modules live in the `sdk/` subdirectory,
+so their git tags are prefixed `sdk/` (`sdk/v2.4.3`), but Go adds that prefix
+itself: `@sdk/v2.4.3` is rejected as an invalid version. The daily sync takes
+only the newest upstream release of each line, so a version published and superseded within the same day may have no
 tag — pin the closest lower one (the spec rarely changes between adjacent
 patches).
 
