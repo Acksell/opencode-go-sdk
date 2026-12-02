@@ -579,7 +579,7 @@ func (c *Client) ExperimentalSessionLog(
 	ctx context.Context,
 	request *v2.ExperimentalSessionLogRequest,
 	opts ...option.RequestOption,
-) (*core.Stream[v2.ExperimentalSessionLogResponse], error) {
+) (*core.Stream[v2.SessionLogItem], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -602,7 +602,7 @@ func (c *Client) ExperimentalSessionLog(
 		options.ToHeader(),
 	)
 	headers.Add("Accept", "text/event-stream")
-	streamer := internal.NewStreamer[v2.ExperimentalSessionLogResponse](c.caller)
+	streamer := internal.NewStreamer[v2.SessionLogItem](c.caller)
 	return streamer.Stream(
 		ctx,
 		&internal.StreamParams{

@@ -39,7 +39,7 @@ func (c *Client) Subscribe(
 	ctx context.Context,
 	request *v2.EventSubscribeRequest,
 	opts ...option.RequestOption,
-) (*core.Stream[v2.EventSubscribeResponse], error) {
+) (*core.Stream[v2.V2Event], error) {
 	options := core.NewRequestOptions(opts...)
 	baseURL := internal.ResolveBaseURL(
 		options.BaseURL,
@@ -59,7 +59,7 @@ func (c *Client) Subscribe(
 		options.ToHeader(),
 	)
 	headers.Add("Accept", "text/event-stream")
-	streamer := internal.NewStreamer[v2.EventSubscribeResponse](c.caller)
+	streamer := internal.NewStreamer[v2.V2Event](c.caller)
 	return streamer.Stream(
 		ctx,
 		&internal.StreamParams{

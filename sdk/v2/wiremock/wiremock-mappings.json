@@ -258,7 +258,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"info\": {\n      \"id\": \"id\",\n      \"parentID\": \"parentID\",\n      \"fork\": {\n        \"sessionID\": \"sessionID\",\n        \"boundary\": {\n          \"messageID\": \"messageID\",\n          \"type\": \"before\"\n        }\n      },\n      \"projectID\": \"projectID\",\n      \"agent\": \"agent\",\n      \"model\": {\n        \"id\": \"id\",\n        \"providerID\": \"providerID\"\n      },\n      \"cost\": 1.1,\n      \"tokens\": {\n        \"input\": 1.1,\n        \"output\": 1.1,\n        \"reasoning\": 1.1,\n        \"cache\": {\n          \"read\": 1.1,\n          \"write\": 1.1\n        }\n      },\n      \"outcome\": \"succeeded\",\n      \"time\": {\n        \"created\": 1.1,\n        \"updated\": 1.1\n      },\n      \"title\": \"title\",\n      \"subpath\": \"subpath\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"permissions\": [\n        {\n          \"action\": \"action\",\n          \"resource\": \"resource\",\n          \"effect\": \"allow\"\n        }\n      ],\n      \"revert\": {\n        \"messageID\": \"messageID\"\n      },\n      \"location\": {\n        \"directory\": \"directory\"\n      }\n    },\n    \"messages\": [\n      {\n        \"id\": \"id\",\n        \"time\": {\n          \"created\": 1.1\n        },\n        \"agent\": \"agent\",\n        \"type\": \"agent-switched\"\n      }\n    ]\n  }\n}",
+        "body": "{\n  \"data\": {\n    \"info\": {\n      \"id\": \"id\",\n      \"parentID\": \"parentID\",\n      \"fork\": {\n        \"sessionID\": \"sessionID\",\n        \"boundary\": {\n          \"messageID\": \"messageID\",\n          \"type\": \"before\"\n        }\n      },\n      \"projectID\": \"projectID\",\n      \"agent\": \"agent\",\n      \"model\": {\n        \"id\": \"id\",\n        \"providerID\": \"providerID\"\n      },\n      \"cost\": 1.1,\n      \"tokens\": {\n        \"input\": 1.1,\n        \"output\": 1.1,\n        \"reasoning\": 1.1,\n        \"cache\": {\n          \"read\": 1.1,\n          \"write\": 1.1\n        }\n      },\n      \"outcome\": \"succeeded\",\n      \"time\": {\n        \"created\": 1.1,\n        \"updated\": 1.1\n      },\n      \"title\": \"title\",\n      \"subpath\": \"subpath\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"permissions\": [\n        {\n          \"action\": \"action\",\n          \"resource\": \"resource\",\n          \"effect\": \"allow\"\n        }\n      ],\n      \"revert\": {\n        \"messageID\": \"messageID\"\n      },\n      \"location\": {\n        \"directory\": \"directory\"\n      }\n    },\n    \"messages\": [\n      {\n        \"id\": \"id\",\n        \"time\": {\n          \"created\": 1.1\n        },\n        \"type\": \"agent-switched\",\n        \"agent\": \"agent\"\n      }\n    ]\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -843,7 +843,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"time\": {\n        \"created\": 1.1\n      },\n      \"agent\": \"agent\",\n      \"previous\": \"previous\",\n      \"type\": \"agent-switched\"\n    }\n  ]\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"time\": {\n        \"created\": 1.1\n      },\n      \"type\": \"agent-switched\",\n      \"agent\": \"agent\",\n      \"previous\": \"previous\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1134,7 +1134,7 @@
       },
       "response": {
         "status": 200,
-        "body": "event: message\ndata: {\"id\":\"id\",\"event\":\"event\",\"data\":\"data\"}\n",
+        "body": "event: message\ndata: {\"id\":\"id\",\"created\":1.1,\"metadata\":{\"key\":\"value\"},\"durable\":{\"aggregateID\":\"aggregateID\",\"seq\":1,\"version\":1.1},\"location\":{\"directory\":\"directory\",\"workspaceID\":\"workspaceID\"},\"data\":{\"sessionID\":\"sessionID\",\"projectID\":\"projectID\",\"location\":{\"directory\":\"directory\",\"workspaceID\":\"workspaceID\"},\"subpath\":\"subpath\",\"parentID\":\"parentID\",\"slug\":\"slug\",\"title\":\"title\",\"agent\":\"agent\",\"model\":{\"id\":\"id\",\"providerID\":\"providerID\",\"variant\":\"variant\"},\"metadata\":{\"key\":\"value\"},\"permissions\":[{\"action\":\"action\",\"resource\":\"resource\",\"effect\":\"allow\"}],\"version\":\"version\"},\"type\":\"session.created\"}\n",
         "headers": {
           "Content-Type": "text/event-stream"
         }
@@ -1230,7 +1230,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"time\": {\n      \"created\": 1.1\n    },\n    \"agent\": \"agent\",\n    \"previous\": \"previous\",\n    \"type\": \"agent-switched\"\n  }\n}",
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"time\": {\n      \"created\": 1.1\n    },\n    \"type\": \"agent-switched\",\n    \"agent\": \"agent\",\n    \"previous\": \"previous\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1487,7 +1487,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"time\": {\n        \"created\": 1.1\n      },\n      \"agent\": \"agent\",\n      \"previous\": \"previous\",\n      \"type\": \"agent-switched\"\n    }\n  ],\n  \"cursor\": {\n    \"previous\": \"previous\",\n    \"next\": \"next\"\n  }\n}",
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"time\": {\n        \"created\": 1.1\n      },\n      \"type\": \"agent-switched\",\n      \"agent\": \"agent\",\n      \"previous\": \"previous\"\n    }\n  ],\n  \"cursor\": {\n    \"previous\": \"previous\",\n    \"next\": \"next\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2621,7 +2621,7 @@
       },
       "response": {
         "status": 200,
-        "body": "event: message\ndata: {\"id\":\"id\",\"event\":\"event\",\"data\":\"data\"}\n",
+        "body": "event: message\ndata: {\"id\":\"id\",\"created\":1.1,\"metadata\":{\"key\":\"value\"},\"location\":{\"directory\":\"directory\",\"workspaceID\":\"workspaceID\"},\"data\":{\"key\":\"value\"},\"type\":\"location.shutdown\"}\n",
         "headers": {
           "Content-Type": "text/event-stream"
         }

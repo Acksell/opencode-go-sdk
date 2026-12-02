@@ -2768,7 +2768,7 @@ client.Session.Generate(
 </dl>
 </details>
 
-<details><summary><code>client.Session.ExperimentalSessionLog(SessionID) -> v2.ExperimentalSessionLogResponse</code></summary>
+<details><summary><code>client.Session.ExperimentalSessionLog(SessionID) -> v2.SessionLogItem</code></summary>
 <dl>
 <dd>
 
@@ -6362,7 +6362,7 @@ client.Skill.List(
 </details>
 
 ## event
-<details><summary><code>client.Event.Subscribe() -> v2.EventSubscribeResponse</code></summary>
+<details><summary><code>client.Event.Subscribe() -> v2.V2Event</code></summary>
 <dl>
 <dd>
 
