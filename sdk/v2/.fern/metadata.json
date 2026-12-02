@@ -1,0 +1,14 @@
+{
+  "cliVersion": "5.27.5",
+  "generatorName": "fernapi/fern-go-sdk",
+  "generatorVersion": "1.41.4",
+  "generatorConfig": {
+    "module": {
+      "path": "github.com/acksell/opencode-go-sdk/sdk/v2"
+    },
+    "retryStatusCodes": "legacy"
+  },
+  "originGitCommit": "68861778a6ea6fb2db3eb60d5e3a7c0d5ff00b62",
+  "originGitCommitIsDirty": true,
+  "invokedBy": "manual"
+}
