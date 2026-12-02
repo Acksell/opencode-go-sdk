@@ -2,71 +2,104 @@ SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c
 .DEFAULT_GOAL := help
 
-# Which upstream ref to generate from. Defaults to the latest GitHub release
-# of anomalyco/opencode (the repo used to live at sst/opencode — that's stale);
-# the spec lives under packages/sdk/openapi.json at every ref. Override for
-# testing, e.g. `make regen OPENCODE_REF=dev`.
+# Which opencode major version to work on. opencode 1.x and 2.x have
+# different server APIs, so each major has its own spec, Fern API, trim
+# allow-list and Go module:
+#
+#   MAJOR=1   specs/opencode-v1.json → fern/apis/v1 → sdk/     (…/sdk)
+#   MAJOR=2   specs/opencode-v2.json → fern/apis/v2 → sdk/v2/  (…/sdk/v2)
+MAJOR ?= 1
+
+ifeq ($(MAJOR),1)
+SDK_DIR := sdk
+UPSTREAM_SPEC_PATH := packages/sdk/openapi.json
+else ifeq ($(MAJOR),2)
+SDK_DIR := sdk/v2
+UPSTREAM_SPEC_PATH := packages/protocol/openapi.json
+else
+$(error unsupported MAJOR=$(MAJOR); expected 1 or 2)
+endif
+
+SPEC := specs/opencode-v$(MAJOR).json
+FERN_API := v$(MAJOR)
+TRIMMED := fern/apis/$(FERN_API)/openapi/trimmed.json
+
+# Which upstream ref to generate from. Defaults to the newest published
+# release of anomalyco/opencode for MAJOR (the repo used to live at
+# sst/opencode — that's stale). Override for testing, e.g.
+# `make regen OPENCODE_REF=dev`.
 OPENCODE_REF ?= latest
 OPENCODE_REPO := anomalyco/opencode
+
+# Extra flags for `fern generate`, e.g. FERN_FLAGS=--local to run the
+# generator container in local Docker instead of on Fern's servers.
+FERN_FLAGS ?=
 
 # Alternative: pull from a locally-running opencode-serve instance.
 # Use `make pull-local` to switch over.
 OPENCODE_SERVER ?= http://127.0.0.1:4096
 
 .PHONY: regen
-regen: pull trim generate   ## (default-ish) pull upstream spec → trim → fern generate
+regen: pull trim generate   ## pull upstream spec → trim → fern generate (MAJOR=1|2)
 
 .PHONY: pull
-pull:   ## fetch opencode's OpenAPI at OPENCODE_REF (default: latest release)
+pull:   ## fetch opencode's OpenAPI at OPENCODE_REF (default: newest MAJOR release)
 	@ref="$(OPENCODE_REF)"; \
 	if [ "$$ref" = "latest" ]; then \
-	  auth="$${GITHUB_TOKEN:-$${GH_TOKEN:-}}"; \
-	  ref="$$(curl -fsSL $${auth:+-H "Authorization: Bearer $$auth"} \
-	    https://api.github.com/repos/$(OPENCODE_REPO)/releases/latest \
-	    | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')"; \
-	  echo "→ resolved latest release: $$ref"; \
+	  ref="$$(python3 scripts/resolve-upstream-release.py $(MAJOR))"; \
+	  echo "→ resolved newest v$(MAJOR) release: $$ref"; \
 	fi; \
-	url="https://raw.githubusercontent.com/$(OPENCODE_REPO)/$$ref/packages/sdk/openapi.json"; \
+	url="https://raw.githubusercontent.com/$(OPENCODE_REPO)/$$ref/$(UPSTREAM_SPEC_PATH)"; \
 	echo "→ fetching $$url"; \
-	curl -fsSL "$$url" >opencode-spec.json; \
-	echo "  wrote opencode-spec.json ($$(wc -c <opencode-spec.json) bytes)"
+	mkdir -p specs; \
+	curl -fsSL "$$url" >$(SPEC); \
+	echo "  wrote $(SPEC) ($$(wc -c <$(SPEC)) bytes)"
 
 .PHONY: pull-local
-pull-local:   ## fetch from a running opencode-serve (OPENCODE_SERVER, default :4096)
+pull-local:   ## fetch from a running opencode 1.x serve (OPENCODE_SERVER, default :4096)
+	@[ "$(MAJOR)" = 1 ] || { echo "pull-local only supports MAJOR=1 (opencode 2.x serves no /doc)"; exit 1; }
 	@echo "→ fetching $(OPENCODE_SERVER)/doc"
-	@curl -fsS "$(OPENCODE_SERVER)/doc" >opencode-spec.json
-	@echo "  wrote opencode-spec.json"
+	@curl -fsS "$(OPENCODE_SERVER)/doc" >$(SPEC)
+	@echo "  wrote $(SPEC)"
 
 .PHONY: trim
-trim:   ## filter opencode-spec.json to the allow-list → fern/openapi/trimmed.json
-	@mkdir -p fern/openapi
-	@python3 scripts/trim-opencode-spec.py opencode-spec.json >fern/openapi/trimmed.json
+trim:   ## filter the pulled spec to MAJOR's allow-list → fern/apis/vMAJOR/openapi/trimmed.json
+	@mkdir -p $(dir $(TRIMMED))
+	@python3 scripts/trim-opencode-spec.py --major $(MAJOR) $(SPEC) >$(TRIMMED)
 
+# sdk/v2 is a separate module nested inside sdk/. sdk/.fernignore keeps
+# Fern's v1 output step from deleting it; the guard fails loudly if that
+# ever stops working, rather than committing a deleted v2 SDK.
 .PHONY: generate
-generate:   ## run fern generate against the trimmed spec
-	@cd fern && fern generate --group local --force
+generate:   ## run fern generate for MAJOR's API into its SDK directory
+	@had_v2=0; [ -f sdk/v2/go.mod ] && had_v2=1; \
+	(cd fern && fern generate --api $(FERN_API) --group local --force $(FERN_FLAGS)); \
+	if [ "$$had_v2" = 1 ] && [ ! -f sdk/v2/go.mod ]; then \
+	  echo "error: generating $(FERN_API) deleted sdk/v2 — check sdk/.fernignore"; exit 1; \
+	fi
 
 .PHONY: check
-check:   ## validate the Fern config + trimmed spec without generating
+check:   ## validate the Fern config + trimmed specs without generating
 	@cd fern && fern check
 
-# The fern-generated tests under sdk/<tag>/<tag>_test exercise the SDK against
-# a WireMock server preloaded with stub mappings (both generated into
-# sdk/wiremock/). We boot that compose stack, point the tests at the
+# The fern-generated tests under <sdk>/<tag>/<tag>_test exercise the SDK
+# against a WireMock server preloaded with stub mappings (both generated into
+# <sdk>/wiremock/). We boot that compose stack, point the tests at the
 # dynamically-mapped host port via WIREMOCK_URL, and always tear it down.
-WIREMOCK_COMPOSE := $(CURDIR)/sdk/wiremock/docker-compose.test.yml
+# `go test ./...` in sdk/ skips sdk/v2, which is its own module.
+WIREMOCK_COMPOSE := $(CURDIR)/$(SDK_DIR)/wiremock/docker-compose.test.yml
 
 .PHONY: test
-test:   ## build + test the generated Go SDK (boots WireMock for the generated tests)
-	@cd sdk && go build ./...
+test:   ## build + test MAJOR's generated Go SDK (boots WireMock for the generated tests)
+	@cd $(SDK_DIR) && go build ./...
 	@trap 'docker compose -f $(WIREMOCK_COMPOSE) down' EXIT; \
 		docker compose -f $(WIREMOCK_COMPOSE) up -d --wait; \
 		port="$$(docker compose -f $(WIREMOCK_COMPOSE) port wiremock 8080 | sed 's/.*://')"; \
-		cd sdk && WIREMOCK_URL="http://127.0.0.1:$$port" go test ./...
+		cd $(SDK_DIR) && WIREMOCK_URL="http://127.0.0.1:$$port" go test ./...
 
 .PHONY: clean
-clean:   ## remove pulled spec + trimmed-spec intermediate
-	@rm -f opencode-spec.json fern/openapi/trimmed.json
+clean:   ## remove MAJOR's pulled spec + trimmed-spec intermediate
+	@rm -f $(SPEC) $(TRIMMED)
 
 .PHONY: help
 help:   ## list available targets

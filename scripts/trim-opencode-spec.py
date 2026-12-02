@@ -2,63 +2,150 @@
 """Trim opencode's OpenAPI spec down to the endpoints this SDK exposes.
 
 Reads opencode's full OpenAPI from stdin (or a file arg), drops every path
-not in the allow-list, transitively prunes unreferenced components/schemas,
-and writes the trimmed spec to stdout. Stats go to stderr.
+not in the allow-list for the given opencode major version, transitively
+prunes unreferenced components/schemas, and writes the trimmed spec to
+stdout. Stats go to stderr.
 
-Allow-list:
-  - Prefix rules (any path starting with /<prefix>): /agent, /auth, /permission,
-    /project, /provider, /question, /session
-  - Exact rules (only these specific routes): /config/providers, /global/event,
-    /global/health, /instance/dispose
+opencode 1.x and 2.x have different server APIs, so each major has its own
+allow-list in RULES below. Each allow-list has:
+  - prefix rules: a path matches if it equals the prefix or starts with
+    "<prefix>/". Whole subtrees, so routes opencode adds under a kept prefix
+    flow through automatically.
+  - exact rules: only that single route. Used where a prefix would over-match.
+  - deny rules: prefixes removed even when a prefix rule matched them.
 
-The prefix rules make this self-maintaining as opencode evolves:
-opencode adding new routes under a kept prefix automatically flows through;
-routes added under a dropped prefix get filtered out. No per-route allow-list
-that has to be hand-edited every regen.
+The prefix rules make this self-maintaining as opencode evolves: routes
+added under a kept prefix flow through; routes added under any other prefix
+are dropped. The allow-list only changes when a consumer needs a new area.
 
-As of opencode 1.15.x: 47 endpoints kept (Fern hobby tier cap: 50).
+Endpoint counts (Fern free tier cap: 200 endpoints):
+  - 1.x, as of opencode 1.19.x:  48 kept
+  - 2.x, as of opencode 2.4.x:  110 kept
 
 Usage:
-    python3 trim-opencode-spec.py <opencode-spec.json >trimmed-spec.json
-    curl http://127.0.0.1:4096/doc | python3 trim-opencode-spec.py >trimmed-spec.json
+    python3 trim-opencode-spec.py --major 1 <specs/opencode-v1.json >trimmed.json
+    python3 trim-opencode-spec.py --major 2 specs/opencode-v2.json >trimmed.json
 """
 
+import argparse
 import json
 import re
 import sys
 
 
-# First-path-segment prefixes. Matches a path if it equals "/<prefix>" or
-# starts with "/<prefix>/". Use prefixes for whole subtrees you want to
-# follow as opencode adds routes within them.
-PREFIX_RULES = (
-    "/agent",
-    "/auth",
-    "/permission",
-    "/project",
-    "/provider",
-    "/question",
-    "/session",
-)
+RULES = {
+    "1": {
+        "prefix": (
+            "/agent",
+            "/auth",
+            "/permission",
+            "/project",
+            "/provider",
+            "/question",
+            "/session",
+        ),
+        # /config/* would pull in /config GET/PATCH which we don't want;
+        # /global/* would pull in /global/upgrade, /global/dispose,
+        # /global/config which we don't want.
+        "exact": (
+            "/config/providers",
+            "/global/event",
+            "/global/health",
+            "/instance/dispose",
+        ),
+        "deny": (),
+    },
+    # opencode 2.x serves everything under /api. /api/experimental/* is
+    # documented as "may change without compatibility guarantees", so only
+    # its session subtree is kept: prompting returns once the message is
+    # queued, and waiting for the reply (/wait) or following the durable
+    # session log (/log) lives there.
+    "2": {
+        "prefix": (
+            "/api/agent",
+            "/api/command",
+            "/api/config",
+            "/api/credential",
+            "/api/event",
+            "/api/experimental/session",
+            "/api/form",
+            "/api/fs",
+            "/api/info",
+            "/api/integration",
+            "/api/location",
+            "/api/mcp",
+            "/api/model",
+            "/api/permission",
+            "/api/project",
+            "/api/provider",
+            "/api/reference",
+            "/api/session",
+            "/api/shell",
+            "/api/skill",
+            "/api/vcs",
+            "/api/websearch",
+            "/api/worktree",
+        ),
+        "exact": (),
+        # 2.x error bodies are Effect tagged unions keyed on "_tag". Fern
+        # merges every endpoint's body for a status code into one union and
+        # can't name a Go discriminant "_tag", so every 4xx/5xx JSON body is
+        # replaced by one shared ErrorBody (see collapse_error_bodies).
+        "collapse_error_bodies": True,
+        # /api/fs/read/* uses a literal "*" wildcard segment, which is not
+        # an OpenAPI path template and can't be expressed as an SDK method.
+        "deny": ("/api/fs/read",),
+    },
+    # Dropped in 2.x: /api/experimental/* (other than session),
+    # /api/pty/* (interactive terminals attach over a WebSocket),
+    # /api/plugin/* (plugin admin and GUI bundles), /api/rpc/* (untyped
+    # plugin RPC), /api/debug/*, /api/pair and /auth/connect (device pairing).
+}
 
-# Exact paths. Use these when a prefix would over-match (e.g. /config/* would
-# pull in /config GET/PATCH which we don't want; /global/* would pull in
-# /global/upgrade, /global/dispose, /global/config which we don't want).
-EXACT_RULES = frozenset((
-    "/config/providers",
-    "/global/event",
-    "/global/health",
-    "/instance/dispose",
-))
+
+def _matches(path: str, prefix: str) -> bool:
+    return path == prefix or path.startswith(prefix + "/")
 
 
-def keep_path(path: str) -> bool:
-    if path in EXACT_RULES:
+ERROR_BODY_SCHEMA = "ErrorBody"
+ERROR_BODY = {
+    "type": "object",
+    "description": "Error returned by the opencode server. `_tag` names the "
+                   "error (e.g. SessionNotFoundError); error-specific fields "
+                   "such as sessionID are kept as extra properties.",
+    "properties": {
+        "_tag": {"type": "string"},
+        "message": {"type": "string"},
+    },
+    "required": ["_tag", "message"],
+    "additionalProperties": True,
+}
+
+
+def collapse_error_bodies(paths: dict) -> int:
+    """Point every 4xx/5xx JSON response body at ERROR_BODY_SCHEMA.
+    Returns the number of responses rewritten."""
+    n = 0
+    for ops in paths.values():
+        for op in ops.values():
+            if not isinstance(op, dict):
+                continue
+            for code, resp in op.get("responses", {}).items():
+                if not str(code)[:1] in ("4", "5"):
+                    continue
+                body = resp.get("content", {}).get("application/json")
+                if body is not None:
+                    body["schema"] = {"$ref": f"#/components/schemas/{ERROR_BODY_SCHEMA}"}
+                    n += 1
+    return n
+
+
+def keep_path(path: str, rules: dict) -> bool:
+    if any(_matches(path, d) for d in rules["deny"]):
+        return False
+    if path in rules["exact"]:
         return True
-    for prefix in PREFIX_RULES:
-        if path == prefix or path.startswith(prefix + "/"):
-            return True
-    return False
+    return any(_matches(path, p) for p in rules["prefix"])
 
 
 _REF_RE = re.compile(r'"\$ref"\s*:\s*"#/components/schemas/([^"]+)"')
@@ -200,11 +287,22 @@ def _inject_discriminator(union: dict, schemas: dict) -> bool:
 
 
 def main():
-    src = open(sys.argv[1]) if len(sys.argv) >= 2 else sys.stdin
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--major", required=True, choices=sorted(RULES),
+                        help="opencode major version the spec belongs to")
+    parser.add_argument("spec", nargs="?", help="spec file (default: stdin)")
+    args = parser.parse_args()
+    rules = RULES[args.major]
+
+    src = open(args.spec) if args.spec else sys.stdin
     spec = json.load(src)
 
     paths_in = spec.get("paths", {})
-    kept_paths = {p: ops for p, ops in paths_in.items() if keep_path(p)}
+    kept_paths = {p: ops for p, ops in paths_in.items() if keep_path(p, rules)}
+    n_error_bodies = 0
+    if rules.get("collapse_error_bodies"):
+        n_error_bodies = collapse_error_bodies(kept_paths)
+        spec.setdefault("components", {}).setdefault("schemas", {})[ERROR_BODY_SCHEMA] = ERROR_BODY
 
     schemas_in = spec.get("components", {}).get("schemas", {})
     seed_refs = collect_refs(kept_paths)
@@ -256,6 +354,8 @@ def main():
     sys.stderr.write(f"endpoints kept:    {n_endpoints:>3} / {total_endpoints}\n")
     sys.stderr.write(f"schemas kept:      {len(kept_schemas):>3} / {len(schemas_in)}\n")
     sys.stderr.write(f"unions patched:    {n_unions_patched:>3} (discriminators injected on anyOf unions)\n")
+    if n_error_bodies:
+        sys.stderr.write(f"error bodies:      {n_error_bodies:>3} (4xx/5xx bodies replaced by {ERROR_BODY_SCHEMA})\n")
     sys.stderr.write(f"variants dropped:  {dropped_variants:>3} (e.g. SyncEvent* shared `type: sync`)\n")
 
 
