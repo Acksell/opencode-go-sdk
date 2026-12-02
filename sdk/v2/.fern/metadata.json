@@ -8,7 +8,8 @@
     },
     "retryStatusCodes": "legacy"
   },
-  "originGitCommit": "96dc40ed09a0f274d935d40317886b82aa27c27d",
-  "originGitCommitIsDirty": true,
-  "invokedBy": "manual"
+  "originGitCommit": "174cc413cee8ae247364c9fcdbd2af521a8caa8b",
+  "originGitCommitIsDirty": false,
+  "invokedBy": "ci",
+  "ciProvider": "github"
 }
