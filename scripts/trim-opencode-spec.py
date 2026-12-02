@@ -92,6 +92,11 @@ RULES = {
         # can't name a Go discriminant "_tag", so every 4xx/5xx JSON body is
         # replaced by one shared ErrorBody (see collapse_error_bodies).
         "collapse_error_bodies": True,
+        # 2.x describes each SSE frame as an {id, event, data} envelope with
+        # data as a JSON-encoded string, but Fern decodes each `data:` line
+        # as the response type itself. Type the stream as the event payload
+        # (see unwrap_sse_envelopes).
+        "unwrap_sse_envelopes": True,
         # /api/fs/read/* uses a literal "*" wildcard segment, which is not
         # an OpenAPI path template and can't be expressed as an SDK method.
         "deny": ("/api/fs/read",),
@@ -140,6 +145,32 @@ def collapse_error_bodies(paths: dict) -> int:
     return n
 
 
+def unwrap_sse_envelopes(paths: dict, schemas: dict) -> int:
+    """Replace every text/event-stream schema shaped {id?, event, data} with
+    the schema of its data field. When data is a JSON-encoded string
+    (type: string + contentSchema), use the contentSchema it points at, since
+    that is what each SSE `data:` line actually carries.
+    Returns the number of streams rewritten."""
+    n = 0
+    for ops in paths.values():
+        for op in ops.values():
+            if not isinstance(op, dict):
+                continue
+            for resp in op.get("responses", {}).values():
+                body = resp.get("content", {}).get("text/event-stream")
+                if body is None:
+                    continue
+                schema = body.get("schema", {})
+                data = schema.get("properties", {}).get("data")
+                if not data or "event" not in schema.get("properties", {}):
+                    continue
+                ref = data.get("$ref", "")
+                target = schemas.get(ref.split("/")[-1], {}) if ref.startswith("#/components/schemas/") else data
+                body["schema"] = target.get("contentSchema", data)
+                n += 1
+    return n
+
+
 def keep_path(path: str, rules: dict) -> bool:
     if any(_matches(path, d) for d in rules["deny"]):
         return False
@@ -179,7 +210,12 @@ def transitive_schemas(schemas: dict, seed: set) -> set:
 # from any anyOf they appear in lets us put a real discriminator on the
 # remaining variants (otherwise OpenAPI's "each variant must have a unique
 # discriminator value" rule is violated by the duplicated "sync" type).
-DROP_VARIANT_PREFIXES = ("SyncEvent",)
+#
+# V2Event.rpc (opencode 2.x) is the one event variant without a fixed `type`
+# (it matches "rpc.*" by pattern); it carries plugin RPC traffic, whose
+# endpoints the SDK drops anyway, and it would block the 2.x event
+# discriminator.
+DROP_VARIANT_PREFIXES = ("SyncEvent", "V2Event.rpc")
 
 # Discriminator candidates Fern can dispatch on. We try each field name in
 # order on every anyOf variant; the first field for which all variants have a
@@ -220,6 +256,11 @@ def transform_anyof_unions(schemas: dict) -> tuple[int, int]:
                 # 1b) Dedupe by $ref — opencode's spec lists some refs twice
                 # under the same anyOf, which would also collide on
                 # discriminator uniqueness.
+                # 0) Flatten variants that are themselves pure anyOf unions
+                # (2.x SessionLogItem = anyOf[Session.Event.Durable, ...],
+                # where Session.Event.Durable is another anyOf), so the
+                # discriminator can see every concrete variant.
+                node["anyOf"] = _flatten_variants(node["anyOf"], schemas)
                 before = len(node["anyOf"])
                 seen_refs = set()
                 pruned = []
@@ -250,6 +291,21 @@ def transform_anyof_unions(schemas: dict) -> tuple[int, int]:
 
     walk(schemas)
     return dropped, patched
+
+
+def _flatten_variants(variants: list, schemas: dict, depth: int = 0) -> list:
+    out = []
+    for v in variants:
+        ref = v.get("$ref", "") if isinstance(v, dict) else ""
+        target = schemas.get(ref.split("/")[-1]) if ref.startswith("#/components/schemas/") else None
+        # A nested union may already carry a discriminator injected earlier
+        # in the walk; it's still just a union of its variants.
+        if depth < 5 and isinstance(target, dict) and "anyOf" in target \
+                and set(target) <= {"anyOf", "discriminator", "description"}:
+            out.extend(_flatten_variants(target["anyOf"], schemas, depth + 1))
+        else:
+            out.append(v)
+    return out
 
 
 def _ref_matches_drop_prefix(variant: dict) -> bool:
@@ -303,6 +359,9 @@ def main():
     if rules.get("collapse_error_bodies"):
         n_error_bodies = collapse_error_bodies(kept_paths)
         spec.setdefault("components", {}).setdefault("schemas", {})[ERROR_BODY_SCHEMA] = ERROR_BODY
+    n_sse = 0
+    if rules.get("unwrap_sse_envelopes"):
+        n_sse = unwrap_sse_envelopes(kept_paths, spec.get("components", {}).get("schemas", {}))
 
     schemas_in = spec.get("components", {}).get("schemas", {})
     seed_refs = collect_refs(kept_paths)
@@ -354,6 +413,8 @@ def main():
     sys.stderr.write(f"endpoints kept:    {n_endpoints:>3} / {total_endpoints}\n")
     sys.stderr.write(f"schemas kept:      {len(kept_schemas):>3} / {len(schemas_in)}\n")
     sys.stderr.write(f"unions patched:    {n_unions_patched:>3} (discriminators injected on anyOf unions)\n")
+    if n_sse:
+        sys.stderr.write(f"sse streams:       {n_sse:>3} (envelope unwrapped to the event payload)\n")
     if n_error_bodies:
         sys.stderr.write(f"error bodies:      {n_error_bodies:>3} (4xx/5xx bodies replaced by {ERROR_BODY_SCHEMA})\n")
     sys.stderr.write(f"variants dropped:  {dropped_variants:>3} (e.g. SyncEvent* shared `type: sync`)\n")

@@ -162,11 +162,17 @@ in the JSON, just not as typed fields.
      Used where a prefix would over-match (e.g. `/config/*` would pull in
      `/config` GET/PATCH which we don't want).
    - **Deny rules**: prefixes dropped even when a prefix rule matched them.
-3. For 2.x, replaces every 4xx/5xx JSON body with the shared `ErrorBody`.
+3. For 2.x, replaces every 4xx/5xx JSON body with the shared `ErrorBody`,
+   and types each SSE stream (`/api/event`, the session log) as its event
+   payload. The 2.x spec describes each frame as an `{id, event, data}`
+   envelope with `data` as a JSON string, but the server sends the event
+   object itself as each `data:` line, which is what Fern decodes.
 4. Transitively walks `$ref` chains through `components/schemas`, keeping
    only schemas reachable from the kept paths.
 5. Injects discriminators on `anyOf` unions where every variant pins a
-   `type`/`role`/`status` value, so Fern generates correct union decoding.
+   `type`/`role`/`status` value (flattening unions nested inside unions),
+   so Fern generates correct union decoding. Event types the SDK doesn't
+   know yet decode to an empty value instead of failing the stream.
 6. Writes the trimmed spec to stdout. Stats (kept / dropped counts) go to
    stderr.
 

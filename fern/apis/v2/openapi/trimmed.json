@@ -3607,30 +3607,7 @@
             "content": {
               "text/event-stream": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "event": {
-                      "type": "string"
-                    },
-                    "data": {
-                      "$ref": "#/components/schemas/SessionLogItemEncoded"
-                    }
-                  },
-                  "required": [
-                    "event",
-                    "data"
-                  ],
-                  "additionalProperties": false
+                  "$ref": "#/components/schemas/SessionLogItem"
                 },
                 "x-effect-stream": {
                   "encoding": "sse",
@@ -8453,30 +8430,7 @@
             "content": {
               "text/event-stream": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "id": {
-                      "anyOf": [
-                        {
-                          "type": "string"
-                        },
-                        {
-                          "type": "null"
-                        }
-                      ]
-                    },
-                    "event": {
-                      "type": "string"
-                    },
-                    "data": {
-                      "$ref": "#/components/schemas/V2EventEncoded"
-                    }
-                  },
-                  "required": [
-                    "event",
-                    "data"
-                  ],
-                  "additionalProperties": false
+                  "$ref": "#/components/schemas/V2Event"
                 },
                 "x-effect-stream": {
                   "encoding": "sse",
@@ -16891,207 +16845,6 @@
         ],
         "additionalProperties": false
       },
-      "Session.Event.Durable": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/session.created"
-          },
-          {
-            "$ref": "#/components/schemas/session.agent.selected"
-          },
-          {
-            "$ref": "#/components/schemas/session.model.selected"
-          },
-          {
-            "$ref": "#/components/schemas/session.moved"
-          },
-          {
-            "$ref": "#/components/schemas/session.renamed"
-          },
-          {
-            "$ref": "#/components/schemas/session.metadata.updated"
-          },
-          {
-            "$ref": "#/components/schemas/session.permissions"
-          },
-          {
-            "$ref": "#/components/schemas/session.viewed"
-          },
-          {
-            "$ref": "#/components/schemas/session.archived"
-          },
-          {
-            "$ref": "#/components/schemas/session.unarchived"
-          },
-          {
-            "$ref": "#/components/schemas/session.deleted"
-          },
-          {
-            "$ref": "#/components/schemas/session.forked"
-          },
-          {
-            "$ref": "#/components/schemas/session.inbox.delivered"
-          },
-          {
-            "$ref": "#/components/schemas/session.inbox.enqueued"
-          },
-          {
-            "$ref": "#/components/schemas/session.inbox.cancelled"
-          },
-          {
-            "$ref": "#/components/schemas/session.inbox.delivery.changed"
-          },
-          {
-            "$ref": "#/components/schemas/session.execution.started"
-          },
-          {
-            "$ref": "#/components/schemas/session.execution.succeeded"
-          },
-          {
-            "$ref": "#/components/schemas/session.execution.failed"
-          },
-          {
-            "$ref": "#/components/schemas/session.execution.interrupted"
-          },
-          {
-            "$ref": "#/components/schemas/session.instructions.updated"
-          },
-          {
-            "$ref": "#/components/schemas/session.synthetic"
-          },
-          {
-            "$ref": "#/components/schemas/session.skill.activated"
-          },
-          {
-            "$ref": "#/components/schemas/session.shell.started"
-          },
-          {
-            "$ref": "#/components/schemas/session.shell.ended"
-          },
-          {
-            "$ref": "#/components/schemas/session.step.started"
-          },
-          {
-            "$ref": "#/components/schemas/session.step.first-token"
-          },
-          {
-            "$ref": "#/components/schemas/session.step.streamed"
-          },
-          {
-            "$ref": "#/components/schemas/session.step.ended"
-          },
-          {
-            "$ref": "#/components/schemas/session.step.failed"
-          },
-          {
-            "$ref": "#/components/schemas/session.text.started"
-          },
-          {
-            "$ref": "#/components/schemas/session.text.ended"
-          },
-          {
-            "$ref": "#/components/schemas/session.reasoning.started"
-          },
-          {
-            "$ref": "#/components/schemas/session.reasoning.ended"
-          },
-          {
-            "$ref": "#/components/schemas/session.tool.input.started"
-          },
-          {
-            "$ref": "#/components/schemas/session.tool.input.ended"
-          },
-          {
-            "$ref": "#/components/schemas/session.tool.called"
-          },
-          {
-            "$ref": "#/components/schemas/session.tool.success"
-          },
-          {
-            "$ref": "#/components/schemas/session.tool.failed"
-          },
-          {
-            "$ref": "#/components/schemas/session.retry.scheduled"
-          },
-          {
-            "$ref": "#/components/schemas/session.compaction.started"
-          },
-          {
-            "$ref": "#/components/schemas/session.compaction.ended"
-          },
-          {
-            "$ref": "#/components/schemas/session.compaction.failed"
-          },
-          {
-            "$ref": "#/components/schemas/session.revert.staged"
-          },
-          {
-            "$ref": "#/components/schemas/session.revert.cleared"
-          },
-          {
-            "$ref": "#/components/schemas/session.revert.committed"
-          },
-          {
-            "$ref": "#/components/schemas/session.usage.recorded"
-          },
-          {
-            "$ref": "#/components/schemas/session.message.content.updated"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "type",
-          "mapping": {
-            "session.created": "#/components/schemas/session.created",
-            "session.agent.selected": "#/components/schemas/session.agent.selected",
-            "session.model.selected": "#/components/schemas/session.model.selected",
-            "session.moved": "#/components/schemas/session.moved",
-            "session.renamed": "#/components/schemas/session.renamed",
-            "session.metadata.updated": "#/components/schemas/session.metadata.updated",
-            "session.permissions": "#/components/schemas/session.permissions",
-            "session.viewed": "#/components/schemas/session.viewed",
-            "session.archived": "#/components/schemas/session.archived",
-            "session.unarchived": "#/components/schemas/session.unarchived",
-            "session.deleted": "#/components/schemas/session.deleted",
-            "session.forked": "#/components/schemas/session.forked",
-            "session.inbox.delivered": "#/components/schemas/session.inbox.delivered",
-            "session.inbox.enqueued": "#/components/schemas/session.inbox.enqueued",
-            "session.inbox.cancelled": "#/components/schemas/session.inbox.cancelled",
-            "session.inbox.delivery.changed": "#/components/schemas/session.inbox.delivery.changed",
-            "session.execution.started": "#/components/schemas/session.execution.started",
-            "session.execution.succeeded": "#/components/schemas/session.execution.succeeded",
-            "session.execution.failed": "#/components/schemas/session.execution.failed",
-            "session.execution.interrupted": "#/components/schemas/session.execution.interrupted",
-            "session.instructions.updated": "#/components/schemas/session.instructions.updated",
-            "session.synthetic": "#/components/schemas/session.synthetic",
-            "session.skill.activated": "#/components/schemas/session.skill.activated",
-            "session.shell.started": "#/components/schemas/session.shell.started",
-            "session.shell.ended": "#/components/schemas/session.shell.ended",
-            "session.step.started": "#/components/schemas/session.step.started",
-            "session.step.first-token": "#/components/schemas/session.step.first-token",
-            "session.step.streamed": "#/components/schemas/session.step.streamed",
-            "session.step.ended": "#/components/schemas/session.step.ended",
-            "session.step.failed": "#/components/schemas/session.step.failed",
-            "session.text.started": "#/components/schemas/session.text.started",
-            "session.text.ended": "#/components/schemas/session.text.ended",
-            "session.reasoning.started": "#/components/schemas/session.reasoning.started",
-            "session.reasoning.ended": "#/components/schemas/session.reasoning.ended",
-            "session.tool.input.started": "#/components/schemas/session.tool.input.started",
-            "session.tool.input.ended": "#/components/schemas/session.tool.input.ended",
-            "session.tool.called": "#/components/schemas/session.tool.called",
-            "session.tool.success": "#/components/schemas/session.tool.success",
-            "session.tool.failed": "#/components/schemas/session.tool.failed",
-            "session.retry.scheduled": "#/components/schemas/session.retry.scheduled",
-            "session.compaction.started": "#/components/schemas/session.compaction.started",
-            "session.compaction.ended": "#/components/schemas/session.compaction.ended",
-            "session.compaction.failed": "#/components/schemas/session.compaction.failed",
-            "session.revert.staged": "#/components/schemas/session.revert.staged",
-            "session.revert.cleared": "#/components/schemas/session.revert.cleared",
-            "session.revert.committed": "#/components/schemas/session.revert.committed",
-            "session.usage.recorded": "#/components/schemas/session.usage.recorded",
-            "session.message.content.updated": "#/components/schemas/session.message.content.updated"
-          }
-        }
-      },
       "Session.ForkBoundary": {
         "anyOf": [
           {
@@ -17984,27 +17737,6 @@
           }
         }
       },
-      "Session.Message.Compaction": {
-        "anyOf": [
-          {
-            "$ref": "#/components/schemas/Session.Message.Compaction.Running"
-          },
-          {
-            "$ref": "#/components/schemas/Session.Message.Compaction.Completed"
-          },
-          {
-            "$ref": "#/components/schemas/Session.Message.Compaction.Failed"
-          }
-        ],
-        "discriminator": {
-          "propertyName": "status",
-          "mapping": {
-            "running": "#/components/schemas/Session.Message.Compaction.Running",
-            "completed": "#/components/schemas/Session.Message.Compaction.Completed",
-            "failed": "#/components/schemas/Session.Message.Compaction.Failed"
-          }
-        }
-      },
       "Session.Message.Compaction.Completed": {
         "type": "object",
         "properties": {
@@ -18266,7 +17998,13 @@
             "$ref": "#/components/schemas/Session.Message.Assistant"
           },
           {
-            "$ref": "#/components/schemas/Session.Message.Compaction"
+            "$ref": "#/components/schemas/Session.Message.Compaction.Running"
+          },
+          {
+            "$ref": "#/components/schemas/Session.Message.Compaction.Completed"
+          },
+          {
+            "$ref": "#/components/schemas/Session.Message.Compaction.Failed"
           },
           {
             "$ref": "#/components/schemas/Session.Message.Idle"
@@ -18915,18 +18653,206 @@
       "SessionLogItem": {
         "anyOf": [
           {
-            "$ref": "#/components/schemas/Session.Event.Durable"
+            "$ref": "#/components/schemas/session.created"
+          },
+          {
+            "$ref": "#/components/schemas/session.agent.selected"
+          },
+          {
+            "$ref": "#/components/schemas/session.model.selected"
+          },
+          {
+            "$ref": "#/components/schemas/session.moved"
+          },
+          {
+            "$ref": "#/components/schemas/session.renamed"
+          },
+          {
+            "$ref": "#/components/schemas/session.metadata.updated"
+          },
+          {
+            "$ref": "#/components/schemas/session.permissions"
+          },
+          {
+            "$ref": "#/components/schemas/session.viewed"
+          },
+          {
+            "$ref": "#/components/schemas/session.archived"
+          },
+          {
+            "$ref": "#/components/schemas/session.unarchived"
+          },
+          {
+            "$ref": "#/components/schemas/session.deleted"
+          },
+          {
+            "$ref": "#/components/schemas/session.forked"
+          },
+          {
+            "$ref": "#/components/schemas/session.inbox.delivered"
+          },
+          {
+            "$ref": "#/components/schemas/session.inbox.enqueued"
+          },
+          {
+            "$ref": "#/components/schemas/session.inbox.cancelled"
+          },
+          {
+            "$ref": "#/components/schemas/session.inbox.delivery.changed"
+          },
+          {
+            "$ref": "#/components/schemas/session.execution.started"
+          },
+          {
+            "$ref": "#/components/schemas/session.execution.succeeded"
+          },
+          {
+            "$ref": "#/components/schemas/session.execution.failed"
+          },
+          {
+            "$ref": "#/components/schemas/session.execution.interrupted"
+          },
+          {
+            "$ref": "#/components/schemas/session.instructions.updated"
+          },
+          {
+            "$ref": "#/components/schemas/session.synthetic"
+          },
+          {
+            "$ref": "#/components/schemas/session.skill.activated"
+          },
+          {
+            "$ref": "#/components/schemas/session.shell.started"
+          },
+          {
+            "$ref": "#/components/schemas/session.shell.ended"
+          },
+          {
+            "$ref": "#/components/schemas/session.step.started"
+          },
+          {
+            "$ref": "#/components/schemas/session.step.first-token"
+          },
+          {
+            "$ref": "#/components/schemas/session.step.streamed"
+          },
+          {
+            "$ref": "#/components/schemas/session.step.ended"
+          },
+          {
+            "$ref": "#/components/schemas/session.step.failed"
+          },
+          {
+            "$ref": "#/components/schemas/session.text.started"
+          },
+          {
+            "$ref": "#/components/schemas/session.text.ended"
+          },
+          {
+            "$ref": "#/components/schemas/session.reasoning.started"
+          },
+          {
+            "$ref": "#/components/schemas/session.reasoning.ended"
+          },
+          {
+            "$ref": "#/components/schemas/session.tool.input.started"
+          },
+          {
+            "$ref": "#/components/schemas/session.tool.input.ended"
+          },
+          {
+            "$ref": "#/components/schemas/session.tool.called"
+          },
+          {
+            "$ref": "#/components/schemas/session.tool.success"
+          },
+          {
+            "$ref": "#/components/schemas/session.tool.failed"
+          },
+          {
+            "$ref": "#/components/schemas/session.retry.scheduled"
+          },
+          {
+            "$ref": "#/components/schemas/session.compaction.started"
+          },
+          {
+            "$ref": "#/components/schemas/session.compaction.ended"
+          },
+          {
+            "$ref": "#/components/schemas/session.compaction.failed"
+          },
+          {
+            "$ref": "#/components/schemas/session.revert.staged"
+          },
+          {
+            "$ref": "#/components/schemas/session.revert.cleared"
+          },
+          {
+            "$ref": "#/components/schemas/session.revert.committed"
+          },
+          {
+            "$ref": "#/components/schemas/session.usage.recorded"
+          },
+          {
+            "$ref": "#/components/schemas/session.message.content.updated"
           },
           {
             "$ref": "#/components/schemas/EventLog.Synced"
           }
-        ]
-      },
-      "SessionLogItemEncoded": {
-        "type": "string",
-        "contentMediaType": "application/json",
-        "contentSchema": {
-          "$ref": "#/components/schemas/SessionLogItem"
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "session.created": "#/components/schemas/session.created",
+            "session.agent.selected": "#/components/schemas/session.agent.selected",
+            "session.model.selected": "#/components/schemas/session.model.selected",
+            "session.moved": "#/components/schemas/session.moved",
+            "session.renamed": "#/components/schemas/session.renamed",
+            "session.metadata.updated": "#/components/schemas/session.metadata.updated",
+            "session.permissions": "#/components/schemas/session.permissions",
+            "session.viewed": "#/components/schemas/session.viewed",
+            "session.archived": "#/components/schemas/session.archived",
+            "session.unarchived": "#/components/schemas/session.unarchived",
+            "session.deleted": "#/components/schemas/session.deleted",
+            "session.forked": "#/components/schemas/session.forked",
+            "session.inbox.delivered": "#/components/schemas/session.inbox.delivered",
+            "session.inbox.enqueued": "#/components/schemas/session.inbox.enqueued",
+            "session.inbox.cancelled": "#/components/schemas/session.inbox.cancelled",
+            "session.inbox.delivery.changed": "#/components/schemas/session.inbox.delivery.changed",
+            "session.execution.started": "#/components/schemas/session.execution.started",
+            "session.execution.succeeded": "#/components/schemas/session.execution.succeeded",
+            "session.execution.failed": "#/components/schemas/session.execution.failed",
+            "session.execution.interrupted": "#/components/schemas/session.execution.interrupted",
+            "session.instructions.updated": "#/components/schemas/session.instructions.updated",
+            "session.synthetic": "#/components/schemas/session.synthetic",
+            "session.skill.activated": "#/components/schemas/session.skill.activated",
+            "session.shell.started": "#/components/schemas/session.shell.started",
+            "session.shell.ended": "#/components/schemas/session.shell.ended",
+            "session.step.started": "#/components/schemas/session.step.started",
+            "session.step.first-token": "#/components/schemas/session.step.first-token",
+            "session.step.streamed": "#/components/schemas/session.step.streamed",
+            "session.step.ended": "#/components/schemas/session.step.ended",
+            "session.step.failed": "#/components/schemas/session.step.failed",
+            "session.text.started": "#/components/schemas/session.text.started",
+            "session.text.ended": "#/components/schemas/session.text.ended",
+            "session.reasoning.started": "#/components/schemas/session.reasoning.started",
+            "session.reasoning.ended": "#/components/schemas/session.reasoning.ended",
+            "session.tool.input.started": "#/components/schemas/session.tool.input.started",
+            "session.tool.input.ended": "#/components/schemas/session.tool.input.ended",
+            "session.tool.called": "#/components/schemas/session.tool.called",
+            "session.tool.success": "#/components/schemas/session.tool.success",
+            "session.tool.failed": "#/components/schemas/session.tool.failed",
+            "session.retry.scheduled": "#/components/schemas/session.retry.scheduled",
+            "session.compaction.started": "#/components/schemas/session.compaction.started",
+            "session.compaction.ended": "#/components/schemas/session.compaction.ended",
+            "session.compaction.failed": "#/components/schemas/session.compaction.failed",
+            "session.revert.staged": "#/components/schemas/session.revert.staged",
+            "session.revert.cleared": "#/components/schemas/session.revert.cleared",
+            "session.revert.committed": "#/components/schemas/session.revert.committed",
+            "session.usage.recorded": "#/components/schemas/session.usage.recorded",
+            "session.message.content.updated": "#/components/schemas/session.message.content.updated",
+            "log.synced": "#/components/schemas/EventLog.Synced"
+          }
         }
       },
       "SessionMessagesResponse": {
@@ -20002,51 +19928,118 @@
             "$ref": "#/components/schemas/experimental.space.deleted"
           },
           {
-            "$ref": "#/components/schemas/V2Event.rpc"
-          },
-          {
             "$ref": "#/components/schemas/V2Event.server.connected"
           }
-        ]
-      },
-      "V2Event.rpc": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "$ref": "#/components/schemas/Event.ID"
-          },
-          "created": {
-            "type": "number"
-          },
-          "metadata": {
-            "anyOf": [
-              {
-                "type": "object"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "type": {
-            "type": "string",
-            "pattern": "^rpc\\.[\\s\\S]*?$"
-          },
-          "location": {
-            "$ref": "#/components/schemas/Location.PublicRef"
-          },
-          "data": {
-            "type": "object"
-          }
-        },
-        "required": [
-          "id",
-          "created",
-          "type",
-          "location",
-          "data"
         ],
-        "additionalProperties": false
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "location.shutdown": "#/components/schemas/location.shutdown",
+            "models-dev.refreshed": "#/components/schemas/models-dev.refreshed",
+            "credential.updated": "#/components/schemas/credential.updated",
+            "credential.switched": "#/components/schemas/credential.switched",
+            "integration.updated": "#/components/schemas/integration.updated",
+            "provider.updated": "#/components/schemas/provider.updated",
+            "model.updated": "#/components/schemas/model.updated",
+            "agent.updated": "#/components/schemas/agent.updated",
+            "session.created": "#/components/schemas/session.created",
+            "session.agent.selected": "#/components/schemas/session.agent.selected",
+            "session.model.selected": "#/components/schemas/session.model.selected",
+            "session.moved": "#/components/schemas/session.moved",
+            "session.renamed": "#/components/schemas/session.renamed",
+            "session.metadata.updated": "#/components/schemas/session.metadata.updated",
+            "session.permissions": "#/components/schemas/session.permissions",
+            "session.viewed": "#/components/schemas/session.viewed",
+            "session.archived": "#/components/schemas/session.archived",
+            "session.unarchived": "#/components/schemas/session.unarchived",
+            "session.usage.updated": "#/components/schemas/session.usage.updated",
+            "session.deleted": "#/components/schemas/session.deleted",
+            "session.forked": "#/components/schemas/session.forked",
+            "session.inbox.delivered": "#/components/schemas/session.inbox.delivered",
+            "session.inbox.enqueued": "#/components/schemas/session.inbox.enqueued",
+            "session.inbox.cancelled": "#/components/schemas/session.inbox.cancelled",
+            "session.inbox.delivery.changed": "#/components/schemas/session.inbox.delivery.changed",
+            "session.execution.started": "#/components/schemas/session.execution.started",
+            "session.execution.succeeded": "#/components/schemas/session.execution.succeeded",
+            "session.execution.failed": "#/components/schemas/session.execution.failed",
+            "session.execution.interrupted": "#/components/schemas/session.execution.interrupted",
+            "session.instructions.updated": "#/components/schemas/session.instructions.updated",
+            "session.synthetic": "#/components/schemas/session.synthetic",
+            "session.skill.activated": "#/components/schemas/session.skill.activated",
+            "session.shell.started": "#/components/schemas/session.shell.started",
+            "session.shell.ended": "#/components/schemas/session.shell.ended",
+            "session.step.started": "#/components/schemas/session.step.started",
+            "session.step.first-token": "#/components/schemas/session.step.first-token",
+            "session.step.streamed": "#/components/schemas/session.step.streamed",
+            "session.step.ended": "#/components/schemas/session.step.ended",
+            "session.step.failed": "#/components/schemas/session.step.failed",
+            "session.text.started": "#/components/schemas/session.text.started",
+            "session.text.delta": "#/components/schemas/session.text.delta",
+            "session.text.ended": "#/components/schemas/session.text.ended",
+            "session.reasoning.started": "#/components/schemas/session.reasoning.started",
+            "session.reasoning.delta": "#/components/schemas/session.reasoning.delta",
+            "session.reasoning.ended": "#/components/schemas/session.reasoning.ended",
+            "session.tool.input.started": "#/components/schemas/session.tool.input.started",
+            "session.tool.input.delta": "#/components/schemas/session.tool.input.delta",
+            "session.tool.input.ended": "#/components/schemas/session.tool.input.ended",
+            "session.tool.called": "#/components/schemas/session.tool.called",
+            "session.tool.progress": "#/components/schemas/session.tool.progress",
+            "session.tool.success": "#/components/schemas/session.tool.success",
+            "session.tool.failed": "#/components/schemas/session.tool.failed",
+            "session.retry.scheduled": "#/components/schemas/session.retry.scheduled",
+            "session.compaction.started": "#/components/schemas/session.compaction.started",
+            "session.compaction.delta": "#/components/schemas/session.compaction.delta",
+            "session.compaction.ended": "#/components/schemas/session.compaction.ended",
+            "session.compaction.failed": "#/components/schemas/session.compaction.failed",
+            "session.revert.staged": "#/components/schemas/session.revert.staged",
+            "session.revert.cleared": "#/components/schemas/session.revert.cleared",
+            "session.revert.committed": "#/components/schemas/session.revert.committed",
+            "filesystem.changed": "#/components/schemas/filesystem.changed",
+            "reference.updated": "#/components/schemas/reference.updated",
+            "permission.asked": "#/components/schemas/permission.asked",
+            "permission.replied": "#/components/schemas/permission.replied",
+            "plugin.updated": "#/components/schemas/plugin.updated",
+            "project.updated": "#/components/schemas/project.updated",
+            "worktree.updated": "#/components/schemas/worktree.updated",
+            "worktree.resolved": "#/components/schemas/worktree.resolved",
+            "command.updated": "#/components/schemas/command.updated",
+            "config.updated": "#/components/schemas/config.updated",
+            "skill.updated": "#/components/schemas/skill.updated",
+            "pty.created": "#/components/schemas/pty.created",
+            "pty.updated": "#/components/schemas/pty.updated",
+            "pty.exited": "#/components/schemas/pty.exited",
+            "pty.deleted": "#/components/schemas/pty.deleted",
+            "persistent-pty.added": "#/components/schemas/persistent-pty.added",
+            "persistent-pty.removed": "#/components/schemas/persistent-pty.removed",
+            "persistent-pty.updated": "#/components/schemas/persistent-pty.updated",
+            "shell.created": "#/components/schemas/shell.created",
+            "shell.exited": "#/components/schemas/shell.exited",
+            "shell.deleted": "#/components/schemas/shell.deleted",
+            "experimental.job.updated": "#/components/schemas/experimental.job.updated",
+            "form.created": "#/components/schemas/form.created",
+            "form.replied": "#/components/schemas/form.replied",
+            "form.cancelled": "#/components/schemas/form.cancelled",
+            "websearch.updated": "#/components/schemas/websearch.updated",
+            "experimental.push.updated": "#/components/schemas/experimental.push.updated",
+            "artifact.updated": "#/components/schemas/artifact.updated",
+            "session.status": "#/components/schemas/SessionStatusUpdated",
+            "session.idle": "#/components/schemas/session.idle",
+            "tui.prompt.append": "#/components/schemas/tui.prompt.append",
+            "tui.command.execute": "#/components/schemas/tui.command.execute",
+            "tui.toast.show": "#/components/schemas/tui.toast.show",
+            "tui.session.select": "#/components/schemas/tui.session.select",
+            "installation.updated": "#/components/schemas/installation.updated",
+            "installation.update-available": "#/components/schemas/installation.update-available",
+            "vcs.branch.updated": "#/components/schemas/vcs.branch.updated",
+            "mcp.status.changed": "#/components/schemas/mcp.status.changed",
+            "mcp.resources.changed": "#/components/schemas/mcp.resources.changed",
+            "experimental.mcp.event": "#/components/schemas/experimental.mcp.event",
+            "experimental.space.resync": "#/components/schemas/experimental.space.resync",
+            "experimental.space.updated": "#/components/schemas/experimental.space.updated",
+            "experimental.space.deleted": "#/components/schemas/experimental.space.deleted",
+            "server.connected": "#/components/schemas/V2Event.server.connected"
+          }
+        }
       },
       "V2Event.server.connected": {
         "type": "object",
@@ -20104,13 +20097,6 @@
           "data"
         ],
         "additionalProperties": false
-      },
-      "V2EventEncoded": {
-        "type": "string",
-        "contentMediaType": "application/json",
-        "contentSchema": {
-          "$ref": "#/components/schemas/V2Event"
-        }
       },
       "Vcs.Base": {
         "type": "object",
