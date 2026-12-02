@@ -18,7 +18,7 @@ groups:
         version: 1.41.4
         output:
           location: local-file-system
-          path: ../sdk
+          path: ../../../sdk
         config:
           module:
             path: github.com/acksell/opencode-go-sdk/sdk

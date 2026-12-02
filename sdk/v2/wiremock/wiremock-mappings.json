@@ -1,0 +1,3295 @@
+{
+  "mappings": [
+    {
+      "id": "1b39538b-0a0a-4c25-985a-1322e88583a1",
+      "name": "Get server info - default",
+      "request": {
+        "urlPathTemplate": "/api/info",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"version\": \"version\",\n  \"pid\": 1,\n  \"hostname\": \"hostname\",\n  \"urls\": [\n    \"urls\"\n  ],\n  \"paths\": {\n    \"tmp\": \"tmp\"\n  },\n  \"capabilities\": {\n    \"persistentPty\": true\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "1b39538b-0a0a-4c25-985a-1322e88583a1",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "8d3a5fc5-fc23-4602-8642-6209cff4395c",
+      "name": "Get location - default",
+      "request": {
+        "urlPathTemplate": "/api/location",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"directory\": \"directory\",\n  \"project\": {\n    \"id\": \"id\",\n    \"directory\": \"directory\",\n    \"canonical\": \"canonical\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8d3a5fc5-fc23-4602-8642-6209cff4395c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "56e8e35d-e0b9-436d-9e2f-ca52d50fa8ed",
+      "name": "Reload configuration - default",
+      "request": {
+        "urlPathTemplate": "/api/location/reload",
+        "method": "POST"
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "56e8e35d-e0b9-436d-9e2f-ca52d50fa8ed",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "c3f61e34-5de4-43fa-9366-62ecc911fe3e",
+      "name": "List agents - default",
+      "request": {
+        "urlPathTemplate": "/api/agent",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"model\": {\n        \"id\": \"id\",\n        \"providerID\": \"providerID\"\n      },\n      \"request\": {\n        \"settings\": {},\n        \"headers\": {\n          \"key\": \"value\"\n        },\n        \"body\": {\n          \"key\": \"value\"\n        }\n      },\n      \"system\": \"system\",\n      \"instructions\": \"instructions\",\n      \"description\": \"description\",\n      \"mode\": \"subagent\",\n      \"hidden\": true,\n      \"color\": \"color\",\n      \"steps\": 1,\n      \"permissions\": [\n        {\n          \"action\": \"action\",\n          \"resource\": \"resource\",\n          \"effect\": \"allow\"\n        }\n      ]\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c3f61e34-5de4-43fa-9366-62ecc911fe3e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "f3eea715-cd51-47ca-bf99-3e1b91b5882f",
+      "name": "Get agent - default",
+      "request": {
+        "urlPathTemplate": "/api/agent/{agentID}",
+        "method": "GET",
+        "pathParameters": {
+          "agentID": {
+            "equalTo": "agentID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"name\": \"name\",\n    \"model\": {\n      \"id\": \"id\",\n      \"providerID\": \"providerID\",\n      \"variant\": \"variant\"\n    },\n    \"request\": {\n      \"settings\": {},\n      \"headers\": {\n        \"key\": \"value\"\n      },\n      \"body\": {\n        \"key\": \"value\"\n      }\n    },\n    \"system\": \"system\",\n    \"instructions\": \"instructions\",\n    \"description\": \"description\",\n    \"mode\": \"subagent\",\n    \"hidden\": true,\n    \"color\": \"color\",\n    \"steps\": 1,\n    \"permissions\": [\n      {\n        \"action\": \"action\",\n        \"resource\": \"resource\",\n        \"effect\": \"allow\"\n      }\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f3eea715-cd51-47ca-bf99-3e1b91b5882f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "c901e329-2a92-44c3-bf8a-5e34f3a0d956",
+      "name": "List sessions - default",
+      "request": {
+        "urlPathTemplate": "/api/session",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"parentID\": \"parentID\",\n      \"fork\": {\n        \"sessionID\": \"sessionID\",\n        \"boundary\": {\n          \"messageID\": \"messageID\",\n          \"type\": \"before\"\n        }\n      },\n      \"projectID\": \"projectID\",\n      \"agent\": \"agent\",\n      \"model\": {\n        \"id\": \"id\",\n        \"providerID\": \"providerID\"\n      },\n      \"cost\": 1.1,\n      \"tokens\": {\n        \"input\": 1.1,\n        \"output\": 1.1,\n        \"reasoning\": 1.1,\n        \"cache\": {\n          \"read\": 1.1,\n          \"write\": 1.1\n        }\n      },\n      \"outcome\": \"succeeded\",\n      \"time\": {\n        \"created\": 1.1,\n        \"updated\": 1.1\n      },\n      \"title\": \"title\",\n      \"subpath\": \"subpath\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"permissions\": [\n        {\n          \"action\": \"action\",\n          \"resource\": \"resource\",\n          \"effect\": \"allow\"\n        }\n      ],\n      \"revert\": {\n        \"messageID\": \"messageID\"\n      },\n      \"location\": {\n        \"directory\": \"directory\"\n      }\n    }\n  ],\n  \"cursor\": {\n    \"previous\": \"previous\",\n    \"next\": \"next\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c901e329-2a92-44c3-bf8a-5e34f3a0d956",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "e8ce1a67-f7ae-48ca-ac00-d144b843c6d6",
+      "name": "Create session - default",
+      "request": {
+        "urlPathTemplate": "/api/session",
+        "method": "POST"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"parentID\": \"parentID\",\n    \"fork\": {\n      \"sessionID\": \"sessionID\",\n      \"boundary\": {\n        \"messageID\": \"messageID\",\n        \"type\": \"before\"\n      }\n    },\n    \"projectID\": \"projectID\",\n    \"agent\": \"agent\",\n    \"model\": {\n      \"id\": \"id\",\n      \"providerID\": \"providerID\",\n      \"variant\": \"variant\"\n    },\n    \"cost\": 1.1,\n    \"tokens\": {\n      \"input\": 1.1,\n      \"output\": 1.1,\n      \"reasoning\": 1.1,\n      \"cache\": {\n        \"read\": 1.1,\n        \"write\": 1.1\n      }\n    },\n    \"outcome\": \"succeeded\",\n    \"time\": {\n      \"created\": 1.1,\n      \"updated\": 1.1,\n      \"busy\": 1.1,\n      \"idle\": 1.1,\n      \"viewed\": 1.1,\n      \"archived\": 1.1\n    },\n    \"title\": \"title\",\n    \"subpath\": \"subpath\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"permissions\": [\n      {\n        \"action\": \"action\",\n        \"resource\": \"resource\",\n        \"effect\": \"allow\"\n      }\n    ],\n    \"revert\": {\n      \"messageID\": \"messageID\",\n      \"partID\": \"partID\",\n      \"snapshot\": \"snapshot\",\n      \"files\": [\n        {\n          \"file\": \"file\",\n          \"patch\": \"patch\",\n          \"additions\": 1,\n          \"deletions\": 1,\n          \"status\": \"added\"\n        }\n      ]\n    },\n    \"location\": {\n      \"directory\": \"directory\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e8ce1a67-f7ae-48ca-ac00-d144b843c6d6",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "02734a1d-0726-4171-9d64-d8f6e69621f6",
+      "name": "Get session statistics - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/stats",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"range\": {\n      \"from\": 1.1,\n      \"to\": 1.1\n    },\n    \"sessions\": 1,\n    \"subagents\": 1,\n    \"prompts\": 1,\n    \"steps\": 1,\n    \"tokens\": {\n      \"input\": 1.1,\n      \"output\": 1.1,\n      \"reasoning\": 1.1,\n      \"cache\": {\n        \"read\": 1.1,\n        \"write\": 1.1\n      }\n    },\n    \"cost\": 1.1,\n    \"tools\": {\n      \"mode\": \"none\"\n    },\n    \"activeDays\": 1,\n    \"streak\": 1,\n    \"activity\": [\n      {\n        \"date\": \"date\",\n        \"steps\": 1\n      }\n    ],\n    \"models\": [\n      {\n        \"model\": {\n          \"id\": \"id\",\n          \"providerID\": \"providerID\"\n        },\n        \"steps\": 1,\n        \"tokens\": {\n          \"input\": 1.1,\n          \"output\": 1.1,\n          \"reasoning\": 1.1,\n          \"cache\": {\n            \"read\": 1.1,\n            \"write\": 1.1\n          }\n        },\n        \"cost\": 1.1\n      }\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "02734a1d-0726-4171-9d64-d8f6e69621f6",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "a4829421-1393-4ca3-9038-82c1cc40d9b5",
+      "name": "Import session - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/import",
+        "method": "POST"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"parentID\": \"parentID\",\n    \"fork\": {\n      \"sessionID\": \"sessionID\",\n      \"boundary\": {\n        \"messageID\": \"messageID\",\n        \"type\": \"before\"\n      }\n    },\n    \"projectID\": \"projectID\",\n    \"agent\": \"agent\",\n    \"model\": {\n      \"id\": \"id\",\n      \"providerID\": \"providerID\",\n      \"variant\": \"variant\"\n    },\n    \"cost\": 1.1,\n    \"tokens\": {\n      \"input\": 1.1,\n      \"output\": 1.1,\n      \"reasoning\": 1.1,\n      \"cache\": {\n        \"read\": 1.1,\n        \"write\": 1.1\n      }\n    },\n    \"outcome\": \"succeeded\",\n    \"time\": {\n      \"created\": 1.1,\n      \"updated\": 1.1,\n      \"busy\": 1.1,\n      \"idle\": 1.1,\n      \"viewed\": 1.1,\n      \"archived\": 1.1\n    },\n    \"title\": \"title\",\n    \"subpath\": \"subpath\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"permissions\": [\n      {\n        \"action\": \"action\",\n        \"resource\": \"resource\",\n        \"effect\": \"allow\"\n      }\n    ],\n    \"revert\": {\n      \"messageID\": \"messageID\",\n      \"partID\": \"partID\",\n      \"snapshot\": \"snapshot\",\n      \"files\": [\n        {\n          \"file\": \"file\",\n          \"patch\": \"patch\",\n          \"additions\": 1,\n          \"deletions\": 1,\n          \"status\": \"added\"\n        }\n      ]\n    },\n    \"location\": {\n      \"directory\": \"directory\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a4829421-1393-4ca3-9038-82c1cc40d9b5",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "12e7525a-d8c8-42d9-86a9-ffd166352b84",
+      "name": "Export session - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/export",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"info\": {\n      \"id\": \"id\",\n      \"parentID\": \"parentID\",\n      \"fork\": {\n        \"sessionID\": \"sessionID\",\n        \"boundary\": {\n          \"messageID\": \"messageID\",\n          \"type\": \"before\"\n        }\n      },\n      \"projectID\": \"projectID\",\n      \"agent\": \"agent\",\n      \"model\": {\n        \"id\": \"id\",\n        \"providerID\": \"providerID\"\n      },\n      \"cost\": 1.1,\n      \"tokens\": {\n        \"input\": 1.1,\n        \"output\": 1.1,\n        \"reasoning\": 1.1,\n        \"cache\": {\n          \"read\": 1.1,\n          \"write\": 1.1\n        }\n      },\n      \"outcome\": \"succeeded\",\n      \"time\": {\n        \"created\": 1.1,\n        \"updated\": 1.1\n      },\n      \"title\": \"title\",\n      \"subpath\": \"subpath\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"permissions\": [\n        {\n          \"action\": \"action\",\n          \"resource\": \"resource\",\n          \"effect\": \"allow\"\n        }\n      ],\n      \"revert\": {\n        \"messageID\": \"messageID\"\n      },\n      \"location\": {\n        \"directory\": \"directory\"\n      }\n    },\n    \"messages\": [\n      {\n        \"id\": \"id\",\n        \"time\": {\n          \"created\": 1.1\n        },\n        \"type\": \"agent-switched\",\n        \"agent\": \"agent\"\n      }\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "12e7525a-d8c8-42d9-86a9-ffd166352b84",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a7550f11-ecf4-41db-8ff0-cd14e35d0707",
+      "name": "List active sessions - default",
+      "request": {
+        "urlPathTemplate": "/api/session/active",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"key\": \"value\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a7550f11-ecf4-41db-8ff0-cd14e35d0707",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "008bb1b2-ffe2-4f4c-ae74-7b42fa8eb967",
+      "name": "Get session - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"parentID\": \"parentID\",\n    \"fork\": {\n      \"sessionID\": \"sessionID\",\n      \"boundary\": {\n        \"messageID\": \"messageID\",\n        \"type\": \"before\"\n      }\n    },\n    \"projectID\": \"projectID\",\n    \"agent\": \"agent\",\n    \"model\": {\n      \"id\": \"id\",\n      \"providerID\": \"providerID\",\n      \"variant\": \"variant\"\n    },\n    \"cost\": 1.1,\n    \"tokens\": {\n      \"input\": 1.1,\n      \"output\": 1.1,\n      \"reasoning\": 1.1,\n      \"cache\": {\n        \"read\": 1.1,\n        \"write\": 1.1\n      }\n    },\n    \"outcome\": \"succeeded\",\n    \"time\": {\n      \"created\": 1.1,\n      \"updated\": 1.1,\n      \"busy\": 1.1,\n      \"idle\": 1.1,\n      \"viewed\": 1.1,\n      \"archived\": 1.1\n    },\n    \"title\": \"title\",\n    \"subpath\": \"subpath\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"permissions\": [\n      {\n        \"action\": \"action\",\n        \"resource\": \"resource\",\n        \"effect\": \"allow\"\n      }\n    ],\n    \"revert\": {\n      \"messageID\": \"messageID\",\n      \"partID\": \"partID\",\n      \"snapshot\": \"snapshot\",\n      \"files\": [\n        {\n          \"file\": \"file\",\n          \"patch\": \"patch\",\n          \"additions\": 1,\n          \"deletions\": 1,\n          \"status\": \"added\"\n        }\n      ]\n    },\n    \"location\": {\n      \"directory\": \"directory\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "008bb1b2-ffe2-4f4c-ae74-7b42fa8eb967",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "4b4da97d-52ba-41fa-ac98-0b64d4e50909",
+      "name": "Delete session - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}",
+        "method": "DELETE",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "4b4da97d-52ba-41fa-ac98-0b64d4e50909",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "8660750d-83ed-4766-96bb-494f46f297a0",
+      "name": "Update session - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}",
+        "method": "PATCH",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8660750d-83ed-4766-96bb-494f46f297a0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "37fa8363-48b5-4b37-b2d2-0cd68764a8a4",
+      "name": "Fork session - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/fork",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"parentID\": \"parentID\",\n    \"fork\": {\n      \"sessionID\": \"sessionID\",\n      \"boundary\": {\n        \"messageID\": \"messageID\",\n        \"type\": \"before\"\n      }\n    },\n    \"projectID\": \"projectID\",\n    \"agent\": \"agent\",\n    \"model\": {\n      \"id\": \"id\",\n      \"providerID\": \"providerID\",\n      \"variant\": \"variant\"\n    },\n    \"cost\": 1.1,\n    \"tokens\": {\n      \"input\": 1.1,\n      \"output\": 1.1,\n      \"reasoning\": 1.1,\n      \"cache\": {\n        \"read\": 1.1,\n        \"write\": 1.1\n      }\n    },\n    \"outcome\": \"succeeded\",\n    \"time\": {\n      \"created\": 1.1,\n      \"updated\": 1.1,\n      \"busy\": 1.1,\n      \"idle\": 1.1,\n      \"viewed\": 1.1,\n      \"archived\": 1.1\n    },\n    \"title\": \"title\",\n    \"subpath\": \"subpath\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"permissions\": [\n      {\n        \"action\": \"action\",\n        \"resource\": \"resource\",\n        \"effect\": \"allow\"\n      }\n    ],\n    \"revert\": {\n      \"messageID\": \"messageID\",\n      \"partID\": \"partID\",\n      \"snapshot\": \"snapshot\",\n      \"files\": [\n        {\n          \"file\": \"file\",\n          \"patch\": \"patch\",\n          \"additions\": 1,\n          \"deletions\": 1,\n          \"status\": \"added\"\n        }\n      ]\n    },\n    \"location\": {\n      \"directory\": \"directory\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "37fa8363-48b5-4b37-b2d2-0cd68764a8a4",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "33c7c726-f6c9-4423-9591-df78e42731d6",
+      "name": "Switch session agent - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/agent",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "33c7c726-f6c9-4423-9591-df78e42731d6",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "0d38e616-6f55-4d9a-819c-7c88cddf6e46",
+      "name": "Switch session model - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/model",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "0d38e616-6f55-4d9a-819c-7c88cddf6e46",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "8461253c-305b-46ed-9996-b7e4db55a055",
+      "name": "Move session - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/move",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8461253c-305b-46ed-9996-b7e4db55a055",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "e7367eda-c6c8-4760-b4ab-d6dde5669da4",
+      "name": "Send message - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/prompt",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"sessionID\": \"sessionID\",\n    \"time\": {\n      \"created\": 1.1\n    },\n    \"type\": \"user\",\n    \"payload\": {\n      \"text\": \"text\",\n      \"files\": [\n        {\n          \"data\": \"data\",\n          \"mime\": \"mime\",\n          \"source\": {\n            \"type\": \"inline\"\n          }\n        }\n      ],\n      \"agents\": [\n        {\n          \"name\": \"name\"\n        }\n      ],\n      \"skills\": [\n        {\n          \"id\": \"id\",\n          \"name\": \"name\"\n        }\n      ],\n      \"metadata\": {\n        \"key\": \"value\"\n      }\n    },\n    \"delivery\": \"steer\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e7367eda-c6c8-4760-b4ab-d6dde5669da4",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "8899493b-0a6a-4d4c-9f9b-63a553ae709b",
+      "name": "Run command - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/command",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8899493b-0a6a-4d4c-9f9b-63a553ae709b",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "ce509659-ab21-4bf6-8edd-7f09bf006e16",
+      "name": "Activate skill - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/skill",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ce509659-ab21-4bf6-8edd-7f09bf006e16",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "ad92b939-e8bb-4b9e-92cc-4173b2e4802f",
+      "name": "Add synthetic message - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/synthetic",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"sessionID\": \"sessionID\",\n    \"time\": {\n      \"created\": 1.1\n    },\n    \"type\": \"synthetic\",\n    \"payload\": {\n      \"text\": \"text\",\n      \"description\": \"description\",\n      \"metadata\": {\n        \"key\": \"value\"\n      }\n    },\n    \"delivery\": \"steer\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ad92b939-e8bb-4b9e-92cc-4173b2e4802f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "2cb21890-10b2-4230-93ee-bbc57f738597",
+      "name": "Run shell command - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/shell",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2cb21890-10b2-4230-93ee-bbc57f738597",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "ba56dc19-64e2-4f5e-9d06-f0ca4d69bb87",
+      "name": "Compact session - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/compact",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"sessionID\": \"sessionID\",\n    \"time\": {\n      \"created\": 1.1\n    },\n    \"type\": \"compaction\",\n    \"payload\": {\n      \"key\": \"value\"\n    },\n    \"delivery\": \"steer\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ba56dc19-64e2-4f5e-9d06-f0ca4d69bb87",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "11894750-fb8c-4fea-b370-13de254bce32",
+      "name": "Wait for session - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/wait",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "11894750-fb8c-4fea-b370-13de254bce32",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "ecbc9e7f-5e5f-4450-96d5-404235b52ad1",
+      "name": "Stage session revert - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/revert/stage",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"messageID\": \"messageID\",\n    \"partID\": \"partID\",\n    \"snapshot\": \"snapshot\",\n    \"files\": [\n      {\n        \"file\": \"file\",\n        \"patch\": \"patch\",\n        \"additions\": 1,\n        \"deletions\": 1,\n        \"status\": \"added\"\n      }\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ecbc9e7f-5e5f-4450-96d5-404235b52ad1",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "385d90c2-bb14-43c5-b015-a60c44c9adad",
+      "name": "Clear staged revert - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/revert",
+        "method": "DELETE",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "385d90c2-bb14-43c5-b015-a60c44c9adad",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "192c3f3a-d3d2-46aa-8800-1d0992203569",
+      "name": "Commit staged revert - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/revert/commit",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "192c3f3a-d3d2-46aa-8800-1d0992203569",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "ea19eac6-db6f-4031-9bd4-2e77163d8d3f",
+      "name": "Get session context - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/context",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"time\": {\n        \"created\": 1.1\n      },\n      \"type\": \"agent-switched\",\n      \"agent\": \"agent\",\n      \"previous\": \"previous\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ea19eac6-db6f-4031-9bd4-2e77163d8d3f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "19220233-5bf5-44b8-a81d-2e24e75a245f",
+      "name": "Diff session turns - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/diff",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"file\": \"file\",\n      \"patch\": \"patch\",\n      \"additions\": 1,\n      \"deletions\": 1,\n      \"status\": \"added\",\n      \"more\": true\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "19220233-5bf5-44b8-a81d-2e24e75a245f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "8a8c85a5-da12-47d5-8079-adb7363713dd",
+      "name": "List session inbox - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/inbox",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"sessionID\": \"sessionID\",\n      \"time\": {\n        \"created\": 1.1\n      },\n      \"type\": \"user\",\n      \"payload\": {\n        \"text\": \"text\"\n      },\n      \"delivery\": \"steer\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8a8c85a5-da12-47d5-8079-adb7363713dd",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "df4df779-f365-400e-ab97-4d7aab193090",
+      "name": "Cancel inbox input - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/inbox/{inboxID}",
+        "method": "DELETE",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          },
+          "inboxID": {
+            "equalTo": "inboxID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "df4df779-f365-400e-ab97-4d7aab193090",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "fd9d0fe0-0f01-46a8-822a-93fef18fa546",
+      "name": "Update inbox item - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/inbox/{inboxID}",
+        "method": "PATCH",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          },
+          "inboxID": {
+            "equalTo": "inboxID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "fd9d0fe0-0f01-46a8-822a-93fef18fa546",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "19182f9b-7d84-4d89-9f02-d6ae52b09853",
+      "name": "List instruction entries - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/instructions/entries",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"key\": \"key\",\n      \"value\": {\n        \"key\": \"value\"\n      }\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "19182f9b-7d84-4d89-9f02-d6ae52b09853",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "930f3dcd-9acc-4590-baea-81013f0f8ac1",
+      "name": "Put instruction entry - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/instructions/entries/{key}",
+        "method": "PUT",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          },
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "930f3dcd-9acc-4590-baea-81013f0f8ac1",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "d068b28f-6512-44b9-aa7a-f06f808892bd",
+      "name": "Remove instruction entry - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/instructions/entries/{key}",
+        "method": "DELETE",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          },
+          "key": {
+            "equalTo": "key"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d068b28f-6512-44b9-aa7a-f06f808892bd",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "9b3278ff-8474-4326-a7a2-09b71ee73305",
+      "name": "Generate text from session context - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/generate",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"text\": \"text\",\n    \"tokens\": {\n      \"input\": 1.1,\n      \"output\": 1.1,\n      \"reasoning\": 1.1,\n      \"cache\": {\n        \"read\": 1.1,\n        \"write\": 1.1\n      }\n    },\n    \"cost\": 1.1\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "9b3278ff-8474-4326-a7a2-09b71ee73305",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "00754d2b-e96f-49ba-b608-a0ebe816d098",
+      "name": "Read the session log - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/log",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "event: message\ndata: {\"id\":\"id\",\"created\":1.1,\"metadata\":{\"key\":\"value\"},\"durable\":{\"aggregateID\":\"aggregateID\",\"seq\":1,\"version\":1.1},\"location\":{\"directory\":\"directory\",\"workspaceID\":\"workspaceID\"},\"data\":{\"sessionID\":\"sessionID\",\"projectID\":\"projectID\",\"location\":{\"directory\":\"directory\",\"workspaceID\":\"workspaceID\"},\"subpath\":\"subpath\",\"parentID\":\"parentID\",\"slug\":\"slug\",\"title\":\"title\",\"agent\":\"agent\",\"model\":{\"id\":\"id\",\"providerID\":\"providerID\",\"variant\":\"variant\"},\"metadata\":{\"key\":\"value\"},\"permissions\":[{\"action\":\"action\",\"resource\":\"resource\",\"effect\":\"allow\"}],\"version\":\"version\"},\"type\":\"session.created\"}\n",
+        "headers": {
+          "Content-Type": "text/event-stream"
+        }
+      },
+      "uuid": "00754d2b-e96f-49ba-b608-a0ebe816d098",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a7fd2b2d-f3ac-4cde-be6e-9c4bbfbb89fd",
+      "name": "Interrupt session execution - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/interrupt",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"interrupted\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a7fd2b2d-f3ac-4cde-be6e-9c4bbfbb89fd",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "73f88040-4d48-4edf-9f58-44b77c5cc385",
+      "name": "Background blocking session tools - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/background",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "73f88040-4d48-4edf-9f58-44b77c5cc385",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "8f86dd3e-7985-47b6-b119-9e1c4269404f",
+      "name": "Get session message - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/message/{messageID}",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          },
+          "messageID": {
+            "equalTo": "messageID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"time\": {\n      \"created\": 1.1\n    },\n    \"type\": \"agent-switched\",\n    \"agent\": \"agent\",\n    \"previous\": \"previous\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8f86dd3e-7985-47b6-b119-9e1c4269404f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "6bee522a-d4c2-4492-881a-a0ba94b9b91d",
+      "name": "List session forms - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/form",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"sessionID\": \"sessionID\",\n      \"title\": \"title\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"fields\": [\n        {\n          \"key\": \"key\",\n          \"type\": \"string\"\n        }\n      ]\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "6bee522a-d4c2-4492-881a-a0ba94b9b91d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "7864b065-c38a-49a6-948f-383ddfe8b9ac",
+      "name": "Create session form - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/form",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"sessionID\": \"sessionID\",\n    \"title\": \"title\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"fields\": [\n      {\n        \"key\": \"key\",\n        \"type\": \"string\"\n      }\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "7864b065-c38a-49a6-948f-383ddfe8b9ac",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "f087a4dd-3534-47cc-97f1-95d35c63d8be",
+      "name": "Get session form - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/form/{formID}",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          },
+          "formID": {
+            "equalTo": "formID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"sessionID\": \"sessionID\",\n    \"title\": \"title\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"fields\": [\n      {\n        \"key\": \"key\",\n        \"type\": \"string\"\n      }\n    ],\n    \"state\": {\n      \"status\": \"pending\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f087a4dd-3534-47cc-97f1-95d35c63d8be",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "4648c2ff-97f7-417f-8ac7-74ec2bd180d7",
+      "name": "Cancel form - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/form/{formID}",
+        "method": "DELETE",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          },
+          "formID": {
+            "equalTo": "formID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "4648c2ff-97f7-417f-8ac7-74ec2bd180d7",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "015772a1-fd32-4539-95a1-55fa1734d00c",
+      "name": "Reply to form - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/form/{formID}/reply",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          },
+          "formID": {
+            "equalTo": "formID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "015772a1-fd32-4539-95a1-55fa1734d00c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "1598cb89-354d-407f-bce1-c13f2d4012ac",
+      "name": "Set session environment - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/environment",
+        "method": "PUT",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "1598cb89-354d-407f-bce1-c13f2d4012ac",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "ec741bac-02cd-456a-a1b1-10c1db466949",
+      "name": "View session - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/view",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ec741bac-02cd-456a-a1b1-10c1db466949",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "67b4d501-2b43-4be9-8673-49bfa11a2309",
+      "name": "Get session messages - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/message",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"time\": {\n        \"created\": 1.1\n      },\n      \"type\": \"agent-switched\",\n      \"agent\": \"agent\",\n      \"previous\": \"previous\"\n    }\n  ],\n  \"cursor\": {\n    \"previous\": \"previous\",\n    \"next\": \"next\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "67b4d501-2b43-4be9-8673-49bfa11a2309",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "97cc1535-9e7a-4439-aa7e-7c78b9b7a88f",
+      "name": "List models - default",
+      "request": {
+        "urlPathTemplate": "/api/model",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"modelID\": \"modelID\",\n      \"providerID\": \"providerID\",\n      \"canonical\": \"canonical\",\n      \"type\": \"chat\",\n      \"family\": \"family\",\n      \"name\": \"name\",\n      \"package\": \"package\",\n      \"headers\": {\n        \"key\": \"value\"\n      },\n      \"body\": {\n        \"key\": \"value\"\n      },\n      \"capabilities\": {\n        \"tools\": true,\n        \"input\": [\n          \"input\"\n        ],\n        \"output\": [\n          \"output\"\n        ]\n      },\n      \"variants\": [\n        {\n          \"id\": \"id\"\n        }\n      ],\n      \"time\": {\n        \"released\": 1.1\n      },\n      \"cost\": [\n        {\n          \"input\": 1.1,\n          \"output\": 1.1,\n          \"cache\": {\n            \"read\": 1.1,\n            \"write\": 1.1\n          }\n        }\n      ],\n      \"status\": \"alpha\",\n      \"enabled\": true,\n      \"limit\": {\n        \"context\": 1,\n        \"output\": 1\n      }\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "97cc1535-9e7a-4439-aa7e-7c78b9b7a88f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "04cec362-4123-4414-b162-b686db6cf069",
+      "name": "Get default model - default",
+      "request": {
+        "urlPathTemplate": "/api/model/default",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"modelID\": \"modelID\",\n    \"providerID\": \"providerID\",\n    \"canonical\": \"canonical\",\n    \"type\": \"chat\",\n    \"family\": \"family\",\n    \"name\": \"name\",\n    \"compatibility\": {\n      \"reasoningField\": \"reasoning\",\n      \"requireReasoning\": true,\n      \"maxTokensField\": \"max_completion_tokens\",\n      \"requireFinishReason\": true,\n      \"requireAssistantAfterTool\": true,\n      \"supportsPromptCacheKey\": true,\n      \"streamUsage\": true,\n      \"cacheFormat\": \"anthropic\",\n      \"supportsThinkingBlockBinding\": true,\n      \"supportsEffortUpdates\": true,\n      \"supportsSystemUpdates\": true,\n      \"mediaInput\": \"assets\"\n    },\n    \"package\": \"package\",\n    \"settings\": {\n      \"compaction\": {\n        \"type\": \"summary\"\n      },\n      \"encoding\": \"zstd\"\n    },\n    \"headers\": {\n      \"key\": \"value\"\n    },\n    \"body\": {\n      \"key\": \"value\"\n    },\n    \"capabilities\": {\n      \"tools\": true,\n      \"freeform\": [\n        \"text\"\n      ],\n      \"input\": [\n        \"input\"\n      ],\n      \"output\": [\n        \"output\"\n      ],\n      \"temperature\": true\n    },\n    \"variants\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"experimental\": {\n      \"speed\": {\n        \"base\": \"base\",\n        \"id\": \"id\",\n        \"faster\": true\n      }\n    },\n    \"time\": {\n      \"released\": 1.1\n    },\n    \"cost\": [\n      {\n        \"input\": 1.1,\n        \"output\": 1.1,\n        \"cache\": {\n          \"read\": 1.1,\n          \"write\": 1.1\n        }\n      }\n    ],\n    \"status\": \"alpha\",\n    \"enabled\": true,\n    \"limit\": {\n      \"context\": 1,\n      \"input\": 1,\n      \"output\": 1\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "04cec362-4123-4414-b162-b686db6cf069",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "bf5bab28-53ea-4dd3-8d9a-8e90dffa3122",
+      "name": "List providers - default",
+      "request": {
+        "urlPathTemplate": "/api/provider",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"canonical\": \"canonical\",\n      \"integrationID\": \"integrationID\",\n      \"name\": \"name\",\n      \"activation\": \"auto\",\n      \"package\": \"package\",\n      \"headers\": {\n        \"key\": \"value\"\n      },\n      \"body\": {\n        \"key\": \"value\"\n      }\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "bf5bab28-53ea-4dd3-8d9a-8e90dffa3122",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "4da2a7b3-a750-48e9-9f31-fd27fda91274",
+      "name": "Get provider - default",
+      "request": {
+        "urlPathTemplate": "/api/provider/{providerID}",
+        "method": "GET",
+        "pathParameters": {
+          "providerID": {
+            "equalTo": "providerID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"canonical\": \"canonical\",\n    \"integrationID\": \"integrationID\",\n    \"name\": \"name\",\n    \"activation\": \"auto\",\n    \"package\": \"package\",\n    \"compatibility\": {\n      \"reasoningField\": \"reasoning\",\n      \"requireReasoning\": true,\n      \"maxTokensField\": \"max_completion_tokens\",\n      \"requireFinishReason\": true,\n      \"requireAssistantAfterTool\": true,\n      \"supportsPromptCacheKey\": true,\n      \"streamUsage\": true,\n      \"cacheFormat\": \"anthropic\",\n      \"mediaInput\": \"assets\"\n    },\n    \"settings\": {\n      \"timeout\": 1.1,\n      \"headerTimeout\": 1.1,\n      \"chunkTimeout\": 1.1,\n      \"compaction\": {\n        \"type\": \"summary\"\n      },\n      \"transport\": \"http\",\n      \"encoding\": \"zstd\",\n      \"tls\": {\n        \"cert\": \"cert\",\n        \"key\": \"key\"\n      }\n    },\n    \"headers\": {\n      \"key\": \"value\"\n    },\n    \"body\": {\n      \"key\": \"value\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "4da2a7b3-a750-48e9-9f31-fd27fda91274",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "39f28fed-f775-4608-97b8-0d3a885029f0",
+      "name": "List integrations - default",
+      "request": {
+        "urlPathTemplate": "/api/integration",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"methods\": [\n        {\n          \"id\": \"id\",\n          \"label\": \"label\",\n          \"type\": \"oauth\"\n        }\n      ],\n      \"connections\": [\n        {\n          \"id\": \"id\",\n          \"label\": \"label\",\n          \"method\": \"key\",\n          \"type\": \"credential\"\n        }\n      ]\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "39f28fed-f775-4608-97b8-0d3a885029f0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "b3389a97-39a5-455b-91b3-298f3c826311",
+      "name": "Get integration - default",
+      "request": {
+        "urlPathTemplate": "/api/integration/{integrationID}",
+        "method": "GET",
+        "pathParameters": {
+          "integrationID": {
+            "equalTo": "integrationID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"name\": \"name\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"methods\": [\n      {\n        \"id\": \"id\",\n        \"label\": \"label\",\n        \"type\": \"oauth\"\n      }\n    ],\n    \"connections\": [\n      {\n        \"id\": \"id\",\n        \"label\": \"label\",\n        \"method\": \"key\",\n        \"type\": \"credential\"\n      }\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "b3389a97-39a5-455b-91b3-298f3c826311",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "d5930e56-61f8-4029-a4fc-eabee04c4076",
+      "name": "Connect with key - default",
+      "request": {
+        "urlPathTemplate": "/api/integration/{integrationID}/connect/key",
+        "method": "POST",
+        "pathParameters": {
+          "integrationID": {
+            "equalTo": "integrationID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d5930e56-61f8-4029-a4fc-eabee04c4076",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "e60c2fa2-4747-4774-8ee1-0892f0aa3f9f",
+      "name": "Connect with external credentials - default",
+      "request": {
+        "urlPathTemplate": "/api/integration/{integrationID}/connect/external",
+        "method": "POST",
+        "pathParameters": {
+          "integrationID": {
+            "equalTo": "integrationID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e60c2fa2-4747-4774-8ee1-0892f0aa3f9f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "b36d3b59-f99e-4415-8a3e-8f340a069639",
+      "name": "Begin OAuth connection - default",
+      "request": {
+        "urlPathTemplate": "/api/integration/{integrationID}/connect/oauth",
+        "method": "POST",
+        "pathParameters": {
+          "integrationID": {
+            "equalTo": "integrationID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"attemptID\": \"attemptID\",\n    \"url\": \"url\",\n    \"instructions\": \"instructions\",\n    \"mode\": \"auto\",\n    \"paste\": true,\n    \"time\": {\n      \"created\": \"Infinity\",\n      \"expires\": \"Infinity\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "b36d3b59-f99e-4415-8a3e-8f340a069639",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "d025dadc-fd5a-4fcb-9f48-894e6dc13f46",
+      "name": "Get OAuth attempt status - default",
+      "request": {
+        "urlPathTemplate": "/api/integration/{integrationID}/connect/oauth/{attemptID}",
+        "method": "GET",
+        "pathParameters": {
+          "integrationID": {
+            "equalTo": "integrationID"
+          },
+          "attemptID": {
+            "equalTo": "attemptID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"time\": {\n      \"created\": \"Infinity\",\n      \"expires\": \"Infinity\"\n    },\n    \"status\": \"pending\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d025dadc-fd5a-4fcb-9f48-894e6dc13f46",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "e579e5af-cd2e-4293-a63d-1c66e0f556d9",
+      "name": "Cancel OAuth connection - default",
+      "request": {
+        "urlPathTemplate": "/api/integration/{integrationID}/connect/oauth/{attemptID}",
+        "method": "DELETE",
+        "pathParameters": {
+          "integrationID": {
+            "equalTo": "integrationID"
+          },
+          "attemptID": {
+            "equalTo": "attemptID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e579e5af-cd2e-4293-a63d-1c66e0f556d9",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "faa4b497-d99f-43a2-8ee9-7d9f3aacb281",
+      "name": "Complete OAuth connection - default",
+      "request": {
+        "urlPathTemplate": "/api/integration/{integrationID}/connect/oauth/{attemptID}/complete",
+        "method": "POST",
+        "pathParameters": {
+          "integrationID": {
+            "equalTo": "integrationID"
+          },
+          "attemptID": {
+            "equalTo": "attemptID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "faa4b497-d99f-43a2-8ee9-7d9f3aacb281",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "4eb0df5a-441e-45c8-bdd4-0a0e1fdf3155",
+      "name": "Begin command connection - default",
+      "request": {
+        "urlPathTemplate": "/api/integration/{integrationID}/connect/command",
+        "method": "POST",
+        "pathParameters": {
+          "integrationID": {
+            "equalTo": "integrationID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"attemptID\": \"attemptID\",\n    \"time\": {\n      \"created\": \"Infinity\",\n      \"expires\": \"Infinity\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "4eb0df5a-441e-45c8-bdd4-0a0e1fdf3155",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "676eca1f-8809-4817-b0fb-8a5006b6bbee",
+      "name": "Get command attempt status - default",
+      "request": {
+        "urlPathTemplate": "/api/integration/{integrationID}/connect/command/{attemptID}",
+        "method": "GET",
+        "pathParameters": {
+          "integrationID": {
+            "equalTo": "integrationID"
+          },
+          "attemptID": {
+            "equalTo": "attemptID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"message\": \"message\",\n    \"time\": {\n      \"created\": \"Infinity\",\n      \"expires\": \"Infinity\"\n    },\n    \"status\": \"pending\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "676eca1f-8809-4817-b0fb-8a5006b6bbee",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "92769347-691a-49c9-a7f5-7a031862f563",
+      "name": "Cancel command connection - default",
+      "request": {
+        "urlPathTemplate": "/api/integration/{integrationID}/connect/command/{attemptID}",
+        "method": "DELETE",
+        "pathParameters": {
+          "integrationID": {
+            "equalTo": "integrationID"
+          },
+          "attemptID": {
+            "equalTo": "attemptID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "92769347-691a-49c9-a7f5-7a031862f563",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "4e69340b-f205-4129-a699-b41d3fd62b9c",
+      "name": "List MCP servers - default",
+      "request": {
+        "urlPathTemplate": "/api/mcp",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"name\": \"name\",\n      \"status\": {\n        \"status\": \"connected\"\n      },\n      \"title\": \"title\",\n      \"integrationID\": \"integrationID\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "4e69340b-f205-4129-a699-b41d3fd62b9c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "3f0eeca8-e3c3-4cf3-b14a-7b6212c68063",
+      "name": "List MCP resources - default",
+      "request": {
+        "urlPathTemplate": "/api/mcp/resource",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"resources\": [\n      {\n        \"server\": \"server\",\n        \"name\": \"name\",\n        \"uri\": \"uri\"\n      }\n    ],\n    \"templates\": [\n      {\n        \"server\": \"server\",\n        \"name\": \"name\",\n        \"uriTemplate\": \"uriTemplate\"\n      }\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "3f0eeca8-e3c3-4cf3-b14a-7b6212c68063",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "65bb5997-0f2c-4b66-92d0-b255c6de1dc0",
+      "name": "List credentials - default",
+      "request": {
+        "urlPathTemplate": "/api/credential",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"integrationID\": \"integrationID\",\n      \"label\": \"label\",\n      \"active\": true,\n      \"value\": {\n        \"methodID\": \"methodID\",\n        \"refresh\": \"refresh\",\n        \"access\": \"access\",\n        \"expires\": 1,\n        \"type\": \"oauth\"\n      }\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "65bb5997-0f2c-4b66-92d0-b255c6de1dc0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "f013c34e-1672-4f5a-87d1-e91321b2add2",
+      "name": "Create credential - default",
+      "request": {
+        "urlPathTemplate": "/api/credential",
+        "method": "POST"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"integrationID\": \"integrationID\",\n    \"label\": \"label\",\n    \"active\": true,\n    \"value\": {\n      \"methodID\": \"methodID\",\n      \"refresh\": \"refresh\",\n      \"access\": \"access\",\n      \"expires\": 1,\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"type\": \"oauth\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f013c34e-1672-4f5a-87d1-e91321b2add2",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "724fe6b1-5807-4581-9110-2c11b0c803b0",
+      "name": "Remove credential - default",
+      "request": {
+        "urlPathTemplate": "/api/credential/{credentialID}",
+        "method": "DELETE",
+        "pathParameters": {
+          "credentialID": {
+            "equalTo": "credentialID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "724fe6b1-5807-4581-9110-2c11b0c803b0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "c19f102f-5db6-4bb7-871c-b7995f58952e",
+      "name": "Update credential - default",
+      "request": {
+        "urlPathTemplate": "/api/credential/{credentialID}",
+        "method": "PATCH",
+        "pathParameters": {
+          "credentialID": {
+            "equalTo": "credentialID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c19f102f-5db6-4bb7-871c-b7995f58952e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "c9434bfa-4c18-4466-ab7b-fe0b01aae9dc",
+      "name": "Activate credential - default",
+      "request": {
+        "urlPathTemplate": "/api/credential/{credentialID}/activate",
+        "method": "POST",
+        "pathParameters": {
+          "credentialID": {
+            "equalTo": "credentialID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c9434bfa-4c18-4466-ab7b-fe0b01aae9dc",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "047da188-7dbb-474d-b7d9-cd9fb8ad8cb0",
+      "name": "List projects - default",
+      "request": {
+        "urlPathTemplate": "/api/project",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"id\": \"id\",\n    \"canonical\": \"canonical\",\n    \"vcs\": \"vcs\",\n    \"name\": \"name\",\n    \"icon\": {\n      \"url\": \"url\",\n      \"override\": \"override\",\n      \"color\": \"color\"\n    },\n    \"commands\": {\n      \"start\": \"start\"\n    },\n    \"time\": {\n      \"created\": 1,\n      \"updated\": 1,\n      \"active\": 1,\n      \"archived\": 1\n    },\n    \"sandboxes\": [\n      \"sandboxes\"\n    ]\n  }\n]",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "047da188-7dbb-474d-b7d9-cd9fb8ad8cb0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "3d72f23f-7910-41d5-950d-f65f24ea4629",
+      "name": "Update project - default",
+      "request": {
+        "urlPathTemplate": "/api/project/{projectID}",
+        "method": "PATCH",
+        "pathParameters": {
+          "projectID": {
+            "equalTo": "projectID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"id\": \"id\",\n  \"canonical\": \"canonical\",\n  \"vcs\": \"vcs\",\n  \"name\": \"name\",\n  \"icon\": {\n    \"url\": \"url\",\n    \"override\": \"override\",\n    \"color\": \"color\"\n  },\n  \"commands\": {\n    \"start\": \"start\"\n  },\n  \"time\": {\n    \"created\": 1,\n    \"updated\": 1,\n    \"active\": 1,\n    \"archived\": 1\n  },\n  \"sandboxes\": [\n    \"sandboxes\"\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "3d72f23f-7910-41d5-950d-f65f24ea4629",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "652b07cf-eed8-4c99-b9b3-6a01d938813c",
+      "name": "List pending forms - default",
+      "request": {
+        "urlPathTemplate": "/api/form",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"sessionID\": \"sessionID\",\n      \"title\": \"title\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"fields\": [\n        {\n          \"key\": \"key\",\n          \"type\": \"string\"\n        }\n      ]\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "652b07cf-eed8-4c99-b9b3-6a01d938813c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "713097ac-1177-49c3-bc49-09b5cbc927a3",
+      "name": "List pending permission requests - default",
+      "request": {
+        "urlPathTemplate": "/api/permission/request",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"sessionID\": \"sessionID\",\n      \"action\": \"action\",\n      \"resources\": [\n        \"resources\"\n      ],\n      \"save\": [\n        \"save\"\n      ],\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"source\": {\n        \"type\": \"tool\",\n        \"messageID\": \"messageID\",\n        \"id\": \"id\"\n      },\n      \"message\": \"message\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "713097ac-1177-49c3-bc49-09b5cbc927a3",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "4933d926-94d7-42b1-881e-5b05cd305c28",
+      "name": "List saved permissions - default",
+      "request": {
+        "urlPathTemplate": "/api/permission/saved",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"projectID\": \"projectID\",\n      \"action\": \"action\",\n      \"resource\": \"resource\",\n      \"time\": {\n        \"created\": 1.1,\n        \"updated\": 1.1\n      }\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "4933d926-94d7-42b1-881e-5b05cd305c28",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "18fe6fbd-71e1-4511-b905-04b2f00c2514",
+      "name": "Remove saved permission - default",
+      "request": {
+        "urlPathTemplate": "/api/permission/saved/{id}",
+        "method": "DELETE",
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "18fe6fbd-71e1-4511-b905-04b2f00c2514",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "f4a282eb-1d91-48dd-9168-0127c032d4c5",
+      "name": "Update saved permission - default",
+      "request": {
+        "urlPathTemplate": "/api/permission/saved/{id}",
+        "method": "PATCH",
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"projectID\": \"projectID\",\n    \"action\": \"action\",\n    \"resource\": \"resource\",\n    \"time\": {\n      \"created\": 1.1,\n      \"updated\": 1.1\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f4a282eb-1d91-48dd-9168-0127c032d4c5",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "0c7ed65c-93ee-4b1b-b2bc-9dc8142de9a4",
+      "name": "List session permission requests - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/permission",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"sessionID\": \"sessionID\",\n      \"action\": \"action\",\n      \"resources\": [\n        \"resources\"\n      ],\n      \"save\": [\n        \"save\"\n      ],\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"source\": {\n        \"type\": \"tool\",\n        \"messageID\": \"messageID\",\n        \"id\": \"id\"\n      },\n      \"message\": \"message\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "0c7ed65c-93ee-4b1b-b2bc-9dc8142de9a4",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "5d06f7b2-f2cd-4d4f-993b-c8b928de9723",
+      "name": "Create permission request - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/permission",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"effect\": \"allow\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "5d06f7b2-f2cd-4d4f-993b-c8b928de9723",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "6081ae0c-4dfd-4461-a6fe-a22f9d335b0e",
+      "name": "Get permission request - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/permission/{requestID}",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          },
+          "requestID": {
+            "equalTo": "requestID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"sessionID\": \"sessionID\",\n    \"action\": \"action\",\n    \"resources\": [\n      \"resources\"\n    ],\n    \"save\": [\n      \"save\"\n    ],\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"source\": {\n      \"type\": \"tool\",\n      \"messageID\": \"messageID\",\n      \"id\": \"id\"\n    },\n    \"message\": \"message\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "6081ae0c-4dfd-4461-a6fe-a22f9d335b0e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "852290e7-d9f4-4f3c-b114-456f9bf84a0f",
+      "name": "Reply to pending permission request - default",
+      "request": {
+        "urlPathTemplate": "/api/session/{sessionID}/permission/{requestID}/reply",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          },
+          "requestID": {
+            "equalTo": "requestID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "852290e7-d9f4-4f3c-b114-456f9bf84a0f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a8cd8c74-c727-4295-9fc0-bf98f78f8a9f",
+      "name": "List directory - default",
+      "request": {
+        "urlPathTemplate": "/api/fs/list",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"path\": \"path\",\n      \"type\": \"file\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a8cd8c74-c727-4295-9fc0-bf98f78f8a9f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "f4b21730-1bee-4968-adc1-13c35e726d8f",
+      "name": "Find files - default",
+      "request": {
+        "urlPathTemplate": "/api/fs/find",
+        "method": "GET",
+        "queryParameters": {
+          "query": {
+            "equalTo": "query"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"path\": \"path\",\n      \"type\": \"file\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f4b21730-1bee-4968-adc1-13c35e726d8f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "22267559-f4ae-4513-9cfb-10ffdcff0d5b",
+      "name": "List commands - default",
+      "request": {
+        "urlPathTemplate": "/api/command",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"name\": \"name\",\n      \"description\": \"description\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "22267559-f4ae-4513-9cfb-10ffdcff0d5b",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "f310f414-866b-4806-84b1-ff79546fe922",
+      "name": "List skills - default",
+      "request": {
+        "urlPathTemplate": "/api/skill",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"description\": \"description\",\n      \"autoinvoke\": true,\n      \"path\": \"path\",\n      \"content\": \"content\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f310f414-866b-4806-84b1-ff79546fe922",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "44b11f26-00d5-41ed-9def-d76e5a135232",
+      "name": "Subscribe to events - default",
+      "request": {
+        "urlPathTemplate": "/api/event",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "event: message\ndata: {\"id\":\"id\",\"created\":1.1,\"metadata\":{\"key\":\"value\"},\"location\":{\"directory\":\"directory\",\"workspaceID\":\"workspaceID\"},\"data\":{\"key\":\"value\"},\"type\":\"location.shutdown\"}\n",
+        "headers": {
+          "Content-Type": "text/event-stream"
+        }
+      },
+      "uuid": "44b11f26-00d5-41ed-9def-d76e5a135232",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "b1e7dfd5-612f-45d7-8307-1885b11334c0",
+      "name": "Read the session's most recently controlled terminal - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/terminal/read",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"ptyID\": \"ptyID\",\n    \"title\": \"title\",\n    \"cwd\": \"cwd\",\n    \"foregroundProcess\": \"foregroundProcess\",\n    \"screen\": {\n      \"text\": \"text\",\n      \"cols\": 1,\n      \"rows\": 1,\n      \"cursor\": {\n        \"x\": 1,\n        \"y\": 1\n      }\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "b1e7dfd5-612f-45d7-8307-1885b11334c0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "a853b6df-c6a1-4085-9667-97edff6b48cb",
+      "name": "experimental.persistentPty.list - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/terminal",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"title\": \"title\",\n      \"command\": \"command\",\n      \"args\": [\n        \"args\"\n      ],\n      \"cwd\": \"cwd\",\n      \"status\": \"running\",\n      \"pid\": 1,\n      \"exitCode\": 1,\n      \"sessionID\": \"sessionID\",\n      \"userTitle\": \"userTitle\",\n      \"foregroundProcess\": \"foregroundProcess\",\n      \"size\": {\n        \"cols\": 1,\n        \"rows\": 1\n      },\n      \"output\": {\n        \"head\": 1,\n        \"tail\": 1\n      }\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a853b6df-c6a1-4085-9667-97edff6b48cb",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "e38db468-05d1-4fb0-aa53-12492d2554bf",
+      "name": "experimental.persistentPty.create - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/terminal",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"title\": \"title\",\n    \"command\": \"command\",\n    \"args\": [\n      \"args\"\n    ],\n    \"cwd\": \"cwd\",\n    \"status\": \"running\",\n    \"pid\": 1,\n    \"exitCode\": 1,\n    \"sessionID\": \"sessionID\",\n    \"userTitle\": \"userTitle\",\n    \"foregroundProcess\": \"foregroundProcess\",\n    \"size\": {\n      \"cols\": 1,\n      \"rows\": 1\n    },\n    \"output\": {\n      \"head\": 1,\n      \"tail\": 1\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e38db468-05d1-4fb0-aa53-12492d2554bf",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "8fff659d-1732-4f7f-ad97-7e42115d08ca",
+      "name": "List running shell commands - default",
+      "request": {
+        "urlPathTemplate": "/api/shell",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"status\": \"running\",\n      \"command\": \"command\",\n      \"cwd\": \"cwd\",\n      \"shell\": \"shell\",\n      \"file\": \"file\",\n      \"pid\": 1,\n      \"exit\": 1.1,\n      \"signal\": \"signal\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"time\": {\n        \"started\": 1.1\n      }\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8fff659d-1732-4f7f-ad97-7e42115d08ca",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "5db639a5-21d9-4adf-afaa-439187197339",
+      "name": "Run shell command - default",
+      "request": {
+        "urlPathTemplate": "/api/shell",
+        "method": "POST"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"status\": \"running\",\n    \"command\": \"command\",\n    \"cwd\": \"cwd\",\n    \"shell\": \"shell\",\n    \"file\": \"file\",\n    \"pid\": 1,\n    \"exit\": 1.1,\n    \"signal\": \"signal\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"time\": {\n      \"started\": 1.1,\n      \"completed\": 1.1\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "5db639a5-21d9-4adf-afaa-439187197339",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "2a4a6ba9-aa5f-4c1c-b823-9c2e063873bd",
+      "name": "Get shell command - default",
+      "request": {
+        "urlPathTemplate": "/api/shell/{id}",
+        "method": "GET",
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"status\": \"running\",\n    \"command\": \"command\",\n    \"cwd\": \"cwd\",\n    \"shell\": \"shell\",\n    \"file\": \"file\",\n    \"pid\": 1,\n    \"exit\": 1.1,\n    \"signal\": \"signal\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"time\": {\n      \"started\": 1.1,\n      \"completed\": 1.1\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2a4a6ba9-aa5f-4c1c-b823-9c2e063873bd",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "80deabb1-97f2-4fe7-9495-a1a58409614d",
+      "name": "Remove shell command - default",
+      "request": {
+        "urlPathTemplate": "/api/shell/{id}",
+        "method": "DELETE",
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "80deabb1-97f2-4fe7-9495-a1a58409614d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "e62a504b-beb9-4f9a-a37f-04a2958be8da",
+      "name": "Read shell output - default",
+      "request": {
+        "urlPathTemplate": "/api/shell/{id}/output",
+        "method": "GET",
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"output\": \"output\",\n    \"cursor\": 1,\n    \"size\": 1,\n    \"truncated\": true\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e62a504b-beb9-4f9a-a37f-04a2958be8da",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "c21f80cc-8514-476d-b454-fa9f59a37a26",
+      "name": "List references - default",
+      "request": {
+        "urlPathTemplate": "/api/reference",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"name\": \"name\",\n      \"path\": \"path\",\n      \"description\": \"description\",\n      \"hidden\": true,\n      \"source\": {\n        \"path\": \"path\",\n        \"type\": \"local\"\n      }\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "c21f80cc-8514-476d-b454-fa9f59a37a26",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "b5b33b1a-214d-4e4c-a7d0-0ec11ff0140e",
+      "name": "List worktrees - default",
+      "request": {
+        "urlPathTemplate": "/api/worktree",
+        "method": "GET",
+        "queryParameters": {
+          "projectID": {
+            "equalTo": "projectID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"directory\": \"directory\",\n    \"strategy\": \"strategy\"\n  }\n]",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "b5b33b1a-214d-4e4c-a7d0-0ec11ff0140e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "5117afa9-a337-4ecf-bfd2-f591206f74ae",
+      "name": "Create worktree - default",
+      "request": {
+        "urlPathTemplate": "/api/worktree",
+        "method": "POST"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"directory\": \"directory\"\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "5117afa9-a337-4ecf-bfd2-f591206f74ae",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "bb8d875a-0d07-47bd-a4d9-f8916dc1afad",
+      "name": "Remove worktree - default",
+      "request": {
+        "urlPathTemplate": "/api/worktree",
+        "method": "DELETE"
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "bb8d875a-0d07-47bd-a4d9-f8916dc1afad",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "4249a9eb-c5dd-41ea-bce3-a80eef3f23a7",
+      "name": "Refresh worktrees - default",
+      "request": {
+        "urlPathTemplate": "/api/worktree/refresh",
+        "method": "POST"
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "4249a9eb-c5dd-41ea-bce3-a80eef3f23a7",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "caf3245b-14b8-4663-bc39-966e30726c2a",
+      "name": "Initialize VCS repository - default",
+      "request": {
+        "urlPathTemplate": "/api/vcs/init",
+        "method": "POST"
+      },
+      "response": {
+        "status": 200,
+        "body": "\"\"",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "caf3245b-14b8-4663-bc39-966e30726c2a",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "3ee96c07-4f1c-4acb-84f4-5985a6afa25c",
+      "name": "VCS info - default",
+      "request": {
+        "urlPathTemplate": "/api/vcs",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"provider\": \"provider\",\n    \"branch\": {\n      \"current\": \"current\",\n      \"default\": \"default\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "3ee96c07-4f1c-4acb-84f4-5985a6afa25c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "e8fe41b0-03a4-4215-a2e5-a7ca2a521c61",
+      "name": "VCS review base - default",
+      "request": {
+        "urlPathTemplate": "/api/vcs/base",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"name\": \"name\",\n    \"ref\": \"ref\",\n    \"source\": \"reflog\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e8fe41b0-03a4-4215-a2e5-a7ca2a521c61",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "33800e16-f0cc-4686-9209-1fb39284434a",
+      "name": "VCS status - default",
+      "request": {
+        "urlPathTemplate": "/api/vcs/status",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"file\": \"file\",\n      \"additions\": 1,\n      \"deletions\": 1,\n      \"status\": \"added\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "33800e16-f0cc-4686-9209-1fb39284434a",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "d9932a55-a2bf-4e34-8ccd-f8728cc7fe5d",
+      "name": "VCS branches - default",
+      "request": {
+        "urlPathTemplate": "/api/vcs/branch",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    \"data\"\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d9932a55-a2bf-4e34-8ccd-f8728cc7fe5d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "0ecb961c-73d2-4289-9a10-eb957ea91545",
+      "name": "VCS diff - default",
+      "request": {
+        "urlPathTemplate": "/api/vcs/diff",
+        "method": "GET",
+        "queryParameters": {
+          "mode": {
+            "equalTo": "working"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"file\": \"file\",\n      \"patch\": \"patch\",\n      \"additions\": 1,\n      \"deletions\": 1,\n      \"status\": \"added\",\n      \"more\": true\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "0ecb961c-73d2-4289-9a10-eb957ea91545",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "8c1a6327-56ef-4674-8822-0767ec67cf7a",
+      "name": "List web search providers - default",
+      "request": {
+        "urlPathTemplate": "/api/websearch/provider",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8c1a6327-56ef-4674-8822-0767ec67cf7a",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "6fba4754-b547-44cd-872c-93e752af0cc1",
+      "name": "Search the web - default",
+      "request": {
+        "urlPathTemplate": "/api/websearch",
+        "method": "POST"
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"providerID\": \"providerID\",\n    \"results\": [\n      {\n        \"url\": \"url\",\n        \"time\": {}\n      }\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "6fba4754-b547-44cd-872c-93e752af0cc1",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "6139bb1a-2aa9-40aa-8a42-ac7488438d4c",
+      "name": "Get configuration - default",
+      "request": {
+        "urlPathTemplate": "/api/config",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"path\": \"path\",\n    \"info\": {\n      \"$schema\": \"$schema\",\n      \"shell\": \"shell\",\n      \"model\": \"model\",\n      \"default_agent\": \"default_agent\",\n      \"update\": \"disable\",\n      \"share\": \"manual\",\n      \"username\": \"username\",\n      \"timezone\": \"timezone\",\n      \"automations\": true,\n      \"permissions\": [\n        {\n          \"action\": \"action\",\n          \"resource\": \"resource\",\n          \"effect\": \"allow\"\n        }\n      ],\n      \"policies\": [\n        {\n          \"action\": \"provider.use\",\n          \"resource\": \"resource\",\n          \"effect\": \"allow\"\n        }\n      ],\n      \"agents\": {\n        \"key\": {}\n      },\n      \"snapshots\": true,\n      \"formatter\": true,\n      \"lsp\": true,\n      \"skills\": [\n        \"skills\"\n      ],\n      \"commands\": {\n        \"key\": {\n          \"template\": \"template\"\n        }\n      },\n      \"instructions\": [\n        \"instructions\"\n      ],\n      \"references\": {\n        \"key\": \"value\"\n      },\n      \"websearch\": true,\n      \"plugins\": [\n        \"plugins\"\n      ],\n      \"worktree\": {\n        \"directory\": \"directory\"\n      },\n      \"warming\": true,\n      \"providers\": {\n        \"key\": {}\n      }\n    },\n    \"type\": \"document\"\n  }\n]",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "6139bb1a-2aa9-40aa-8a42-ac7488438d4c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "d18c02f0-e0ff-4a44-8eed-50f6d845fd07",
+      "name": "List available shells - default",
+      "request": {
+        "urlPathTemplate": "/api/config/shell",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "body": "[\n  {\n    \"path\": \"path\",\n    \"name\": \"name\",\n    \"acceptable\": true\n  }\n]",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d18c02f0-e0ff-4a44-8eed-50f6d845fd07",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    }
+  ],
+  "meta": {
+    "total": 110
+  }
+}

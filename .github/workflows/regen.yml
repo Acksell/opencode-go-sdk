@@ -1,20 +1,32 @@
 name: regen
 
-# Automated regeneration of the SDK from upstream opencode. Runs:
+# Automated regeneration of the SDKs from upstream opencode. Runs:
 #   - On manual trigger (workflow_dispatch)
 #   - Daily at 03:00 UTC
 #
-# Each run syncs against the LATEST upstream GitHub release (not the dev
-# branch), and the SDK tag mirrors the upstream version: upstream v1.17.18 →
-# sdk/v1.17.18. If that tag already exists the run exits early — nothing new
-# to sync. Only the latest release is taken; upstream versions published and
-# superseded between runs get no tag (gaps are acceptable). GitHub Actions
-# cannot subscribe to another repo's release events, hence cron polling.
+# opencode ships two major lines side by side, each with its own server API,
+# so there is one job per major:
 #
-# The job fails fast if generation fails or the resulting SDK doesn't
+#   major 1 → sdk/     module github.com/acksell/opencode-go-sdk/sdk     tags sdk/v1.x.y
+#   major 2 → sdk/v2/  module github.com/acksell/opencode-go-sdk/sdk/v2  tags sdk/v2.x.y
+#
+# Each job syncs against the newest published upstream release of its major
+# (not the dev branch; GitHub's single "latest release" only ever names one
+# line), and the SDK tag mirrors the upstream version: upstream v2.4.3 →
+# sdk/v2.4.3. If that tag already exists the job exits early — nothing new to
+# sync. Only the newest release is taken; versions published and superseded
+# between runs get no tag (gaps are acceptable). GitHub Actions cannot
+# subscribe to another repo's release events, hence cron polling.
+#
+# A job fails fast if generation fails or the resulting SDK doesn't
 # build/test. Only once generate + build + test all pass does it commit the
 # regenerated SDK to main, tag it with the mirrored version, and cut a GitHub
-# release.
+# release. A failure in one major doesn't block the other (fail-fast: false).
+#
+# The jobs run one at a time (max-parallel: 1) because both push to main. The
+# second job checked out main before the first one pushed, so it rebases onto
+# origin/main before pushing; the majors touch disjoint files, so the rebase
+# is clean.
 #
 # Publishing pushes a commit + tag straight to main. main is protected by a
 # repository ruleset, and on a personal repo the only actors that can bypass it
@@ -39,7 +51,13 @@ permissions:
 
 jobs:
   regen:
+    name: regen v${{ matrix.major }}
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        major: [1, 2]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,10 +70,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          upstream="$(gh api repos/anomalyco/opencode/releases/latest --jq .tag_name)"
-          # If upstream ever ships v2.x, Go requires a /v2 module-path suffix
-          # for the mirrored tag to resolve — revisit the scheme then.
-          [[ "$upstream" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "unexpected upstream tag: $upstream"; exit 1; }
+          upstream="$(python3 scripts/resolve-upstream-release.py ${{ matrix.major }})"
+          [[ "$upstream" =~ ^v${{ matrix.major }}\.[0-9]+\.[0-9]+$ ]] || { echo "unexpected upstream tag: $upstream"; exit 1; }
+          # Both modules live under sdk/, so both carry the sdk/ tag prefix
+          # (the /v2 major-version suffix is not part of the prefix).
           tag="sdk/${upstream}"
           skip=false
           # Only skip on main; off-main dispatches always exercise the full
@@ -92,13 +110,13 @@ jobs:
 
       - name: pull + trim + generate
         if: steps.upstream.outputs.skip != 'true'
-        run: make regen OPENCODE_REF=${{ steps.upstream.outputs.upstream }}
+        run: make regen MAJOR=${{ matrix.major }} OPENCODE_REF=${{ steps.upstream.outputs.upstream }}
         env:
           FERN_TOKEN: ${{ secrets.FERN_TOKEN }}
 
       - name: build + test generated SDK
         if: steps.upstream.outputs.skip != 'true'
-        run: make test
+        run: make test MAJOR=${{ matrix.major }}
 
       - name: commit, tag, and release
         if: steps.upstream.outputs.skip != 'true'
@@ -114,12 +132,12 @@ jobs:
             exit 0
           fi
 
-          # The SDK tag mirrors the upstream release version. The module lives
-          # in the sdk/ subdir, so release tags must carry the sdk/ path prefix
-          # for `go get github.com/acksell/opencode-go-sdk/sdk@vX.Y.Z` to resolve.
+          major="${{ matrix.major }}"
           upstream="${{ steps.upstream.outputs.upstream }}"
           tag="${{ steps.upstream.outputs.tag }}"
-          echo "Releasing $tag (upstream $upstream)"
+          module="github.com/acksell/opencode-go-sdk/sdk"
+          [ "$major" = 1 ] || module="$module/v$major"
+          echo "Releasing $tag (upstream $upstream, module $module)"
 
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -127,8 +145,11 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git add -A
             git commit -m "regen: sync upstream opencode ${upstream} (${tag})"
-            git push origin HEAD:main
           fi
+          # The other major's job may have pushed to main since this job
+          # checked it out. The majors touch disjoint files, so this is clean.
+          git pull --rebase origin main
+          git push origin HEAD:main
 
           # Byte-identical output → no commit; tag HEAD anyway. The tag IS the
           # version claim, and multiple sdk tags on one commit are fine for Go.
@@ -142,11 +163,17 @@ jobs:
             echo "Mirrors upstream release [anomalyco/opencode ${upstream}](https://github.com/anomalyco/opencode/releases/tag/${upstream})."
             echo
             echo '```'
-            echo "go get github.com/acksell/opencode-go-sdk/sdk@$tag"
+            echo "go get $module@$tag"
             echo '```'
           } >"$notes_file"
+
+          # Mirror upstream: the "Latest" badge stays on the 1.x line while
+          # upstream keeps it there. Flip this when upstream moves it to 2.x.
+          latest=false
+          [ "$major" = 1 ] && latest=true
 
           gh release create "$tag" \
             --repo "${{ github.repository }}" \
             --title "$tag" \
+            --latest="$latest" \
             --notes-file "$notes_file"
