@@ -289,17 +289,17 @@ func (c ConfigAgentEncodedMode) Ptr() *ConfigAgentEncodedMode {
 }
 
 type ConfigAgentEncodedModel struct {
-	String                       string
+	ConfigModelShort             ConfigModelShort
 	ConfigAgentEncodedModelModel *ConfigAgentEncodedModelModel
 
 	typ string
 }
 
-func (c *ConfigAgentEncodedModel) GetString() string {
+func (c *ConfigAgentEncodedModel) GetConfigModelShort() ConfigModelShort {
 	if c == nil {
 		return ""
 	}
-	return c.String
+	return c.ConfigModelShort
 }
 
 func (c *ConfigAgentEncodedModel) GetConfigAgentEncodedModelModel() *ConfigAgentEncodedModelModel {
@@ -310,10 +310,10 @@ func (c *ConfigAgentEncodedModel) GetConfigAgentEncodedModelModel() *ConfigAgent
 }
 
 func (c *ConfigAgentEncodedModel) UnmarshalJSON(data []byte) error {
-	var valueString string
-	if err := json.Unmarshal(data, &valueString); err == nil {
-		c.typ = "String"
-		c.String = valueString
+	var valueConfigModelShort ConfigModelShort
+	if err := json.Unmarshal(data, &valueConfigModelShort); err == nil {
+		c.typ = "ConfigModelShort"
+		c.ConfigModelShort = valueConfigModelShort
 		return nil
 	}
 	valueConfigAgentEncodedModelModel := new(ConfigAgentEncodedModelModel)
@@ -326,8 +326,8 @@ func (c *ConfigAgentEncodedModel) UnmarshalJSON(data []byte) error {
 }
 
 func (c ConfigAgentEncodedModel) MarshalJSON() ([]byte, error) {
-	if c.typ == "String" || c.String != "" {
-		return json.Marshal(c.String)
+	if c.typ == "ConfigModelShort" || c.ConfigModelShort != "" {
+		return json.Marshal(c.ConfigModelShort)
 	}
 	if c.typ == "ConfigAgentEncodedModelModel" || c.ConfigAgentEncodedModelModel != nil {
 		return json.Marshal(c.ConfigAgentEncodedModelModel)
@@ -336,13 +336,13 @@ func (c ConfigAgentEncodedModel) MarshalJSON() ([]byte, error) {
 }
 
 type ConfigAgentEncodedModelVisitor interface {
-	VisitString(string) error
+	VisitConfigModelShort(ConfigModelShort) error
 	VisitConfigAgentEncodedModelModel(*ConfigAgentEncodedModelModel) error
 }
 
 func (c *ConfigAgentEncodedModel) Accept(visitor ConfigAgentEncodedModelVisitor) error {
-	if c.typ == "String" || c.String != "" {
-		return visitor.VisitString(c.String)
+	if c.typ == "ConfigModelShort" || c.ConfigModelShort != "" {
+		return visitor.VisitConfigModelShort(c.ConfigModelShort)
 	}
 	if c.typ == "ConfigAgentEncodedModelModel" || c.ConfigAgentEncodedModelModel != nil {
 		return visitor.VisitConfigAgentEncodedModelModel(c.ConfigAgentEncodedModelModel)
@@ -732,17 +732,17 @@ func (c *ConfigCommandEncoded) String() string {
 }
 
 type ConfigCommandEncodedModel struct {
-	String                         string
+	ConfigModelShort               ConfigModelShort
 	ConfigCommandEncodedModelModel *ConfigCommandEncodedModelModel
 
 	typ string
 }
 
-func (c *ConfigCommandEncodedModel) GetString() string {
+func (c *ConfigCommandEncodedModel) GetConfigModelShort() ConfigModelShort {
 	if c == nil {
 		return ""
 	}
-	return c.String
+	return c.ConfigModelShort
 }
 
 func (c *ConfigCommandEncodedModel) GetConfigCommandEncodedModelModel() *ConfigCommandEncodedModelModel {
@@ -753,10 +753,10 @@ func (c *ConfigCommandEncodedModel) GetConfigCommandEncodedModelModel() *ConfigC
 }
 
 func (c *ConfigCommandEncodedModel) UnmarshalJSON(data []byte) error {
-	var valueString string
-	if err := json.Unmarshal(data, &valueString); err == nil {
-		c.typ = "String"
-		c.String = valueString
+	var valueConfigModelShort ConfigModelShort
+	if err := json.Unmarshal(data, &valueConfigModelShort); err == nil {
+		c.typ = "ConfigModelShort"
+		c.ConfigModelShort = valueConfigModelShort
 		return nil
 	}
 	valueConfigCommandEncodedModelModel := new(ConfigCommandEncodedModelModel)
@@ -769,8 +769,8 @@ func (c *ConfigCommandEncodedModel) UnmarshalJSON(data []byte) error {
 }
 
 func (c ConfigCommandEncodedModel) MarshalJSON() ([]byte, error) {
-	if c.typ == "String" || c.String != "" {
-		return json.Marshal(c.String)
+	if c.typ == "ConfigModelShort" || c.ConfigModelShort != "" {
+		return json.Marshal(c.ConfigModelShort)
 	}
 	if c.typ == "ConfigCommandEncodedModelModel" || c.ConfigCommandEncodedModelModel != nil {
 		return json.Marshal(c.ConfigCommandEncodedModelModel)
@@ -779,13 +779,13 @@ func (c ConfigCommandEncodedModel) MarshalJSON() ([]byte, error) {
 }
 
 type ConfigCommandEncodedModelVisitor interface {
-	VisitString(string) error
+	VisitConfigModelShort(ConfigModelShort) error
 	VisitConfigCommandEncodedModelModel(*ConfigCommandEncodedModelModel) error
 }
 
 func (c *ConfigCommandEncodedModel) Accept(visitor ConfigCommandEncodedModelVisitor) error {
-	if c.typ == "String" || c.String != "" {
-		return visitor.VisitString(c.String)
+	if c.typ == "ConfigModelShort" || c.ConfigModelShort != "" {
+		return visitor.VisitConfigModelShort(c.ConfigModelShort)
 	}
 	if c.typ == "ConfigCommandEncodedModelModel" || c.ConfigCommandEncodedModelModel != nil {
 		return visitor.VisitConfigCommandEncodedModelModel(c.ConfigCommandEncodedModelModel)
@@ -2363,24 +2363,25 @@ var (
 	configInfoEncodedExperimentalFieldMediaBlob            = big.NewInt(1 << 4)
 	configInfoEncodedExperimentalFieldArtifacts            = big.NewInt(1 << 5)
 	configInfoEncodedExperimentalFieldConsoleWatches       = big.NewInt(1 << 6)
-	configInfoEncodedExperimentalFieldRecommendedAPI       = big.NewInt(1 << 7)
-	configInfoEncodedExperimentalFieldModelSpeeds          = big.NewInt(1 << 8)
-	configInfoEncodedExperimentalFieldFullCodemode         = big.NewInt(1 << 9)
-	configInfoEncodedExperimentalFieldCodemodeAgents       = big.NewInt(1 << 10)
-	configInfoEncodedExperimentalFieldMachines             = big.NewInt(1 << 11)
-	configInfoEncodedExperimentalFieldHomeMemory           = big.NewInt(1 << 12)
-	configInfoEncodedExperimentalFieldProjectOverlay       = big.NewInt(1 << 13)
-	configInfoEncodedExperimentalFieldOpencodeAPI          = big.NewInt(1 << 14)
+	configInfoEncodedExperimentalFieldModelSpeeds          = big.NewInt(1 << 7)
+	configInfoEncodedExperimentalFieldFullCodemode         = big.NewInt(1 << 8)
+	configInfoEncodedExperimentalFieldCodemodeAgents       = big.NewInt(1 << 9)
+	configInfoEncodedExperimentalFieldMachines             = big.NewInt(1 << 10)
+	configInfoEncodedExperimentalFieldHomeMemory           = big.NewInt(1 << 11)
+	configInfoEncodedExperimentalFieldProjectOverlay       = big.NewInt(1 << 12)
+	configInfoEncodedExperimentalFieldOpencodeAPI          = big.NewInt(1 << 13)
+	configInfoEncodedExperimentalFieldMcpResilience        = big.NewInt(1 << 14)
 	configInfoEncodedExperimentalFieldMcpSkills            = big.NewInt(1 << 15)
 	configInfoEncodedExperimentalFieldCompactionJobs       = big.NewInt(1 << 16)
 	configInfoEncodedExperimentalFieldSqliteFts            = big.NewInt(1 << 17)
-	configInfoEncodedExperimentalFieldBrowserStreamTunnel  = big.NewInt(1 << 18)
-	configInfoEncodedExperimentalFieldVideoGenerate        = big.NewInt(1 << 19)
-	configInfoEncodedExperimentalFieldPartRows             = big.NewInt(1 << 20)
-	configInfoEncodedExperimentalFieldImageGenerate        = big.NewInt(1 << 21)
-	configInfoEncodedExperimentalFieldSubagentDepth        = big.NewInt(1 << 22)
-	configInfoEncodedExperimentalFieldLocationIdleTimeout  = big.NewInt(1 << 23)
-	configInfoEncodedExperimentalFieldPolicies             = big.NewInt(1 << 24)
+	configInfoEncodedExperimentalFieldGoogleAiPlan         = big.NewInt(1 << 18)
+	configInfoEncodedExperimentalFieldBrowserStreamTunnel  = big.NewInt(1 << 19)
+	configInfoEncodedExperimentalFieldVideoGenerate        = big.NewInt(1 << 20)
+	configInfoEncodedExperimentalFieldPartRows             = big.NewInt(1 << 21)
+	configInfoEncodedExperimentalFieldImageGenerate        = big.NewInt(1 << 22)
+	configInfoEncodedExperimentalFieldSubagentDepth        = big.NewInt(1 << 23)
+	configInfoEncodedExperimentalFieldLocationIdleTimeout  = big.NewInt(1 << 24)
+	configInfoEncodedExperimentalFieldPolicies             = big.NewInt(1 << 25)
 )
 
 type ConfigInfoEncodedExperimental struct {
@@ -2391,7 +2392,6 @@ type ConfigInfoEncodedExperimental struct {
 	MediaBlob            *bool                                             `json:"media_blob,omitempty" url:"media_blob,omitempty"`
 	Artifacts            *bool                                             `json:"artifacts,omitempty" url:"artifacts,omitempty"`
 	ConsoleWatches       *bool                                             `json:"console_watches,omitempty" url:"console_watches,omitempty"`
-	RecommendedAPI       *bool                                             `json:"recommended_api,omitempty" url:"recommended_api,omitempty"`
 	ModelSpeeds          *bool                                             `json:"model_speeds,omitempty" url:"model_speeds,omitempty"`
 	FullCodemode         *bool                                             `json:"full_codemode,omitempty" url:"full_codemode,omitempty"`
 	CodemodeAgents       *bool                                             `json:"codemode_agents,omitempty" url:"codemode_agents,omitempty"`
@@ -2399,9 +2399,11 @@ type ConfigInfoEncodedExperimental struct {
 	HomeMemory           *bool                                             `json:"home_memory,omitempty" url:"home_memory,omitempty"`
 	ProjectOverlay       *bool                                             `json:"project_overlay,omitempty" url:"project_overlay,omitempty"`
 	OpencodeAPI          *bool                                             `json:"opencode_api,omitempty" url:"opencode_api,omitempty"`
+	McpResilience        *bool                                             `json:"mcp_resilience,omitempty" url:"mcp_resilience,omitempty"`
 	McpSkills            *bool                                             `json:"mcp_skills,omitempty" url:"mcp_skills,omitempty"`
 	CompactionJobs       *bool                                             `json:"compaction_jobs,omitempty" url:"compaction_jobs,omitempty"`
 	SqliteFts            *bool                                             `json:"sqlite_fts,omitempty" url:"sqlite_fts,omitempty"`
+	GoogleAiPlan         *bool                                             `json:"google_ai_plan,omitempty" url:"google_ai_plan,omitempty"`
 	BrowserStreamTunnel  *bool                                             `json:"browser_stream_tunnel,omitempty" url:"browser_stream_tunnel,omitempty"`
 	VideoGenerate        *ConfigInfoEncodedExperimentalVideoGenerate       `json:"video_generate,omitempty" url:"video_generate,omitempty"`
 	PartRows             *bool                                             `json:"part_rows,omitempty" url:"part_rows,omitempty"`
@@ -2466,13 +2468,6 @@ func (c *ConfigInfoEncodedExperimental) GetConsoleWatches() *bool {
 	return c.ConsoleWatches
 }
 
-func (c *ConfigInfoEncodedExperimental) GetRecommendedAPI() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.RecommendedAPI
-}
-
 func (c *ConfigInfoEncodedExperimental) GetModelSpeeds() *bool {
 	if c == nil {
 		return nil
@@ -2522,6 +2517,13 @@ func (c *ConfigInfoEncodedExperimental) GetOpencodeAPI() *bool {
 	return c.OpencodeAPI
 }
 
+func (c *ConfigInfoEncodedExperimental) GetMcpResilience() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.McpResilience
+}
+
 func (c *ConfigInfoEncodedExperimental) GetMcpSkills() *bool {
 	if c == nil {
 		return nil
@@ -2541,6 +2543,13 @@ func (c *ConfigInfoEncodedExperimental) GetSqliteFts() *bool {
 		return nil
 	}
 	return c.SqliteFts
+}
+
+func (c *ConfigInfoEncodedExperimental) GetGoogleAiPlan() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.GoogleAiPlan
 }
 
 func (c *ConfigInfoEncodedExperimental) GetBrowserStreamTunnel() *bool {
@@ -2655,13 +2664,6 @@ func (c *ConfigInfoEncodedExperimental) SetConsoleWatches(consoleWatches *bool) 
 	c.require(configInfoEncodedExperimentalFieldConsoleWatches)
 }
 
-// SetRecommendedAPI sets the RecommendedAPI field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetRecommendedAPI(recommendedAPI *bool) {
-	c.RecommendedAPI = recommendedAPI
-	c.require(configInfoEncodedExperimentalFieldRecommendedAPI)
-}
-
 // SetModelSpeeds sets the ModelSpeeds field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigInfoEncodedExperimental) SetModelSpeeds(modelSpeeds *bool) {
@@ -2711,6 +2713,13 @@ func (c *ConfigInfoEncodedExperimental) SetOpencodeAPI(opencodeAPI *bool) {
 	c.require(configInfoEncodedExperimentalFieldOpencodeAPI)
 }
 
+// SetMcpResilience sets the McpResilience field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetMcpResilience(mcpResilience *bool) {
+	c.McpResilience = mcpResilience
+	c.require(configInfoEncodedExperimentalFieldMcpResilience)
+}
+
 // SetMcpSkills sets the McpSkills field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigInfoEncodedExperimental) SetMcpSkills(mcpSkills *bool) {
@@ -2730,6 +2739,13 @@ func (c *ConfigInfoEncodedExperimental) SetCompactionJobs(compactionJobs *bool) 
 func (c *ConfigInfoEncodedExperimental) SetSqliteFts(sqliteFts *bool) {
 	c.SqliteFts = sqliteFts
 	c.require(configInfoEncodedExperimentalFieldSqliteFts)
+}
+
+// SetGoogleAiPlan sets the GoogleAiPlan field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetGoogleAiPlan(googleAiPlan *bool) {
+	c.GoogleAiPlan = googleAiPlan
+	c.require(configInfoEncodedExperimentalFieldGoogleAiPlan)
 }
 
 // SetBrowserStreamTunnel sets the BrowserStreamTunnel field and marks it as non-optional;
@@ -2970,17 +2986,17 @@ func (c *ConfigInfoEncodedExperimentalImageGenerateModel) String() string {
 }
 
 type ConfigInfoEncodedExperimentalImageGenerateModelModel struct {
-	String                                                    string
+	ConfigModelShort                                          ConfigModelShort
 	ConfigInfoEncodedExperimentalImageGenerateModelModelModel *ConfigInfoEncodedExperimentalImageGenerateModelModelModel
 
 	typ string
 }
 
-func (c *ConfigInfoEncodedExperimentalImageGenerateModelModel) GetString() string {
+func (c *ConfigInfoEncodedExperimentalImageGenerateModelModel) GetConfigModelShort() ConfigModelShort {
 	if c == nil {
 		return ""
 	}
-	return c.String
+	return c.ConfigModelShort
 }
 
 func (c *ConfigInfoEncodedExperimentalImageGenerateModelModel) GetConfigInfoEncodedExperimentalImageGenerateModelModelModel() *ConfigInfoEncodedExperimentalImageGenerateModelModelModel {
@@ -2991,10 +3007,10 @@ func (c *ConfigInfoEncodedExperimentalImageGenerateModelModel) GetConfigInfoEnco
 }
 
 func (c *ConfigInfoEncodedExperimentalImageGenerateModelModel) UnmarshalJSON(data []byte) error {
-	var valueString string
-	if err := json.Unmarshal(data, &valueString); err == nil {
-		c.typ = "String"
-		c.String = valueString
+	var valueConfigModelShort ConfigModelShort
+	if err := json.Unmarshal(data, &valueConfigModelShort); err == nil {
+		c.typ = "ConfigModelShort"
+		c.ConfigModelShort = valueConfigModelShort
 		return nil
 	}
 	valueConfigInfoEncodedExperimentalImageGenerateModelModelModel := new(ConfigInfoEncodedExperimentalImageGenerateModelModelModel)
@@ -3007,8 +3023,8 @@ func (c *ConfigInfoEncodedExperimentalImageGenerateModelModel) UnmarshalJSON(dat
 }
 
 func (c ConfigInfoEncodedExperimentalImageGenerateModelModel) MarshalJSON() ([]byte, error) {
-	if c.typ == "String" || c.String != "" {
-		return json.Marshal(c.String)
+	if c.typ == "ConfigModelShort" || c.ConfigModelShort != "" {
+		return json.Marshal(c.ConfigModelShort)
 	}
 	if c.typ == "ConfigInfoEncodedExperimentalImageGenerateModelModelModel" || c.ConfigInfoEncodedExperimentalImageGenerateModelModelModel != nil {
 		return json.Marshal(c.ConfigInfoEncodedExperimentalImageGenerateModelModelModel)
@@ -3017,13 +3033,13 @@ func (c ConfigInfoEncodedExperimentalImageGenerateModelModel) MarshalJSON() ([]b
 }
 
 type ConfigInfoEncodedExperimentalImageGenerateModelModelVisitor interface {
-	VisitString(string) error
+	VisitConfigModelShort(ConfigModelShort) error
 	VisitConfigInfoEncodedExperimentalImageGenerateModelModelModel(*ConfigInfoEncodedExperimentalImageGenerateModelModelModel) error
 }
 
 func (c *ConfigInfoEncodedExperimentalImageGenerateModelModel) Accept(visitor ConfigInfoEncodedExperimentalImageGenerateModelModelVisitor) error {
-	if c.typ == "String" || c.String != "" {
-		return visitor.VisitString(c.String)
+	if c.typ == "ConfigModelShort" || c.ConfigModelShort != "" {
+		return visitor.VisitConfigModelShort(c.ConfigModelShort)
 	}
 	if c.typ == "ConfigInfoEncodedExperimentalImageGenerateModelModelModel" || c.ConfigInfoEncodedExperimentalImageGenerateModelModelModel != nil {
 		return visitor.VisitConfigInfoEncodedExperimentalImageGenerateModelModelModel(c.ConfigInfoEncodedExperimentalImageGenerateModelModelModel)
@@ -3328,14 +3344,16 @@ func (c *ConfigInfoEncodedExperimentalPoliciesItem) String() string {
 type ConfigInfoEncodedExperimentalPoliciesItemAction string
 
 const (
-	ConfigInfoEncodedExperimentalPoliciesItemActionProviderUse        ConfigInfoEncodedExperimentalPoliciesItemAction = "provider.use"
-	ConfigInfoEncodedExperimentalPoliciesItemActionToolUse            ConfigInfoEncodedExperimentalPoliciesItemAction = "tool.use"
-	ConfigInfoEncodedExperimentalPoliciesItemActionIntegrationConnect ConfigInfoEncodedExperimentalPoliciesItemAction = "integration.connect"
-	ConfigInfoEncodedExperimentalPoliciesItemActionIntegrationUse     ConfigInfoEncodedExperimentalPoliciesItemAction = "integration.use"
-	ConfigInfoEncodedExperimentalPoliciesItemActionMcpUse             ConfigInfoEncodedExperimentalPoliciesItemAction = "mcp.use"
-	ConfigInfoEncodedExperimentalPoliciesItemActionSkillUse           ConfigInfoEncodedExperimentalPoliciesItemAction = "skill.use"
-	ConfigInfoEncodedExperimentalPoliciesItemActionPluginUse          ConfigInfoEncodedExperimentalPoliciesItemAction = "plugin.use"
-	ConfigInfoEncodedExperimentalPoliciesItemActionWebsearchUse       ConfigInfoEncodedExperimentalPoliciesItemAction = "websearch.use"
+	ConfigInfoEncodedExperimentalPoliciesItemActionProviderUse                ConfigInfoEncodedExperimentalPoliciesItemAction = "provider.use"
+	ConfigInfoEncodedExperimentalPoliciesItemActionToolUse                    ConfigInfoEncodedExperimentalPoliciesItemAction = "tool.use"
+	ConfigInfoEncodedExperimentalPoliciesItemActionExperimentalToolAuto       ConfigInfoEncodedExperimentalPoliciesItemAction = "experimental.tool.auto"
+	ConfigInfoEncodedExperimentalPoliciesItemActionExperimentalPermissionSave ConfigInfoEncodedExperimentalPoliciesItemAction = "experimental.permission.save"
+	ConfigInfoEncodedExperimentalPoliciesItemActionIntegrationConnect         ConfigInfoEncodedExperimentalPoliciesItemAction = "integration.connect"
+	ConfigInfoEncodedExperimentalPoliciesItemActionIntegrationUse             ConfigInfoEncodedExperimentalPoliciesItemAction = "integration.use"
+	ConfigInfoEncodedExperimentalPoliciesItemActionMcpUse                     ConfigInfoEncodedExperimentalPoliciesItemAction = "mcp.use"
+	ConfigInfoEncodedExperimentalPoliciesItemActionSkillUse                   ConfigInfoEncodedExperimentalPoliciesItemAction = "skill.use"
+	ConfigInfoEncodedExperimentalPoliciesItemActionPluginUse                  ConfigInfoEncodedExperimentalPoliciesItemAction = "plugin.use"
+	ConfigInfoEncodedExperimentalPoliciesItemActionWebsearchUse               ConfigInfoEncodedExperimentalPoliciesItemAction = "websearch.use"
 )
 
 func NewConfigInfoEncodedExperimentalPoliciesItemActionFromString(s string) (ConfigInfoEncodedExperimentalPoliciesItemAction, error) {
@@ -3344,6 +3362,10 @@ func NewConfigInfoEncodedExperimentalPoliciesItemActionFromString(s string) (Con
 		return ConfigInfoEncodedExperimentalPoliciesItemActionProviderUse, nil
 	case "tool.use":
 		return ConfigInfoEncodedExperimentalPoliciesItemActionToolUse, nil
+	case "experimental.tool.auto":
+		return ConfigInfoEncodedExperimentalPoliciesItemActionExperimentalToolAuto, nil
+	case "experimental.permission.save":
+		return ConfigInfoEncodedExperimentalPoliciesItemActionExperimentalPermissionSave, nil
 	case "integration.connect":
 		return ConfigInfoEncodedExperimentalPoliciesItemActionIntegrationConnect, nil
 	case "integration.use":
@@ -3534,17 +3556,17 @@ func (c *ConfigInfoEncodedExperimentalVideoGenerateModel) String() string {
 }
 
 type ConfigInfoEncodedExperimentalVideoGenerateModelModel struct {
-	String                                                    string
+	ConfigModelShort                                          ConfigModelShort
 	ConfigInfoEncodedExperimentalVideoGenerateModelModelModel *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel
 
 	typ string
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModel) GetString() string {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModel) GetConfigModelShort() ConfigModelShort {
 	if c == nil {
 		return ""
 	}
-	return c.String
+	return c.ConfigModelShort
 }
 
 func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModel) GetConfigInfoEncodedExperimentalVideoGenerateModelModelModel() *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel {
@@ -3555,10 +3577,10 @@ func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModel) GetConfigInfoEnco
 }
 
 func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModel) UnmarshalJSON(data []byte) error {
-	var valueString string
-	if err := json.Unmarshal(data, &valueString); err == nil {
-		c.typ = "String"
-		c.String = valueString
+	var valueConfigModelShort ConfigModelShort
+	if err := json.Unmarshal(data, &valueConfigModelShort); err == nil {
+		c.typ = "ConfigModelShort"
+		c.ConfigModelShort = valueConfigModelShort
 		return nil
 	}
 	valueConfigInfoEncodedExperimentalVideoGenerateModelModelModel := new(ConfigInfoEncodedExperimentalVideoGenerateModelModelModel)
@@ -3571,8 +3593,8 @@ func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModel) UnmarshalJSON(dat
 }
 
 func (c ConfigInfoEncodedExperimentalVideoGenerateModelModel) MarshalJSON() ([]byte, error) {
-	if c.typ == "String" || c.String != "" {
-		return json.Marshal(c.String)
+	if c.typ == "ConfigModelShort" || c.ConfigModelShort != "" {
+		return json.Marshal(c.ConfigModelShort)
 	}
 	if c.typ == "ConfigInfoEncodedExperimentalVideoGenerateModelModelModel" || c.ConfigInfoEncodedExperimentalVideoGenerateModelModelModel != nil {
 		return json.Marshal(c.ConfigInfoEncodedExperimentalVideoGenerateModelModelModel)
@@ -3581,13 +3603,13 @@ func (c ConfigInfoEncodedExperimentalVideoGenerateModelModel) MarshalJSON() ([]b
 }
 
 type ConfigInfoEncodedExperimentalVideoGenerateModelModelVisitor interface {
-	VisitString(string) error
+	VisitConfigModelShort(ConfigModelShort) error
 	VisitConfigInfoEncodedExperimentalVideoGenerateModelModelModel(*ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) error
 }
 
 func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModel) Accept(visitor ConfigInfoEncodedExperimentalVideoGenerateModelModelVisitor) error {
-	if c.typ == "String" || c.String != "" {
-		return visitor.VisitString(c.String)
+	if c.typ == "ConfigModelShort" || c.ConfigModelShort != "" {
+		return visitor.VisitConfigModelShort(c.ConfigModelShort)
 	}
 	if c.typ == "ConfigInfoEncodedExperimentalVideoGenerateModelModelModel" || c.ConfigInfoEncodedExperimentalVideoGenerateModelModelModel != nil {
 		return visitor.VisitConfigInfoEncodedExperimentalVideoGenerateModelModelModel(c.ConfigInfoEncodedExperimentalVideoGenerateModelModelModel)
@@ -4531,17 +4553,17 @@ func (c *ConfigInfoEncodedMediaImage) String() string {
 }
 
 type ConfigInfoEncodedModel struct {
-	String                      string
+	ConfigModelShort            ConfigModelShort
 	ConfigInfoEncodedModelModel *ConfigInfoEncodedModelModel
 
 	typ string
 }
 
-func (c *ConfigInfoEncodedModel) GetString() string {
+func (c *ConfigInfoEncodedModel) GetConfigModelShort() ConfigModelShort {
 	if c == nil {
 		return ""
 	}
-	return c.String
+	return c.ConfigModelShort
 }
 
 func (c *ConfigInfoEncodedModel) GetConfigInfoEncodedModelModel() *ConfigInfoEncodedModelModel {
@@ -4552,10 +4574,10 @@ func (c *ConfigInfoEncodedModel) GetConfigInfoEncodedModelModel() *ConfigInfoEnc
 }
 
 func (c *ConfigInfoEncodedModel) UnmarshalJSON(data []byte) error {
-	var valueString string
-	if err := json.Unmarshal(data, &valueString); err == nil {
-		c.typ = "String"
-		c.String = valueString
+	var valueConfigModelShort ConfigModelShort
+	if err := json.Unmarshal(data, &valueConfigModelShort); err == nil {
+		c.typ = "ConfigModelShort"
+		c.ConfigModelShort = valueConfigModelShort
 		return nil
 	}
 	valueConfigInfoEncodedModelModel := new(ConfigInfoEncodedModelModel)
@@ -4568,8 +4590,8 @@ func (c *ConfigInfoEncodedModel) UnmarshalJSON(data []byte) error {
 }
 
 func (c ConfigInfoEncodedModel) MarshalJSON() ([]byte, error) {
-	if c.typ == "String" || c.String != "" {
-		return json.Marshal(c.String)
+	if c.typ == "ConfigModelShort" || c.ConfigModelShort != "" {
+		return json.Marshal(c.ConfigModelShort)
 	}
 	if c.typ == "ConfigInfoEncodedModelModel" || c.ConfigInfoEncodedModelModel != nil {
 		return json.Marshal(c.ConfigInfoEncodedModelModel)
@@ -4578,13 +4600,13 @@ func (c ConfigInfoEncodedModel) MarshalJSON() ([]byte, error) {
 }
 
 type ConfigInfoEncodedModelVisitor interface {
-	VisitString(string) error
+	VisitConfigModelShort(ConfigModelShort) error
 	VisitConfigInfoEncodedModelModel(*ConfigInfoEncodedModelModel) error
 }
 
 func (c *ConfigInfoEncodedModel) Accept(visitor ConfigInfoEncodedModelVisitor) error {
-	if c.typ == "String" || c.String != "" {
-		return visitor.VisitString(c.String)
+	if c.typ == "ConfigModelShort" || c.ConfigModelShort != "" {
+		return visitor.VisitConfigModelShort(c.ConfigModelShort)
 	}
 	if c.typ == "ConfigInfoEncodedModelModel" || c.ConfigInfoEncodedModelModel != nil {
 		return visitor.VisitConfigInfoEncodedModelModel(c.ConfigInfoEncodedModelModel)
@@ -4889,14 +4911,16 @@ func (c *ConfigInfoEncodedPoliciesItem) String() string {
 type ConfigInfoEncodedPoliciesItemAction string
 
 const (
-	ConfigInfoEncodedPoliciesItemActionProviderUse        ConfigInfoEncodedPoliciesItemAction = "provider.use"
-	ConfigInfoEncodedPoliciesItemActionToolUse            ConfigInfoEncodedPoliciesItemAction = "tool.use"
-	ConfigInfoEncodedPoliciesItemActionIntegrationConnect ConfigInfoEncodedPoliciesItemAction = "integration.connect"
-	ConfigInfoEncodedPoliciesItemActionIntegrationUse     ConfigInfoEncodedPoliciesItemAction = "integration.use"
-	ConfigInfoEncodedPoliciesItemActionMcpUse             ConfigInfoEncodedPoliciesItemAction = "mcp.use"
-	ConfigInfoEncodedPoliciesItemActionSkillUse           ConfigInfoEncodedPoliciesItemAction = "skill.use"
-	ConfigInfoEncodedPoliciesItemActionPluginUse          ConfigInfoEncodedPoliciesItemAction = "plugin.use"
-	ConfigInfoEncodedPoliciesItemActionWebsearchUse       ConfigInfoEncodedPoliciesItemAction = "websearch.use"
+	ConfigInfoEncodedPoliciesItemActionProviderUse                ConfigInfoEncodedPoliciesItemAction = "provider.use"
+	ConfigInfoEncodedPoliciesItemActionToolUse                    ConfigInfoEncodedPoliciesItemAction = "tool.use"
+	ConfigInfoEncodedPoliciesItemActionExperimentalToolAuto       ConfigInfoEncodedPoliciesItemAction = "experimental.tool.auto"
+	ConfigInfoEncodedPoliciesItemActionExperimentalPermissionSave ConfigInfoEncodedPoliciesItemAction = "experimental.permission.save"
+	ConfigInfoEncodedPoliciesItemActionIntegrationConnect         ConfigInfoEncodedPoliciesItemAction = "integration.connect"
+	ConfigInfoEncodedPoliciesItemActionIntegrationUse             ConfigInfoEncodedPoliciesItemAction = "integration.use"
+	ConfigInfoEncodedPoliciesItemActionMcpUse                     ConfigInfoEncodedPoliciesItemAction = "mcp.use"
+	ConfigInfoEncodedPoliciesItemActionSkillUse                   ConfigInfoEncodedPoliciesItemAction = "skill.use"
+	ConfigInfoEncodedPoliciesItemActionPluginUse                  ConfigInfoEncodedPoliciesItemAction = "plugin.use"
+	ConfigInfoEncodedPoliciesItemActionWebsearchUse               ConfigInfoEncodedPoliciesItemAction = "websearch.use"
 )
 
 func NewConfigInfoEncodedPoliciesItemActionFromString(s string) (ConfigInfoEncodedPoliciesItemAction, error) {
@@ -4905,6 +4929,10 @@ func NewConfigInfoEncodedPoliciesItemActionFromString(s string) (ConfigInfoEncod
 		return ConfigInfoEncodedPoliciesItemActionProviderUse, nil
 	case "tool.use":
 		return ConfigInfoEncodedPoliciesItemActionToolUse, nil
+	case "experimental.tool.auto":
+		return ConfigInfoEncodedPoliciesItemActionExperimentalToolAuto, nil
+	case "experimental.permission.save":
+		return ConfigInfoEncodedPoliciesItemActionExperimentalPermissionSave, nil
 	case "integration.connect":
 		return ConfigInfoEncodedPoliciesItemActionIntegrationConnect, nil
 	case "integration.use":
@@ -7164,6 +7192,8 @@ func (c *ConfigModelSettings) String() string {
 	}
 	return fmt.Sprintf("%#v", c)
 }
+
+type ConfigModelShort = string
 
 var (
 	configModelVariantSettingsFieldCompaction = big.NewInt(1 << 0)

@@ -1329,7 +1329,7 @@ client.Session.Move(
 <dl>
 <dd>
 
-Send a user message and start the agent unless resume is false. Returns once the message is queued, not when the agent finishes: wait with POST /api/experimental/session/:sessionID/wait or the session.execution.* events, then read the reply with GET /api/session/:sessionID/message. An archived session is unarchived.
+Send a user message and start the agent unless resume is false. Returns once the message is queued, not when the agent finishes: wait with POST /api/experimental/session/:sessionID/wait or the session.execution.* events, then read the reply with GET /api/session/:sessionID/message.
 </dd>
 </dl>
 </dd>
@@ -1455,7 +1455,7 @@ client.Session.Prompt(
 <dl>
 <dd>
 
-Run a named command in the session. Most commands send a prompt, so like session.prompt this returns before the agent finishes. An archived session is unarchived.
+Run a named command in the session. Most commands send a prompt, so like session.prompt this returns before the agent finishes.
 </dd>
 </dl>
 </dd>
@@ -1566,7 +1566,7 @@ client.Session.Command(
 <dl>
 <dd>
 
-Activate a skill for a session by appending a skill message and resuming execution. An archived session is unarchived.
+Activate a skill for a session by appending a skill message and resuming execution.
 </dd>
 </dl>
 </dd>
@@ -1754,7 +1754,7 @@ client.Session.Synthetic(
 <dl>
 <dd>
 
-Execute one shell command in the session's working directory. Emits a shell.started event before execution and a shell.ended event with the merged output after. An archived session is unarchived.
+Execute one shell command in the session's working directory. Emits a shell.started event before execution and a shell.ended event with the merged output after.
 </dd>
 </dl>
 </dd>
