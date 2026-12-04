@@ -173,6 +173,14 @@ in the JSON, just not as typed fields.
    `type`/`role`/`status` value (flattening unions nested inside unions),
    so Fern generates correct union decoding. Event types the SDK doesn't
    know yet decode to an empty value instead of failing the stream.
+   For 2.x, unions Fern still couldn't tell apart are merged: variants
+   sharing a `type` value become one object (the three compaction messages
+   become one `SessionMessageCompaction` with a `Status`), and unions with
+   no usable discriminator become one object with all their fields.
+   Without this, Fern decodes such a union by trying each variant in order,
+   and the first one accepts every object. Hand-written regression tests
+   for this live in `sdk/v2/union_decoding_test.go` (kept across regens by
+   `sdk/v2/.fernignore`).
 6. Writes the trimmed spec to stdout. Stats (kept / dropped counts) go to
    stderr.
 

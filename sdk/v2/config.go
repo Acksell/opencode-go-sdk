@@ -3857,74 +3857,20 @@ func (c *ConfigInfoEncodedLsp) Accept(visitor ConfigInfoEncodedLspVisitor) error
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
-type ConfigInfoEncodedLspOneValue struct {
-	ConfigInfoEncodedLspOneValueDisabled *ConfigInfoEncodedLspOneValueDisabled
-	ConfigLspServerEncoded               *ConfigLspServerEncoded
-
-	typ string
-}
-
-func (c *ConfigInfoEncodedLspOneValue) GetConfigInfoEncodedLspOneValueDisabled() *ConfigInfoEncodedLspOneValueDisabled {
-	if c == nil {
-		return nil
-	}
-	return c.ConfigInfoEncodedLspOneValueDisabled
-}
-
-func (c *ConfigInfoEncodedLspOneValue) GetConfigLspServerEncoded() *ConfigLspServerEncoded {
-	if c == nil {
-		return nil
-	}
-	return c.ConfigLspServerEncoded
-}
-
-func (c *ConfigInfoEncodedLspOneValue) UnmarshalJSON(data []byte) error {
-	valueConfigInfoEncodedLspOneValueDisabled := new(ConfigInfoEncodedLspOneValueDisabled)
-	if err := json.Unmarshal(data, &valueConfigInfoEncodedLspOneValueDisabled); err == nil {
-		c.typ = "ConfigInfoEncodedLspOneValueDisabled"
-		c.ConfigInfoEncodedLspOneValueDisabled = valueConfigInfoEncodedLspOneValueDisabled
-		return nil
-	}
-	valueConfigLspServerEncoded := new(ConfigLspServerEncoded)
-	if err := json.Unmarshal(data, &valueConfigLspServerEncoded); err == nil {
-		c.typ = "ConfigLspServerEncoded"
-		c.ConfigLspServerEncoded = valueConfigLspServerEncoded
-		return nil
-	}
-	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
-}
-
-func (c ConfigInfoEncodedLspOneValue) MarshalJSON() ([]byte, error) {
-	if c.typ == "ConfigInfoEncodedLspOneValueDisabled" || c.ConfigInfoEncodedLspOneValueDisabled != nil {
-		return json.Marshal(c.ConfigInfoEncodedLspOneValueDisabled)
-	}
-	if c.typ == "ConfigLspServerEncoded" || c.ConfigLspServerEncoded != nil {
-		return json.Marshal(c.ConfigLspServerEncoded)
-	}
-	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
-}
-
-type ConfigInfoEncodedLspOneValueVisitor interface {
-	VisitConfigInfoEncodedLspOneValueDisabled(*ConfigInfoEncodedLspOneValueDisabled) error
-	VisitConfigLspServerEncoded(*ConfigLspServerEncoded) error
-}
-
-func (c *ConfigInfoEncodedLspOneValue) Accept(visitor ConfigInfoEncodedLspOneValueVisitor) error {
-	if c.typ == "ConfigInfoEncodedLspOneValueDisabled" || c.ConfigInfoEncodedLspOneValueDisabled != nil {
-		return visitor.VisitConfigInfoEncodedLspOneValueDisabled(c.ConfigInfoEncodedLspOneValueDisabled)
-	}
-	if c.typ == "ConfigLspServerEncoded" || c.ConfigLspServerEncoded != nil {
-		return visitor.VisitConfigLspServerEncoded(c.ConfigLspServerEncoded)
-	}
-	return fmt.Errorf("type %T does not include a non-empty union type", c)
-}
-
 var (
-	configInfoEncodedLspOneValueDisabledFieldDisabled = big.NewInt(1 << 0)
+	configInfoEncodedLspOneValueFieldDisabled       = big.NewInt(1 << 0)
+	configInfoEncodedLspOneValueFieldCommand        = big.NewInt(1 << 1)
+	configInfoEncodedLspOneValueFieldExtensions     = big.NewInt(1 << 2)
+	configInfoEncodedLspOneValueFieldEnv            = big.NewInt(1 << 3)
+	configInfoEncodedLspOneValueFieldInitialization = big.NewInt(1 << 4)
 )
 
-type ConfigInfoEncodedLspOneValueDisabled struct {
-	Disabled bool `json:"disabled" url:"disabled"`
+type ConfigInfoEncodedLspOneValue struct {
+	Disabled       *bool             `json:"disabled,omitempty" url:"disabled,omitempty"`
+	Command        []string          `json:"command,omitempty" url:"command,omitempty"`
+	Extensions     []string          `json:"extensions,omitempty" url:"extensions,omitempty"`
+	Env            map[string]string `json:"env,omitempty" url:"env,omitempty"`
+	Initialization map[string]any    `json:"initialization,omitempty" url:"initialization,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -3933,21 +3879,49 @@ type ConfigInfoEncodedLspOneValueDisabled struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *ConfigInfoEncodedLspOneValueDisabled) GetDisabled() bool {
+func (c *ConfigInfoEncodedLspOneValue) GetDisabled() *bool {
 	if c == nil {
-		return false
+		return nil
 	}
 	return c.Disabled
 }
 
-func (c *ConfigInfoEncodedLspOneValueDisabled) GetExtraProperties() map[string]interface{} {
+func (c *ConfigInfoEncodedLspOneValue) GetCommand() []string {
+	if c == nil {
+		return nil
+	}
+	return c.Command
+}
+
+func (c *ConfigInfoEncodedLspOneValue) GetExtensions() []string {
+	if c == nil {
+		return nil
+	}
+	return c.Extensions
+}
+
+func (c *ConfigInfoEncodedLspOneValue) GetEnv() map[string]string {
+	if c == nil {
+		return nil
+	}
+	return c.Env
+}
+
+func (c *ConfigInfoEncodedLspOneValue) GetInitialization() map[string]any {
+	if c == nil {
+		return nil
+	}
+	return c.Initialization
+}
+
+func (c *ConfigInfoEncodedLspOneValue) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
 	}
 	return c.extraProperties
 }
 
-func (c *ConfigInfoEncodedLspOneValueDisabled) require(field *big.Int) {
+func (c *ConfigInfoEncodedLspOneValue) require(field *big.Int) {
 	if c.explicitFields == nil {
 		c.explicitFields = big.NewInt(0)
 	}
@@ -3956,18 +3930,46 @@ func (c *ConfigInfoEncodedLspOneValueDisabled) require(field *big.Int) {
 
 // SetDisabled sets the Disabled field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedLspOneValueDisabled) SetDisabled(disabled bool) {
+func (c *ConfigInfoEncodedLspOneValue) SetDisabled(disabled *bool) {
 	c.Disabled = disabled
-	c.require(configInfoEncodedLspOneValueDisabledFieldDisabled)
+	c.require(configInfoEncodedLspOneValueFieldDisabled)
 }
 
-func (c *ConfigInfoEncodedLspOneValueDisabled) UnmarshalJSON(data []byte) error {
-	type unmarshaler ConfigInfoEncodedLspOneValueDisabled
+// SetCommand sets the Command field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedLspOneValue) SetCommand(command []string) {
+	c.Command = command
+	c.require(configInfoEncodedLspOneValueFieldCommand)
+}
+
+// SetExtensions sets the Extensions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedLspOneValue) SetExtensions(extensions []string) {
+	c.Extensions = extensions
+	c.require(configInfoEncodedLspOneValueFieldExtensions)
+}
+
+// SetEnv sets the Env field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedLspOneValue) SetEnv(env map[string]string) {
+	c.Env = env
+	c.require(configInfoEncodedLspOneValueFieldEnv)
+}
+
+// SetInitialization sets the Initialization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedLspOneValue) SetInitialization(initialization map[string]any) {
+	c.Initialization = initialization
+	c.require(configInfoEncodedLspOneValueFieldInitialization)
+}
+
+func (c *ConfigInfoEncodedLspOneValue) UnmarshalJSON(data []byte) error {
+	type unmarshaler ConfigInfoEncodedLspOneValue
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*c = ConfigInfoEncodedLspOneValueDisabled(value)
+	*c = ConfigInfoEncodedLspOneValue(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
@@ -3977,8 +3979,8 @@ func (c *ConfigInfoEncodedLspOneValueDisabled) UnmarshalJSON(data []byte) error 
 	return nil
 }
 
-func (c *ConfigInfoEncodedLspOneValueDisabled) MarshalJSON() ([]byte, error) {
-	type embed ConfigInfoEncodedLspOneValueDisabled
+func (c *ConfigInfoEncodedLspOneValue) MarshalJSON() ([]byte, error) {
+	type embed ConfigInfoEncodedLspOneValue
 	var marshaler = struct {
 		embed
 	}{
@@ -3988,7 +3990,7 @@ func (c *ConfigInfoEncodedLspOneValueDisabled) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (c *ConfigInfoEncodedLspOneValueDisabled) String() string {
+func (c *ConfigInfoEncodedLspOneValue) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -4977,9 +4979,8 @@ func (c ConfigInfoEncodedPoliciesItemEffect) Ptr() *ConfigInfoEncodedPoliciesIte
 }
 
 type ConfigInfoEncodedReferencesValue struct {
-	String                      string
-	ConfigReferenceGitEncoded   *ConfigReferenceGitEncoded
-	ConfigReferenceLocalEncoded *ConfigReferenceLocalEncoded
+	String          string
+	ConfigReference *ConfigReference
 
 	typ string
 }
@@ -4991,18 +4992,11 @@ func (c *ConfigInfoEncodedReferencesValue) GetString() string {
 	return c.String
 }
 
-func (c *ConfigInfoEncodedReferencesValue) GetConfigReferenceGitEncoded() *ConfigReferenceGitEncoded {
+func (c *ConfigInfoEncodedReferencesValue) GetConfigReference() *ConfigReference {
 	if c == nil {
 		return nil
 	}
-	return c.ConfigReferenceGitEncoded
-}
-
-func (c *ConfigInfoEncodedReferencesValue) GetConfigReferenceLocalEncoded() *ConfigReferenceLocalEncoded {
-	if c == nil {
-		return nil
-	}
-	return c.ConfigReferenceLocalEncoded
+	return c.ConfigReference
 }
 
 func (c *ConfigInfoEncodedReferencesValue) UnmarshalJSON(data []byte) error {
@@ -5012,16 +5006,10 @@ func (c *ConfigInfoEncodedReferencesValue) UnmarshalJSON(data []byte) error {
 		c.String = valueString
 		return nil
 	}
-	valueConfigReferenceGitEncoded := new(ConfigReferenceGitEncoded)
-	if err := json.Unmarshal(data, &valueConfigReferenceGitEncoded); err == nil {
-		c.typ = "ConfigReferenceGitEncoded"
-		c.ConfigReferenceGitEncoded = valueConfigReferenceGitEncoded
-		return nil
-	}
-	valueConfigReferenceLocalEncoded := new(ConfigReferenceLocalEncoded)
-	if err := json.Unmarshal(data, &valueConfigReferenceLocalEncoded); err == nil {
-		c.typ = "ConfigReferenceLocalEncoded"
-		c.ConfigReferenceLocalEncoded = valueConfigReferenceLocalEncoded
+	valueConfigReference := new(ConfigReference)
+	if err := json.Unmarshal(data, &valueConfigReference); err == nil {
+		c.typ = "ConfigReference"
+		c.ConfigReference = valueConfigReference
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
@@ -5031,30 +5019,23 @@ func (c ConfigInfoEncodedReferencesValue) MarshalJSON() ([]byte, error) {
 	if c.typ == "String" || c.String != "" {
 		return json.Marshal(c.String)
 	}
-	if c.typ == "ConfigReferenceGitEncoded" || c.ConfigReferenceGitEncoded != nil {
-		return json.Marshal(c.ConfigReferenceGitEncoded)
-	}
-	if c.typ == "ConfigReferenceLocalEncoded" || c.ConfigReferenceLocalEncoded != nil {
-		return json.Marshal(c.ConfigReferenceLocalEncoded)
+	if c.typ == "ConfigReference" || c.ConfigReference != nil {
+		return json.Marshal(c.ConfigReference)
 	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
 type ConfigInfoEncodedReferencesValueVisitor interface {
 	VisitString(string) error
-	VisitConfigReferenceGitEncoded(*ConfigReferenceGitEncoded) error
-	VisitConfigReferenceLocalEncoded(*ConfigReferenceLocalEncoded) error
+	VisitConfigReference(*ConfigReference) error
 }
 
 func (c *ConfigInfoEncodedReferencesValue) Accept(visitor ConfigInfoEncodedReferencesValueVisitor) error {
 	if c.typ == "String" || c.String != "" {
 		return visitor.VisitString(c.String)
 	}
-	if c.typ == "ConfigReferenceGitEncoded" || c.ConfigReferenceGitEncoded != nil {
-		return visitor.VisitConfigReferenceGitEncoded(c.ConfigReferenceGitEncoded)
-	}
-	if c.typ == "ConfigReferenceLocalEncoded" || c.ConfigReferenceLocalEncoded != nil {
-		return visitor.VisitConfigReferenceLocalEncoded(c.ConfigReferenceLocalEncoded)
+	if c.typ == "ConfigReference" || c.ConfigReference != nil {
+		return visitor.VisitConfigReference(c.ConfigReference)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
@@ -5415,154 +5396,6 @@ func (c *ConfigInfoEncodedWebsearch) Accept(visitor ConfigInfoEncodedWebsearchVi
 		return visitor.VisitConfigWebSearchInfoEncoded(c.ConfigWebSearchInfoEncoded)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
-}
-
-var (
-	configLspServerEncodedFieldCommand        = big.NewInt(1 << 0)
-	configLspServerEncodedFieldExtensions     = big.NewInt(1 << 1)
-	configLspServerEncodedFieldDisabled       = big.NewInt(1 << 2)
-	configLspServerEncodedFieldEnv            = big.NewInt(1 << 3)
-	configLspServerEncodedFieldInitialization = big.NewInt(1 << 4)
-)
-
-type ConfigLspServerEncoded struct {
-	Command        []string          `json:"command" url:"command"`
-	Extensions     []string          `json:"extensions,omitempty" url:"extensions,omitempty"`
-	Disabled       *bool             `json:"disabled,omitempty" url:"disabled,omitempty"`
-	Env            map[string]string `json:"env,omitempty" url:"env,omitempty"`
-	Initialization map[string]any    `json:"initialization,omitempty" url:"initialization,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (c *ConfigLspServerEncoded) GetCommand() []string {
-	if c == nil {
-		return nil
-	}
-	return c.Command
-}
-
-func (c *ConfigLspServerEncoded) GetExtensions() []string {
-	if c == nil {
-		return nil
-	}
-	return c.Extensions
-}
-
-func (c *ConfigLspServerEncoded) GetDisabled() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.Disabled
-}
-
-func (c *ConfigLspServerEncoded) GetEnv() map[string]string {
-	if c == nil {
-		return nil
-	}
-	return c.Env
-}
-
-func (c *ConfigLspServerEncoded) GetInitialization() map[string]any {
-	if c == nil {
-		return nil
-	}
-	return c.Initialization
-}
-
-func (c *ConfigLspServerEncoded) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.extraProperties
-}
-
-func (c *ConfigLspServerEncoded) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
-	}
-	c.explicitFields.Or(c.explicitFields, field)
-}
-
-// SetCommand sets the Command field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigLspServerEncoded) SetCommand(command []string) {
-	c.Command = command
-	c.require(configLspServerEncodedFieldCommand)
-}
-
-// SetExtensions sets the Extensions field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigLspServerEncoded) SetExtensions(extensions []string) {
-	c.Extensions = extensions
-	c.require(configLspServerEncodedFieldExtensions)
-}
-
-// SetDisabled sets the Disabled field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigLspServerEncoded) SetDisabled(disabled *bool) {
-	c.Disabled = disabled
-	c.require(configLspServerEncodedFieldDisabled)
-}
-
-// SetEnv sets the Env field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigLspServerEncoded) SetEnv(env map[string]string) {
-	c.Env = env
-	c.require(configLspServerEncodedFieldEnv)
-}
-
-// SetInitialization sets the Initialization field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigLspServerEncoded) SetInitialization(initialization map[string]any) {
-	c.Initialization = initialization
-	c.require(configLspServerEncodedFieldInitialization)
-}
-
-func (c *ConfigLspServerEncoded) UnmarshalJSON(data []byte) error {
-	type unmarshaler ConfigLspServerEncoded
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*c = ConfigLspServerEncoded(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.extraProperties = extraProperties
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *ConfigLspServerEncoded) MarshalJSON() ([]byte, error) {
-	type embed ConfigLspServerEncoded
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (c *ConfigLspServerEncoded) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
 }
 
 var (
@@ -6699,80 +6532,18 @@ func (c *ConfigModelEncodedVariantsItem) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-type ConfigModelReasoning struct {
-	ConfigModelReasoningZero   *ConfigModelReasoningZero
-	ConfigModelReasoningBudget *ConfigModelReasoningBudget
-
-	typ string
-}
-
-func (c *ConfigModelReasoning) GetConfigModelReasoningZero() *ConfigModelReasoningZero {
-	if c == nil {
-		return nil
-	}
-	return c.ConfigModelReasoningZero
-}
-
-func (c *ConfigModelReasoning) GetConfigModelReasoningBudget() *ConfigModelReasoningBudget {
-	if c == nil {
-		return nil
-	}
-	return c.ConfigModelReasoningBudget
-}
-
-func (c *ConfigModelReasoning) UnmarshalJSON(data []byte) error {
-	valueConfigModelReasoningZero := new(ConfigModelReasoningZero)
-	if err := json.Unmarshal(data, &valueConfigModelReasoningZero); err == nil {
-		c.typ = "ConfigModelReasoningZero"
-		c.ConfigModelReasoningZero = valueConfigModelReasoningZero
-		return nil
-	}
-	valueConfigModelReasoningBudget := new(ConfigModelReasoningBudget)
-	if err := json.Unmarshal(data, &valueConfigModelReasoningBudget); err == nil {
-		c.typ = "ConfigModelReasoningBudget"
-		c.ConfigModelReasoningBudget = valueConfigModelReasoningBudget
-		return nil
-	}
-	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
-}
-
-func (c ConfigModelReasoning) MarshalJSON() ([]byte, error) {
-	if c.typ == "ConfigModelReasoningZero" || c.ConfigModelReasoningZero != nil {
-		return json.Marshal(c.ConfigModelReasoningZero)
-	}
-	if c.typ == "ConfigModelReasoningBudget" || c.ConfigModelReasoningBudget != nil {
-		return json.Marshal(c.ConfigModelReasoningBudget)
-	}
-	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
-}
-
-type ConfigModelReasoningVisitor interface {
-	VisitConfigModelReasoningZero(*ConfigModelReasoningZero) error
-	VisitConfigModelReasoningBudget(*ConfigModelReasoningBudget) error
-}
-
-func (c *ConfigModelReasoning) Accept(visitor ConfigModelReasoningVisitor) error {
-	if c.typ == "ConfigModelReasoningZero" || c.ConfigModelReasoningZero != nil {
-		return visitor.VisitConfigModelReasoningZero(c.ConfigModelReasoningZero)
-	}
-	if c.typ == "ConfigModelReasoningBudget" || c.ConfigModelReasoningBudget != nil {
-		return visitor.VisitConfigModelReasoningBudget(c.ConfigModelReasoningBudget)
-	}
-	return fmt.Errorf("type %T does not include a non-empty union type", c)
-}
-
 var (
-	configModelReasoningBudgetFieldSupported = big.NewInt(1 << 0)
-	configModelReasoningBudgetFieldToggle    = big.NewInt(1 << 1)
-	configModelReasoningBudgetFieldEffort    = big.NewInt(1 << 2)
-	configModelReasoningBudgetFieldBudget    = big.NewInt(1 << 3)
+	configModelReasoningFieldSupported = big.NewInt(1 << 0)
+	configModelReasoningFieldToggle    = big.NewInt(1 << 1)
+	configModelReasoningFieldEffort    = big.NewInt(1 << 2)
+	configModelReasoningFieldBudget    = big.NewInt(1 << 3)
 )
 
-type ConfigModelReasoningBudget struct {
-	Supported bool                              `json:"supported" url:"supported"`
-	Toggle    *bool                             `json:"toggle,omitempty" url:"toggle,omitempty"`
-	Effort    []string                          `json:"effort,omitempty" url:"effort,omitempty"`
-	Budget    *ConfigModelReasoningBudgetBudget `json:"budget,omitempty" url:"budget,omitempty"`
+type ConfigModelReasoning struct {
+	Supported bool                        `json:"supported" url:"supported"`
+	Toggle    *bool                       `json:"toggle,omitempty" url:"toggle,omitempty"`
+	Effort    []string                    `json:"effort,omitempty" url:"effort,omitempty"`
+	Budget    *ConfigModelReasoningBudget `json:"budget,omitempty" url:"budget,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -6781,32 +6552,146 @@ type ConfigModelReasoningBudget struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *ConfigModelReasoningBudget) GetSupported() bool {
+func (c *ConfigModelReasoning) GetSupported() bool {
 	if c == nil {
 		return false
 	}
 	return c.Supported
 }
 
-func (c *ConfigModelReasoningBudget) GetToggle() *bool {
+func (c *ConfigModelReasoning) GetToggle() *bool {
 	if c == nil {
 		return nil
 	}
 	return c.Toggle
 }
 
-func (c *ConfigModelReasoningBudget) GetEffort() []string {
+func (c *ConfigModelReasoning) GetEffort() []string {
 	if c == nil {
 		return nil
 	}
 	return c.Effort
 }
 
-func (c *ConfigModelReasoningBudget) GetBudget() *ConfigModelReasoningBudgetBudget {
+func (c *ConfigModelReasoning) GetBudget() *ConfigModelReasoningBudget {
 	if c == nil {
 		return nil
 	}
 	return c.Budget
+}
+
+func (c *ConfigModelReasoning) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *ConfigModelReasoning) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetSupported sets the Supported field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigModelReasoning) SetSupported(supported bool) {
+	c.Supported = supported
+	c.require(configModelReasoningFieldSupported)
+}
+
+// SetToggle sets the Toggle field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigModelReasoning) SetToggle(toggle *bool) {
+	c.Toggle = toggle
+	c.require(configModelReasoningFieldToggle)
+}
+
+// SetEffort sets the Effort field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigModelReasoning) SetEffort(effort []string) {
+	c.Effort = effort
+	c.require(configModelReasoningFieldEffort)
+}
+
+// SetBudget sets the Budget field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigModelReasoning) SetBudget(budget *ConfigModelReasoningBudget) {
+	c.Budget = budget
+	c.require(configModelReasoningFieldBudget)
+}
+
+func (c *ConfigModelReasoning) UnmarshalJSON(data []byte) error {
+	type unmarshaler ConfigModelReasoning
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = ConfigModelReasoning(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *ConfigModelReasoning) MarshalJSON() ([]byte, error) {
+	type embed ConfigModelReasoning
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *ConfigModelReasoning) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	configModelReasoningBudgetFieldMin = big.NewInt(1 << 0)
+	configModelReasoningBudgetFieldMax = big.NewInt(1 << 1)
+)
+
+type ConfigModelReasoningBudget struct {
+	Min *int `json:"min,omitempty" url:"min,omitempty"`
+	Max *int `json:"max,omitempty" url:"max,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *ConfigModelReasoningBudget) GetMin() *int {
+	if c == nil {
+		return nil
+	}
+	return c.Min
+}
+
+func (c *ConfigModelReasoningBudget) GetMax() *int {
+	if c == nil {
+		return nil
+	}
+	return c.Max
 }
 
 func (c *ConfigModelReasoningBudget) GetExtraProperties() map[string]interface{} {
@@ -6823,32 +6708,18 @@ func (c *ConfigModelReasoningBudget) require(field *big.Int) {
 	c.explicitFields.Or(c.explicitFields, field)
 }
 
-// SetSupported sets the Supported field and marks it as non-optional;
+// SetMin sets the Min field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigModelReasoningBudget) SetSupported(supported bool) {
-	c.Supported = supported
-	c.require(configModelReasoningBudgetFieldSupported)
+func (c *ConfigModelReasoningBudget) SetMin(min *int) {
+	c.Min = min
+	c.require(configModelReasoningBudgetFieldMin)
 }
 
-// SetToggle sets the Toggle field and marks it as non-optional;
+// SetMax sets the Max field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigModelReasoningBudget) SetToggle(toggle *bool) {
-	c.Toggle = toggle
-	c.require(configModelReasoningBudgetFieldToggle)
-}
-
-// SetEffort sets the Effort field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigModelReasoningBudget) SetEffort(effort []string) {
-	c.Effort = effort
-	c.require(configModelReasoningBudgetFieldEffort)
-}
-
-// SetBudget sets the Budget field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigModelReasoningBudget) SetBudget(budget *ConfigModelReasoningBudgetBudget) {
-	c.Budget = budget
-	c.require(configModelReasoningBudgetFieldBudget)
+func (c *ConfigModelReasoningBudget) SetMax(max *int) {
+	c.Max = max
+	c.require(configModelReasoningBudgetFieldMax)
 }
 
 func (c *ConfigModelReasoningBudget) UnmarshalJSON(data []byte) error {
@@ -6879,190 +6750,6 @@ func (c *ConfigModelReasoningBudget) MarshalJSON() ([]byte, error) {
 }
 
 func (c *ConfigModelReasoningBudget) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
-
-var (
-	configModelReasoningBudgetBudgetFieldMin = big.NewInt(1 << 0)
-	configModelReasoningBudgetBudgetFieldMax = big.NewInt(1 << 1)
-)
-
-type ConfigModelReasoningBudgetBudget struct {
-	Min *int `json:"min,omitempty" url:"min,omitempty"`
-	Max *int `json:"max,omitempty" url:"max,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (c *ConfigModelReasoningBudgetBudget) GetMin() *int {
-	if c == nil {
-		return nil
-	}
-	return c.Min
-}
-
-func (c *ConfigModelReasoningBudgetBudget) GetMax() *int {
-	if c == nil {
-		return nil
-	}
-	return c.Max
-}
-
-func (c *ConfigModelReasoningBudgetBudget) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.extraProperties
-}
-
-func (c *ConfigModelReasoningBudgetBudget) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
-	}
-	c.explicitFields.Or(c.explicitFields, field)
-}
-
-// SetMin sets the Min field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigModelReasoningBudgetBudget) SetMin(min *int) {
-	c.Min = min
-	c.require(configModelReasoningBudgetBudgetFieldMin)
-}
-
-// SetMax sets the Max field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigModelReasoningBudgetBudget) SetMax(max *int) {
-	c.Max = max
-	c.require(configModelReasoningBudgetBudgetFieldMax)
-}
-
-func (c *ConfigModelReasoningBudgetBudget) UnmarshalJSON(data []byte) error {
-	type unmarshaler ConfigModelReasoningBudgetBudget
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*c = ConfigModelReasoningBudgetBudget(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.extraProperties = extraProperties
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *ConfigModelReasoningBudgetBudget) MarshalJSON() ([]byte, error) {
-	type embed ConfigModelReasoningBudgetBudget
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (c *ConfigModelReasoningBudgetBudget) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
-
-var (
-	configModelReasoningZeroFieldSupported = big.NewInt(1 << 0)
-)
-
-type ConfigModelReasoningZero struct {
-	Supported bool `json:"supported" url:"supported"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (c *ConfigModelReasoningZero) GetSupported() bool {
-	if c == nil {
-		return false
-	}
-	return c.Supported
-}
-
-func (c *ConfigModelReasoningZero) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.extraProperties
-}
-
-func (c *ConfigModelReasoningZero) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
-	}
-	c.explicitFields.Or(c.explicitFields, field)
-}
-
-// SetSupported sets the Supported field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigModelReasoningZero) SetSupported(supported bool) {
-	c.Supported = supported
-	c.require(configModelReasoningZeroFieldSupported)
-}
-
-func (c *ConfigModelReasoningZero) UnmarshalJSON(data []byte) error {
-	type unmarshaler ConfigModelReasoningZero
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*c = ConfigModelReasoningZero(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.extraProperties = extraProperties
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *ConfigModelReasoningZero) MarshalJSON() ([]byte, error) {
-	type embed ConfigModelReasoningZero
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (c *ConfigModelReasoningZero) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -7990,17 +7677,19 @@ func (c *ConfigProviderSettingsTimeout) Accept(visitor ConfigProviderSettingsTim
 }
 
 var (
-	configReferenceGitEncodedFieldRepository  = big.NewInt(1 << 0)
-	configReferenceGitEncodedFieldBranch      = big.NewInt(1 << 1)
-	configReferenceGitEncodedFieldDescription = big.NewInt(1 << 2)
-	configReferenceGitEncodedFieldHidden      = big.NewInt(1 << 3)
+	configReferenceFieldRepository  = big.NewInt(1 << 0)
+	configReferenceFieldBranch      = big.NewInt(1 << 1)
+	configReferenceFieldDescription = big.NewInt(1 << 2)
+	configReferenceFieldHidden      = big.NewInt(1 << 3)
+	configReferenceFieldPath        = big.NewInt(1 << 4)
 )
 
-type ConfigReferenceGitEncoded struct {
-	Repository  string  `json:"repository" url:"repository"`
+type ConfigReference struct {
+	Repository  *string `json:"repository,omitempty" url:"repository,omitempty"`
 	Branch      *string `json:"branch,omitempty" url:"branch,omitempty"`
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	Hidden      *bool   `json:"hidden,omitempty" url:"hidden,omitempty"`
+	Path        *string `json:"path,omitempty" url:"path,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -8009,42 +7698,49 @@ type ConfigReferenceGitEncoded struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *ConfigReferenceGitEncoded) GetRepository() string {
+func (c *ConfigReference) GetRepository() *string {
 	if c == nil {
-		return ""
+		return nil
 	}
 	return c.Repository
 }
 
-func (c *ConfigReferenceGitEncoded) GetBranch() *string {
+func (c *ConfigReference) GetBranch() *string {
 	if c == nil {
 		return nil
 	}
 	return c.Branch
 }
 
-func (c *ConfigReferenceGitEncoded) GetDescription() *string {
+func (c *ConfigReference) GetDescription() *string {
 	if c == nil {
 		return nil
 	}
 	return c.Description
 }
 
-func (c *ConfigReferenceGitEncoded) GetHidden() *bool {
+func (c *ConfigReference) GetHidden() *bool {
 	if c == nil {
 		return nil
 	}
 	return c.Hidden
 }
 
-func (c *ConfigReferenceGitEncoded) GetExtraProperties() map[string]interface{} {
+func (c *ConfigReference) GetPath() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Path
+}
+
+func (c *ConfigReference) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
 	}
 	return c.extraProperties
 }
 
-func (c *ConfigReferenceGitEncoded) require(field *big.Int) {
+func (c *ConfigReference) require(field *big.Int) {
 	if c.explicitFields == nil {
 		c.explicitFields = big.NewInt(0)
 	}
@@ -8053,155 +7749,46 @@ func (c *ConfigReferenceGitEncoded) require(field *big.Int) {
 
 // SetRepository sets the Repository field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigReferenceGitEncoded) SetRepository(repository string) {
+func (c *ConfigReference) SetRepository(repository *string) {
 	c.Repository = repository
-	c.require(configReferenceGitEncodedFieldRepository)
+	c.require(configReferenceFieldRepository)
 }
 
 // SetBranch sets the Branch field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigReferenceGitEncoded) SetBranch(branch *string) {
+func (c *ConfigReference) SetBranch(branch *string) {
 	c.Branch = branch
-	c.require(configReferenceGitEncodedFieldBranch)
+	c.require(configReferenceFieldBranch)
 }
 
 // SetDescription sets the Description field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigReferenceGitEncoded) SetDescription(description *string) {
+func (c *ConfigReference) SetDescription(description *string) {
 	c.Description = description
-	c.require(configReferenceGitEncodedFieldDescription)
+	c.require(configReferenceFieldDescription)
 }
 
 // SetHidden sets the Hidden field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigReferenceGitEncoded) SetHidden(hidden *bool) {
+func (c *ConfigReference) SetHidden(hidden *bool) {
 	c.Hidden = hidden
-	c.require(configReferenceGitEncodedFieldHidden)
-}
-
-func (c *ConfigReferenceGitEncoded) UnmarshalJSON(data []byte) error {
-	type unmarshaler ConfigReferenceGitEncoded
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*c = ConfigReferenceGitEncoded(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *c)
-	if err != nil {
-		return err
-	}
-	c.extraProperties = extraProperties
-	c.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (c *ConfigReferenceGitEncoded) MarshalJSON() ([]byte, error) {
-	type embed ConfigReferenceGitEncoded
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*c),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (c *ConfigReferenceGitEncoded) String() string {
-	if c == nil {
-		return "<nil>"
-	}
-	if len(c.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(c); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", c)
-}
-
-var (
-	configReferenceLocalEncodedFieldPath        = big.NewInt(1 << 0)
-	configReferenceLocalEncodedFieldDescription = big.NewInt(1 << 1)
-	configReferenceLocalEncodedFieldHidden      = big.NewInt(1 << 2)
-)
-
-type ConfigReferenceLocalEncoded struct {
-	Path        string  `json:"path" url:"path"`
-	Description *string `json:"description,omitempty" url:"description,omitempty"`
-	Hidden      *bool   `json:"hidden,omitempty" url:"hidden,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (c *ConfigReferenceLocalEncoded) GetPath() string {
-	if c == nil {
-		return ""
-	}
-	return c.Path
-}
-
-func (c *ConfigReferenceLocalEncoded) GetDescription() *string {
-	if c == nil {
-		return nil
-	}
-	return c.Description
-}
-
-func (c *ConfigReferenceLocalEncoded) GetHidden() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.Hidden
-}
-
-func (c *ConfigReferenceLocalEncoded) GetExtraProperties() map[string]interface{} {
-	if c == nil {
-		return nil
-	}
-	return c.extraProperties
-}
-
-func (c *ConfigReferenceLocalEncoded) require(field *big.Int) {
-	if c.explicitFields == nil {
-		c.explicitFields = big.NewInt(0)
-	}
-	c.explicitFields.Or(c.explicitFields, field)
+	c.require(configReferenceFieldHidden)
 }
 
 // SetPath sets the Path field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigReferenceLocalEncoded) SetPath(path string) {
+func (c *ConfigReference) SetPath(path *string) {
 	c.Path = path
-	c.require(configReferenceLocalEncodedFieldPath)
+	c.require(configReferenceFieldPath)
 }
 
-// SetDescription sets the Description field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigReferenceLocalEncoded) SetDescription(description *string) {
-	c.Description = description
-	c.require(configReferenceLocalEncodedFieldDescription)
-}
-
-// SetHidden sets the Hidden field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigReferenceLocalEncoded) SetHidden(hidden *bool) {
-	c.Hidden = hidden
-	c.require(configReferenceLocalEncodedFieldHidden)
-}
-
-func (c *ConfigReferenceLocalEncoded) UnmarshalJSON(data []byte) error {
-	type unmarshaler ConfigReferenceLocalEncoded
+func (c *ConfigReference) UnmarshalJSON(data []byte) error {
+	type unmarshaler ConfigReference
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*c = ConfigReferenceLocalEncoded(value)
+	*c = ConfigReference(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
@@ -8211,8 +7798,8 @@ func (c *ConfigReferenceLocalEncoded) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (c *ConfigReferenceLocalEncoded) MarshalJSON() ([]byte, error) {
-	type embed ConfigReferenceLocalEncoded
+func (c *ConfigReference) MarshalJSON() ([]byte, error) {
+	type embed ConfigReference
 	var marshaler = struct {
 		embed
 	}{
@@ -8222,7 +7809,7 @@ func (c *ConfigReferenceLocalEncoded) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (c *ConfigReferenceLocalEncoded) String() string {
+func (c *ConfigReference) String() string {
 	if c == nil {
 		return "<nil>"
 	}

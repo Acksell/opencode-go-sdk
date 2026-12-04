@@ -97,6 +97,12 @@ RULES = {
         # as the response type itself. Type the stream as the event payload
         # (see unwrap_sse_envelopes).
         "unwrap_sse_envelopes": True,
+        # Some 2.x unions can't be discriminated as-is, and Fern 1.41.4
+        # decodes those by trying each variant in order; every generated
+        # struct accepts any object, so the first variant always wins
+        # (issue #13: every message decoded as SessionMessageAgentSelected).
+        # See merge_ambiguous_unions.
+        "merge_ambiguous_unions": True,
         # /api/fs/read/* uses a literal "*" wildcard segment, which is not
         # an OpenAPI path template and can't be expressed as an SDK method.
         "deny": ("/api/fs/read",),
@@ -308,6 +314,181 @@ def _flatten_variants(variants: list, schemas: dict, depth: int = 0) -> list:
     return out
 
 
+def _resolve(node, schemas: dict, depth: int = 0):
+    """Follow $refs to the schema they name."""
+    if isinstance(node, dict) and "$ref" in node and depth < 10:
+        return _resolve(schemas.get(node["$ref"].split("/")[-1], {}), schemas, depth + 1)
+    return node
+
+
+def _is_object(node, schemas: dict) -> bool:
+    r = _resolve(node, schemas)
+    return isinstance(r, dict) and (r.get("type") == "object" or "properties" in r) \
+        and "anyOf" not in r and "oneOf" not in r
+
+
+def _const(prop, schemas: dict):
+    """The single fixed value of a property schema, or None."""
+    p = _resolve(prop, schemas)
+    if not isinstance(p, dict):
+        return None
+    if isinstance(p.get("enum"), list) and len(p["enum"]) == 1:
+        return p["enum"][0]
+    return p.get("const")
+
+
+def _merge_objects(members: list, schemas: dict) -> dict:
+    """One object schema accepting every member: all properties, required =
+    the keys every member requires. A property fixed to different values
+    (e.g. status: running | completed | failed) becomes their enum, or a
+    plain boolean when the values are booleans."""
+    resolved = [_resolve(m, schemas) for m in members]
+    props, order = {}, []
+    for r in resolved:
+        for k, v in r.get("properties", {}).items():
+            if k not in props:
+                props[k] = []
+                order.append(k)
+            props[k].append(v)
+    merged_props = {}
+    for k in order:
+        vs = props[k]
+        consts = [_const(v, schemas) for v in vs]
+        if len(vs) > 1 and all(c is not None for c in consts):
+            values = list(dict.fromkeys(consts))
+            if all(isinstance(c, bool) for c in values):
+                merged_props[k] = {"type": "boolean"}
+            else:
+                merged_props[k] = {"type": "string", "enum": values}
+        else:
+            distinct = []
+            for v in vs:
+                if v not in distinct:
+                    distinct.append(v)
+            scalar = {r.get("type") for r in (_resolve(v, schemas) for v in distinct) if isinstance(r, dict)}
+            if len(distinct) == 1:
+                merged_props[k] = distinct[0]
+            elif len(scalar) == 1 and scalar <= {"boolean", "string", "number", "integer"} \
+                    and all(not _resolve(v, schemas).get("properties") for v in distinct):
+                # Same scalar type, one variant pins a value (e.g. disabled:
+                # true vs disabled: boolean): the plain type covers both.
+                merged_props[k] = {"type": scalar.pop()}
+            else:
+                merged_props[k] = {"anyOf": distinct}
+    required = None
+    for r in resolved:
+        req = set(r.get("required", []))
+        required = req if required is None else required & req
+    merged = {"type": "object", "properties": merged_props}
+    req = [k for k in order if k in (required or set())]
+    if req:
+        merged["required"] = req
+    if all(r.get("additionalProperties") is False for r in resolved):
+        merged["additionalProperties"] = False
+    return merged
+
+
+def _common_prefix_name(refs: list) -> str:
+    parts = [r.split("/")[-1].split(".") for r in refs]
+    common = []
+    for segs in zip(*parts):
+        if len(set(segs)) != 1:
+            break
+        common.append(segs[0])
+    return ".".join(common)
+
+
+def merge_ambiguous_unions(schemas: dict) -> int:
+    """Rewrite unions Fern can't discriminate. Fern 1.41.4 discriminates a
+    union by itself when its object variants share a field with a unique
+    string constant per variant (type, status, kind, mode, ...), or when
+    the spec names a discriminator. For the rest:
+
+      - variants share a string constant field, but some values repeat
+        (2.x Session.Message.Info: three compaction variants all have
+        type: compaction): merge each group of repeated values into one
+        object, so the field becomes a unique discriminator;
+      - otherwise (variants distinguished by a boolean or by which fields
+        are present): merge all object variants into one object, so
+        decoding is lossless and callers look at the fields.
+
+    Returns the number of unions rewritten."""
+    rewritten = 0
+    new_schemas = {}
+
+    def named(members):
+        """Merge members; when they are all named schemas, name the result
+        after their common prefix (Session.Message.Compaction.{Running,...}
+        -> Session.Message.Compaction), if that name is free or is already
+        the union of exactly these members."""
+        merged = _merge_objects(members, schemas)
+        refs = [m["$ref"] for m in members if isinstance(m, dict) and "$ref" in m]
+        name = _common_prefix_name(refs) if len(refs) == len(members) else ""
+        existing = schemas.get(name)
+        same_union = isinstance(existing, dict) and \
+            sorted(v.get("$ref", "") for v in existing.get("anyOf", [])) == sorted(refs)
+        if name and name not in [r.split("/")[-1] for r in refs] and (existing is None or same_union):
+            new_schemas[name] = merged
+            return {"$ref": f"#/components/schemas/{name}"}
+        return merged
+
+    def fix(node):
+        nonlocal rewritten
+        key = "anyOf" if isinstance(node.get("anyOf"), list) else "oneOf" if isinstance(node.get("oneOf"), list) else None
+        if key is None or "discriminator" in node:
+            return
+        variants = node[key]
+        objs = [v for v in variants if _is_object(v, schemas)]
+        if len(objs) < 2:
+            return
+        resolved = [_resolve(v, schemas) for v in objs]
+        common = set.intersection(*[set(r.get("properties", {})) for r in resolved])
+        string_fields = {}
+        for f in sorted(common):
+            vals = [_const(r["properties"][f], schemas) for r in resolved]
+            if all(isinstance(v, str) for v in vals):
+                string_fields[f] = vals
+        if any(len(set(v)) == len(v) for v in string_fields.values()):
+            return  # Fern discriminates this one by itself.
+        rest = [v for v in variants if not _is_object(v, schemas)]
+        field = "type" if "type" in string_fields else next(iter(string_fields), None)
+        if field:
+            groups = {}
+            for v, val in zip(objs, string_fields[field]):
+                groups.setdefault(val, []).append(v)
+            out = []
+            for val, members in groups.items():
+                if len(members) == 1:
+                    out.append(members[0])
+                    continue
+                out.append(named(members))
+            node[key] = rest + out
+        else:
+            merged = named(objs)
+            if rest:
+                node[key] = rest + [merged]
+            else:
+                del node[key]
+                node.update(merged)
+        rewritten += 1
+
+    def walk(n):
+        if isinstance(n, dict):
+            fix(n)
+            for v in list(n.values()):
+                walk(v)
+        elif isinstance(n, list):
+            for item in n:
+                walk(item)
+
+    walk(schemas)
+    # A merged group named after its members' common prefix replaces the
+    # schema of that name (2.x Session.Message.Compaction was the union of
+    # the three compaction variants).
+    schemas.update(new_schemas)
+    return rewritten
+
+
 def _ref_matches_drop_prefix(variant: dict) -> bool:
     ref = variant.get("$ref", "") if isinstance(variant, dict) else ""
     if not ref.startswith("#/components/schemas/"):
@@ -379,6 +560,12 @@ def main():
     #     buggy try-each-in-order pattern (every event would end up in the
     #     first variant).
     dropped_variants, n_unions_patched = transform_anyof_unions(kept_schemas)
+    n_merged = 0
+    if rules.get("merge_ambiguous_unions"):
+        n_merged = merge_ambiguous_unions(kept_schemas)
+        # Merging can make a union discriminable: inject again.
+        _, n_more = transform_anyof_unions(kept_schemas)
+        n_unions_patched += n_more
     # After dropping SyncEvent variants, re-prune so the orphaned schemas
     # don't ship in the SDK.
     seed_refs_after = collect_refs(kept_paths) | collect_refs(spec.get("tags", []))
@@ -413,6 +600,8 @@ def main():
     sys.stderr.write(f"endpoints kept:    {n_endpoints:>3} / {total_endpoints}\n")
     sys.stderr.write(f"schemas kept:      {len(kept_schemas):>3} / {len(schemas_in)}\n")
     sys.stderr.write(f"unions patched:    {n_unions_patched:>3} (discriminators injected on anyOf unions)\n")
+    if n_merged:
+        sys.stderr.write(f"unions merged:     {n_merged:>3} (variants Fern can't tell apart merged into one object)\n")
     if n_sse:
         sys.stderr.write(f"sse streams:       {n_sse:>3} (envelope unwrapped to the event payload)\n")
     if n_error_bodies:

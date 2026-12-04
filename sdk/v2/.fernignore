@@ -1,0 +1,2 @@
+# Hand-written regression tests: keep them when Fern regenerates sdk/v2.
+union_decoding_test.go

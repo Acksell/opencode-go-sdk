@@ -12505,14 +12505,6 @@ func TestSettersSessionMessageAgentSelected(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageAgentSelected{}
-		var fernTestValueType SessionMessageAgentSelectedType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetAgent", func(t *testing.T) {
 		obj := &SessionMessageAgentSelected{}
 		var fernTestValueAgent AgentID
@@ -12619,29 +12611,6 @@ func TestGettersSessionMessageAgentSelected(t *testing.T) {
 			}
 		}()
 		_ = obj.GetTime() // Should return zero value
-	})
-
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageAgentSelected{}
-		var expected SessionMessageAgentSelectedType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageAgentSelected
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
 	})
 
 	t.Run("GetAgent", func(t *testing.T) {
@@ -12773,37 +12742,6 @@ func TestSettersMarkExplicitSessionMessageAgentSelected(t *testing.T) {
 
 		// Act
 		obj.SetTime(fernTestValueTime)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageAgentSelected{}
-		var fernTestValueType SessionMessageAgentSelectedType
-
-		// Act
-		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -12987,14 +12925,6 @@ func TestSettersSessionMessageAssistant(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageAssistant{}
-		var fernTestValueType SessionMessageAssistantType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetAgent", func(t *testing.T) {
 		obj := &SessionMessageAssistant{}
 		var fernTestValueAgent AgentID
@@ -13173,29 +13103,6 @@ func TestGettersSessionMessageAssistant(t *testing.T) {
 			}
 		}()
 		_ = obj.GetTime() // Should return zero value
-	})
-
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageAssistant{}
-		var expected SessionMessageAssistantType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageAssistant
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
 	})
 
 	t.Run("GetAgent", func(t *testing.T) {
@@ -13624,37 +13531,6 @@ func TestSettersMarkExplicitSessionMessageAssistant(t *testing.T) {
 
 		// Act
 		obj.SetTime(fernTestValueTime)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageAssistant{}
-		var fernTestValueType SessionMessageAssistantType
-
-		// Act
-		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -16283,17 +16159,9 @@ func TestSettersMarkExplicitSessionMessageAssistantToolTime(t *testing.T) {
 
 }
 
-func TestSettersSessionMessageCompactionCompleted(t *testing.T) {
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageCompactionCompleted{}
-		var fernTestValueType SessionMessageCompactionCompletedType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
+func TestSettersSessionMessageCompaction(t *testing.T) {
 	t.Run("SetID", func(t *testing.T) {
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueID SessionMessageID
 		obj.SetID(fernTestValueID)
 		assert.Equal(t, fernTestValueID, obj.ID)
@@ -16301,7 +16169,7 @@ func TestSettersSessionMessageCompactionCompleted(t *testing.T) {
 	})
 
 	t.Run("SetMetadata", func(t *testing.T) {
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueMetadata map[string]any
 		obj.SetMetadata(fernTestValueMetadata)
 		assert.Equal(t, fernTestValueMetadata, obj.Metadata)
@@ -16309,31 +16177,39 @@ func TestSettersSessionMessageCompactionCompleted(t *testing.T) {
 	})
 
 	t.Run("SetTime", func(t *testing.T) {
-		obj := &SessionMessageCompactionCompleted{}
-		var fernTestValueTime *SessionMessageCompactionCompletedTime
+		obj := &SessionMessageCompaction{}
+		var fernTestValueTime *SessionMessageCompactionTime
 		obj.SetTime(fernTestValueTime)
 		assert.Equal(t, fernTestValueTime, obj.Time)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 	t.Run("SetStatus", func(t *testing.T) {
-		obj := &SessionMessageCompactionCompleted{}
-		var fernTestValueStatus SessionMessageCompactionCompletedStatus
+		obj := &SessionMessageCompaction{}
+		var fernTestValueStatus SessionMessageCompactionStatus
 		obj.SetStatus(fernTestValueStatus)
 		assert.Equal(t, fernTestValueStatus, obj.Status)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 	t.Run("SetReason", func(t *testing.T) {
-		obj := &SessionMessageCompactionCompleted{}
-		var fernTestValueReason SessionMessageCompactionCompletedReason
+		obj := &SessionMessageCompaction{}
+		var fernTestValueReason SessionMessageCompactionReason
 		obj.SetReason(fernTestValueReason)
 		assert.Equal(t, fernTestValueReason, obj.Reason)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSummary", func(t *testing.T) {
+		obj := &SessionMessageCompaction{}
+		var fernTestValueSummary *string
+		obj.SetSummary(fernTestValueSummary)
+		assert.Equal(t, fernTestValueSummary, obj.Summary)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetModel", func(t *testing.T) {
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueModel *ModelRef
 		obj.SetModel(fernTestValueModel)
 		assert.Equal(t, fernTestValueModel, obj.Model)
@@ -16341,23 +16217,15 @@ func TestSettersSessionMessageCompactionCompleted(t *testing.T) {
 	})
 
 	t.Run("SetNative", func(t *testing.T) {
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueNative *SessionMessageNative
 		obj.SetNative(fernTestValueNative)
 		assert.Equal(t, fernTestValueNative, obj.Native)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetSummary", func(t *testing.T) {
-		obj := &SessionMessageCompactionCompleted{}
-		var fernTestValueSummary string
-		obj.SetSummary(fernTestValueSummary)
-		assert.Equal(t, fernTestValueSummary, obj.Summary)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetCost", func(t *testing.T) {
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueCost *MoneyUsd
 		obj.SetCost(fernTestValueCost)
 		assert.Equal(t, fernTestValueCost, obj.Cost)
@@ -16365,43 +16233,28 @@ func TestSettersSessionMessageCompactionCompleted(t *testing.T) {
 	})
 
 	t.Run("SetTokens", func(t *testing.T) {
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueTokens *TokenUsageInfo
 		obj.SetTokens(fernTestValueTokens)
 		assert.Equal(t, fernTestValueTokens, obj.Tokens)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetError", func(t *testing.T) {
+		obj := &SessionMessageCompaction{}
+		var fernTestValueError *SessionStructuredError
+		obj.SetError(fernTestValueError)
+		assert.Equal(t, fernTestValueError, obj.Error)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
-func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
-		var expected SessionMessageCompactionCompletedType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
-	})
-
+func TestGettersSessionMessageCompaction(t *testing.T) {
 	t.Run("GetID", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var expected SessionMessageID
 		obj.ID = expected
 
@@ -16411,7 +16264,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 
 	t.Run("GetID_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
+		var obj *SessionMessageCompaction
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -16424,7 +16277,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("GetMetadata", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var expected map[string]any
 		obj.Metadata = expected
 
@@ -16435,7 +16288,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("GetMetadata_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		obj.Metadata = nil
 
 		// Act & Assert
@@ -16444,7 +16297,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 
 	t.Run("GetMetadata_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
+		var obj *SessionMessageCompaction
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -16457,8 +16310,8 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("GetTime", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
-		var expected *SessionMessageCompactionCompletedTime
+		obj := &SessionMessageCompaction{}
+		var expected *SessionMessageCompactionTime
 		obj.Time = expected
 
 		// Act & Assert
@@ -16468,7 +16321,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("GetTime_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		obj.Time = nil
 
 		// Act & Assert
@@ -16477,7 +16330,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 
 	t.Run("GetTime_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
+		var obj *SessionMessageCompaction
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -16490,8 +16343,8 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("GetStatus", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
-		var expected SessionMessageCompactionCompletedStatus
+		obj := &SessionMessageCompaction{}
+		var expected SessionMessageCompactionStatus
 		obj.Status = expected
 
 		// Act & Assert
@@ -16500,7 +16353,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 
 	t.Run("GetStatus_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
+		var obj *SessionMessageCompaction
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -16513,8 +16366,8 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("GetReason", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
-		var expected SessionMessageCompactionCompletedReason
+		obj := &SessionMessageCompaction{}
+		var expected SessionMessageCompactionReason
 		obj.Reason = expected
 
 		// Act & Assert
@@ -16523,7 +16376,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 
 	t.Run("GetReason_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
+		var obj *SessionMessageCompaction
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -16533,10 +16386,43 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 		_ = obj.GetReason() // Should return zero value
 	})
 
+	t.Run("GetSummary", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SessionMessageCompaction{}
+		var expected *string
+		obj.Summary = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSummary(), "getter should return the property value")
+	})
+
+	t.Run("GetSummary_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SessionMessageCompaction{}
+		obj.Summary = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSummary(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSummary_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SessionMessageCompaction
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSummary() // Should return zero value
+	})
+
 	t.Run("GetModel", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var expected *ModelRef
 		obj.Model = expected
 
@@ -16547,7 +16433,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("GetModel_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		obj.Model = nil
 
 		// Act & Assert
@@ -16556,7 +16442,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 
 	t.Run("GetModel_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
+		var obj *SessionMessageCompaction
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -16569,7 +16455,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("GetNative", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var expected *SessionMessageNative
 		obj.Native = expected
 
@@ -16580,7 +16466,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("GetNative_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		obj.Native = nil
 
 		// Act & Assert
@@ -16589,7 +16475,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 
 	t.Run("GetNative_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
+		var obj *SessionMessageCompaction
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -16599,33 +16485,10 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 		_ = obj.GetNative() // Should return zero value
 	})
 
-	t.Run("GetSummary", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
-		var expected string
-		obj.Summary = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSummary(), "getter should return the property value")
-	})
-
-	t.Run("GetSummary_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSummary() // Should return zero value
-	})
-
 	t.Run("GetCost", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var expected *MoneyUsd
 		obj.Cost = expected
 
@@ -16636,7 +16499,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("GetCost_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		obj.Cost = nil
 
 		// Act & Assert
@@ -16645,7 +16508,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 
 	t.Run("GetCost_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
+		var obj *SessionMessageCompaction
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -16658,7 +16521,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("GetTokens", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var expected *TokenUsageInfo
 		obj.Tokens = expected
 
@@ -16669,7 +16532,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("GetTokens_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		obj.Tokens = nil
 
 		// Act & Assert
@@ -16678,7 +16541,7 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 
 	t.Run("GetTokens_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
+		var obj *SessionMessageCompaction
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -16688,44 +16551,46 @@ func TestGettersSessionMessageCompactionCompleted(t *testing.T) {
 		_ = obj.GetTokens() // Should return zero value
 	})
 
-}
-
-func TestSettersMarkExplicitSessionMessageCompactionCompleted(t *testing.T) {
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
+	t.Run("GetError", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
-		var fernTestValueType SessionMessageCompactionCompletedType
+		obj := &SessionMessageCompaction{}
+		var expected *SessionStructuredError
+		obj.Error = expected
 
-		// Act
-		obj.SetType(fernTestValueType)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetError(), "getter should return the property value")
 	})
 
+	t.Run("GetError_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SessionMessageCompaction{}
+		obj.Error = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetError(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetError_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SessionMessageCompaction
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetError() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSessionMessageCompaction(t *testing.T) {
 	t.Run("SetID_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueID SessionMessageID
 
 		// Act
@@ -16756,7 +16621,7 @@ func TestSettersMarkExplicitSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("SetMetadata_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueMetadata map[string]any
 
 		// Act
@@ -16787,8 +16652,8 @@ func TestSettersMarkExplicitSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("SetTime_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
-		var fernTestValueTime *SessionMessageCompactionCompletedTime
+		obj := &SessionMessageCompaction{}
+		var fernTestValueTime *SessionMessageCompactionTime
 
 		// Act
 		obj.SetTime(fernTestValueTime)
@@ -16818,8 +16683,8 @@ func TestSettersMarkExplicitSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("SetStatus_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
-		var fernTestValueStatus SessionMessageCompactionCompletedStatus
+		obj := &SessionMessageCompaction{}
+		var fernTestValueStatus SessionMessageCompactionStatus
 
 		// Act
 		obj.SetStatus(fernTestValueStatus)
@@ -16849,8 +16714,8 @@ func TestSettersMarkExplicitSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("SetReason_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
-		var fernTestValueReason SessionMessageCompactionCompletedReason
+		obj := &SessionMessageCompaction{}
+		var fernTestValueReason SessionMessageCompactionReason
 
 		// Act
 		obj.SetReason(fernTestValueReason)
@@ -16877,10 +16742,41 @@ func TestSettersMarkExplicitSessionMessageCompactionCompleted(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetSummary_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SessionMessageCompaction{}
+		var fernTestValueSummary *string
+
+		// Act
+		obj.SetSummary(fernTestValueSummary)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetModel_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueModel *ModelRef
 
 		// Act
@@ -16911,7 +16807,7 @@ func TestSettersMarkExplicitSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("SetNative_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueNative *SessionMessageNative
 
 		// Act
@@ -16939,41 +16835,10 @@ func TestSettersMarkExplicitSessionMessageCompactionCompleted(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetSummary_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
-		var fernTestValueSummary string
-
-		// Act
-		obj.SetSummary(fernTestValueSummary)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
 	t.Run("SetCost_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueCost *MoneyUsd
 
 		// Act
@@ -17004,606 +16869,11 @@ func TestSettersMarkExplicitSessionMessageCompactionCompleted(t *testing.T) {
 	t.Run("SetTokens_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueTokens *TokenUsageInfo
 
 		// Act
 		obj.SetTokens(fernTestValueTokens)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersSessionMessageCompactionCompletedTime(t *testing.T) {
-	t.Run("SetCreated", func(t *testing.T) {
-		obj := &SessionMessageCompactionCompletedTime{}
-		var fernTestValueCreated float64
-		obj.SetCreated(fernTestValueCreated)
-		assert.Equal(t, fernTestValueCreated, obj.Created)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersSessionMessageCompactionCompletedTime(t *testing.T) {
-	t.Run("GetCreated", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionCompletedTime{}
-		var expected float64
-		obj.Created = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCreated(), "getter should return the property value")
-	})
-
-	t.Run("GetCreated_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionCompletedTime
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCreated() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitSessionMessageCompactionCompletedTime(t *testing.T) {
-	t.Run("SetCreated_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionCompletedTime{}
-		var fernTestValueCreated float64
-
-		// Act
-		obj.SetCreated(fernTestValueCreated)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersSessionMessageCompactionFailed(t *testing.T) {
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueType SessionMessageCompactionFailedType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetID", func(t *testing.T) {
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueID SessionMessageID
-		obj.SetID(fernTestValueID)
-		assert.Equal(t, fernTestValueID, obj.ID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetMetadata", func(t *testing.T) {
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueMetadata map[string]any
-		obj.SetMetadata(fernTestValueMetadata)
-		assert.Equal(t, fernTestValueMetadata, obj.Metadata)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetTime", func(t *testing.T) {
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueTime *SessionMessageCompactionFailedTime
-		obj.SetTime(fernTestValueTime)
-		assert.Equal(t, fernTestValueTime, obj.Time)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetStatus", func(t *testing.T) {
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueStatus SessionMessageCompactionFailedStatus
-		obj.SetStatus(fernTestValueStatus)
-		assert.Equal(t, fernTestValueStatus, obj.Status)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetReason", func(t *testing.T) {
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueReason SessionMessageCompactionFailedReason
-		obj.SetReason(fernTestValueReason)
-		assert.Equal(t, fernTestValueReason, obj.Reason)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetError", func(t *testing.T) {
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueError *SessionStructuredError
-		obj.SetError(fernTestValueError)
-		assert.Equal(t, fernTestValueError, obj.Error)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetCost", func(t *testing.T) {
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueCost *MoneyUsd
-		obj.SetCost(fernTestValueCost)
-		assert.Equal(t, fernTestValueCost, obj.Cost)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetTokens", func(t *testing.T) {
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueTokens *TokenUsageInfo
-		obj.SetTokens(fernTestValueTokens)
-		assert.Equal(t, fernTestValueTokens, obj.Tokens)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersSessionMessageCompactionFailed(t *testing.T) {
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var expected SessionMessageCompactionFailedType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailed
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
-	})
-
-	t.Run("GetID", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var expected SessionMessageID
-		obj.ID = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetID(), "getter should return the property value")
-	})
-
-	t.Run("GetID_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailed
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetID() // Should return zero value
-	})
-
-	t.Run("GetMetadata", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var expected map[string]any
-		obj.Metadata = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetMetadata(), "getter should return the property value")
-	})
-
-	t.Run("GetMetadata_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		obj.Metadata = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetMetadata(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetMetadata_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailed
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetMetadata() // Should return zero value
-	})
-
-	t.Run("GetTime", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var expected *SessionMessageCompactionFailedTime
-		obj.Time = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTime(), "getter should return the property value")
-	})
-
-	t.Run("GetTime_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		obj.Time = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetTime(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetTime_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailed
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTime() // Should return zero value
-	})
-
-	t.Run("GetStatus", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var expected SessionMessageCompactionFailedStatus
-		obj.Status = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetStatus(), "getter should return the property value")
-	})
-
-	t.Run("GetStatus_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailed
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetStatus() // Should return zero value
-	})
-
-	t.Run("GetReason", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var expected SessionMessageCompactionFailedReason
-		obj.Reason = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetReason(), "getter should return the property value")
-	})
-
-	t.Run("GetReason_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailed
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetReason() // Should return zero value
-	})
-
-	t.Run("GetError", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var expected *SessionStructuredError
-		obj.Error = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetError(), "getter should return the property value")
-	})
-
-	t.Run("GetError_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		obj.Error = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetError(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetError_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailed
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetError() // Should return zero value
-	})
-
-	t.Run("GetCost", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var expected *MoneyUsd
-		obj.Cost = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCost(), "getter should return the property value")
-	})
-
-	t.Run("GetCost_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		obj.Cost = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetCost(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetCost_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailed
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCost() // Should return zero value
-	})
-
-	t.Run("GetTokens", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var expected *TokenUsageInfo
-		obj.Tokens = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTokens(), "getter should return the property value")
-	})
-
-	t.Run("GetTokens_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		obj.Tokens = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetTokens(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetTokens_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailed
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTokens() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitSessionMessageCompactionFailed(t *testing.T) {
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueType SessionMessageCompactionFailedType
-
-		// Act
-		obj.SetType(fernTestValueType)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetID_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueID SessionMessageID
-
-		// Act
-		obj.SetID(fernTestValueID)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetMetadata_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueMetadata map[string]any
-
-		// Act
-		obj.SetMetadata(fernTestValueMetadata)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetTime_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueTime *SessionMessageCompactionFailedTime
-
-		// Act
-		obj.SetTime(fernTestValueTime)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetStatus_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueStatus SessionMessageCompactionFailedStatus
-
-		// Act
-		obj.SetStatus(fernTestValueStatus)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetReason_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueReason SessionMessageCompactionFailedReason
-
-		// Act
-		obj.SetReason(fernTestValueReason)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -17630,7 +16900,7 @@ func TestSettersMarkExplicitSessionMessageCompactionFailed(t *testing.T) {
 	t.Run("SetError_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionFailed{}
+		obj := &SessionMessageCompaction{}
 		var fernTestValueError *SessionStructuredError
 
 		// Act
@@ -17658,73 +16928,11 @@ func TestSettersMarkExplicitSessionMessageCompactionFailed(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetCost_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueCost *MoneyUsd
-
-		// Act
-		obj.SetCost(fernTestValueCost)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetTokens_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-		var fernTestValueTokens *TokenUsageInfo
-
-		// Act
-		obj.SetTokens(fernTestValueTokens)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
 }
 
-func TestSettersSessionMessageCompactionFailedTime(t *testing.T) {
+func TestSettersSessionMessageCompactionTime(t *testing.T) {
 	t.Run("SetCreated", func(t *testing.T) {
-		obj := &SessionMessageCompactionFailedTime{}
+		obj := &SessionMessageCompactionTime{}
 		var fernTestValueCreated float64
 		obj.SetCreated(fernTestValueCreated)
 		assert.Equal(t, fernTestValueCreated, obj.Created)
@@ -17733,11 +16941,11 @@ func TestSettersSessionMessageCompactionFailedTime(t *testing.T) {
 
 }
 
-func TestGettersSessionMessageCompactionFailedTime(t *testing.T) {
+func TestGettersSessionMessageCompactionTime(t *testing.T) {
 	t.Run("GetCreated", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionFailedTime{}
+		obj := &SessionMessageCompactionTime{}
 		var expected float64
 		obj.Created = expected
 
@@ -17747,7 +16955,7 @@ func TestGettersSessionMessageCompactionFailedTime(t *testing.T) {
 
 	t.Run("GetCreated_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionFailedTime
+		var obj *SessionMessageCompactionTime
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -17759,545 +16967,11 @@ func TestGettersSessionMessageCompactionFailedTime(t *testing.T) {
 
 }
 
-func TestSettersMarkExplicitSessionMessageCompactionFailedTime(t *testing.T) {
+func TestSettersMarkExplicitSessionMessageCompactionTime(t *testing.T) {
 	t.Run("SetCreated_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionFailedTime{}
-		var fernTestValueCreated float64
-
-		// Act
-		obj.SetCreated(fernTestValueCreated)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersSessionMessageCompactionRunning(t *testing.T) {
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueType SessionMessageCompactionRunningType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetID", func(t *testing.T) {
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueID SessionMessageID
-		obj.SetID(fernTestValueID)
-		assert.Equal(t, fernTestValueID, obj.ID)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetMetadata", func(t *testing.T) {
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueMetadata map[string]any
-		obj.SetMetadata(fernTestValueMetadata)
-		assert.Equal(t, fernTestValueMetadata, obj.Metadata)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetTime", func(t *testing.T) {
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueTime *SessionMessageCompactionRunningTime
-		obj.SetTime(fernTestValueTime)
-		assert.Equal(t, fernTestValueTime, obj.Time)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetStatus", func(t *testing.T) {
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueStatus SessionMessageCompactionRunningStatus
-		obj.SetStatus(fernTestValueStatus)
-		assert.Equal(t, fernTestValueStatus, obj.Status)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetReason", func(t *testing.T) {
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueReason SessionMessageCompactionRunningReason
-		obj.SetReason(fernTestValueReason)
-		assert.Equal(t, fernTestValueReason, obj.Reason)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetSummary", func(t *testing.T) {
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueSummary string
-		obj.SetSummary(fernTestValueSummary)
-		assert.Equal(t, fernTestValueSummary, obj.Summary)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersSessionMessageCompactionRunning(t *testing.T) {
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var expected SessionMessageCompactionRunningType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionRunning
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
-	})
-
-	t.Run("GetID", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var expected SessionMessageID
-		obj.ID = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetID(), "getter should return the property value")
-	})
-
-	t.Run("GetID_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionRunning
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetID() // Should return zero value
-	})
-
-	t.Run("GetMetadata", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var expected map[string]any
-		obj.Metadata = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetMetadata(), "getter should return the property value")
-	})
-
-	t.Run("GetMetadata_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		obj.Metadata = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetMetadata(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetMetadata_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionRunning
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetMetadata() // Should return zero value
-	})
-
-	t.Run("GetTime", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var expected *SessionMessageCompactionRunningTime
-		obj.Time = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetTime(), "getter should return the property value")
-	})
-
-	t.Run("GetTime_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		obj.Time = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetTime(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetTime_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionRunning
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetTime() // Should return zero value
-	})
-
-	t.Run("GetStatus", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var expected SessionMessageCompactionRunningStatus
-		obj.Status = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetStatus(), "getter should return the property value")
-	})
-
-	t.Run("GetStatus_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionRunning
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetStatus() // Should return zero value
-	})
-
-	t.Run("GetReason", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var expected SessionMessageCompactionRunningReason
-		obj.Reason = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetReason(), "getter should return the property value")
-	})
-
-	t.Run("GetReason_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionRunning
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetReason() // Should return zero value
-	})
-
-	t.Run("GetSummary", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var expected string
-		obj.Summary = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSummary(), "getter should return the property value")
-	})
-
-	t.Run("GetSummary_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionRunning
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSummary() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitSessionMessageCompactionRunning(t *testing.T) {
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueType SessionMessageCompactionRunningType
-
-		// Act
-		obj.SetType(fernTestValueType)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetID_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueID SessionMessageID
-
-		// Act
-		obj.SetID(fernTestValueID)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetMetadata_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueMetadata map[string]any
-
-		// Act
-		obj.SetMetadata(fernTestValueMetadata)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetTime_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueTime *SessionMessageCompactionRunningTime
-
-		// Act
-		obj.SetTime(fernTestValueTime)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetStatus_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueStatus SessionMessageCompactionRunningStatus
-
-		// Act
-		obj.SetStatus(fernTestValueStatus)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetReason_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueReason SessionMessageCompactionRunningReason
-
-		// Act
-		obj.SetReason(fernTestValueReason)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetSummary_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-		var fernTestValueSummary string
-
-		// Act
-		obj.SetSummary(fernTestValueSummary)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersSessionMessageCompactionRunningTime(t *testing.T) {
-	t.Run("SetCreated", func(t *testing.T) {
-		obj := &SessionMessageCompactionRunningTime{}
-		var fernTestValueCreated float64
-		obj.SetCreated(fernTestValueCreated)
-		assert.Equal(t, fernTestValueCreated, obj.Created)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersSessionMessageCompactionRunningTime(t *testing.T) {
-	t.Run("GetCreated", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunningTime{}
-		var expected float64
-		obj.Created = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCreated(), "getter should return the property value")
-	})
-
-	t.Run("GetCreated_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionRunningTime
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCreated() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitSessionMessageCompactionRunningTime(t *testing.T) {
-	t.Run("SetCreated_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunningTime{}
+		obj := &SessionMessageCompactionTime{}
 		var fernTestValueCreated float64
 
 		// Act
@@ -19173,14 +17847,6 @@ func TestSettersSessionMessageIdle(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageIdle{}
-		var fernTestValueType SessionMessageIdleType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetOutcome", func(t *testing.T) {
 		obj := &SessionMessageIdle{}
 		var fernTestValueOutcome SessionMessageIdleOutcome
@@ -19287,29 +17953,6 @@ func TestGettersSessionMessageIdle(t *testing.T) {
 			}
 		}()
 		_ = obj.GetTime() // Should return zero value
-	})
-
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageIdle{}
-		var expected SessionMessageIdleType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageIdle
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
 	})
 
 	t.Run("GetOutcome", func(t *testing.T) {
@@ -19441,37 +18084,6 @@ func TestSettersMarkExplicitSessionMessageIdle(t *testing.T) {
 
 		// Act
 		obj.SetTime(fernTestValueTime)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageIdle{}
-		var fernTestValueType SessionMessageIdleType
-
-		// Act
-		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -19631,28 +18243,51 @@ func TestSettersMarkExplicitSessionMessageIdleTime(t *testing.T) {
 }
 
 func TestGettersSessionMessageInfo(t *testing.T) {
-	t.Run("GetSessionMessageAgentSelected", func(t *testing.T) {
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SessionMessageInfo{}
+		var expected string
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SessionMessageInfo
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetAgentSwitched", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
 		var expected *SessionMessageAgentSelected
-		obj.SessionMessageAgentSelected = expected
+		obj.AgentSwitched = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageAgentSelected(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetAgentSwitched(), "getter should return the property value")
 	})
 
-	t.Run("GetSessionMessageAgentSelected_NilValue", func(t *testing.T) {
+	t.Run("GetAgentSwitched_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
-		obj.SessionMessageAgentSelected = nil
+		obj.AgentSwitched = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageAgentSelected(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetAgentSwitched(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetSessionMessageAgentSelected_NilReceiver", func(t *testing.T) {
+	t.Run("GetAgentSwitched_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SessionMessageInfo
 		// Should not panic - getters should handle nil receiver gracefully
@@ -19661,31 +18296,31 @@ func TestGettersSessionMessageInfo(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetSessionMessageAgentSelected() // Should return zero value
+		_ = obj.GetAgentSwitched() // Should return zero value
 	})
 
-	t.Run("GetSessionMessageModelSelected", func(t *testing.T) {
+	t.Run("GetModelSwitched", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
 		var expected *SessionMessageModelSelected
-		obj.SessionMessageModelSelected = expected
+		obj.ModelSwitched = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageModelSelected(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetModelSwitched(), "getter should return the property value")
 	})
 
-	t.Run("GetSessionMessageModelSelected_NilValue", func(t *testing.T) {
+	t.Run("GetModelSwitched_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
-		obj.SessionMessageModelSelected = nil
+		obj.ModelSwitched = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageModelSelected(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetModelSwitched(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetSessionMessageModelSelected_NilReceiver", func(t *testing.T) {
+	t.Run("GetModelSwitched_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SessionMessageInfo
 		// Should not panic - getters should handle nil receiver gracefully
@@ -19694,31 +18329,31 @@ func TestGettersSessionMessageInfo(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetSessionMessageModelSelected() // Should return zero value
+		_ = obj.GetModelSwitched() // Should return zero value
 	})
 
-	t.Run("GetSessionMessageLocationSwitched", func(t *testing.T) {
+	t.Run("GetLocationSwitched", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
 		var expected *SessionMessageLocationSwitched
-		obj.SessionMessageLocationSwitched = expected
+		obj.LocationSwitched = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageLocationSwitched(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetLocationSwitched(), "getter should return the property value")
 	})
 
-	t.Run("GetSessionMessageLocationSwitched_NilValue", func(t *testing.T) {
+	t.Run("GetLocationSwitched_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
-		obj.SessionMessageLocationSwitched = nil
+		obj.LocationSwitched = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageLocationSwitched(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetLocationSwitched(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetSessionMessageLocationSwitched_NilReceiver", func(t *testing.T) {
+	t.Run("GetLocationSwitched_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SessionMessageInfo
 		// Should not panic - getters should handle nil receiver gracefully
@@ -19727,31 +18362,31 @@ func TestGettersSessionMessageInfo(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetSessionMessageLocationSwitched() // Should return zero value
+		_ = obj.GetLocationSwitched() // Should return zero value
 	})
 
-	t.Run("GetSessionMessageUser", func(t *testing.T) {
+	t.Run("GetUser", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
 		var expected *SessionMessageUser
-		obj.SessionMessageUser = expected
+		obj.User = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageUser(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetUser(), "getter should return the property value")
 	})
 
-	t.Run("GetSessionMessageUser_NilValue", func(t *testing.T) {
+	t.Run("GetUser_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
-		obj.SessionMessageUser = nil
+		obj.User = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageUser(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetUser(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetSessionMessageUser_NilReceiver", func(t *testing.T) {
+	t.Run("GetUser_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SessionMessageInfo
 		// Should not panic - getters should handle nil receiver gracefully
@@ -19760,31 +18395,31 @@ func TestGettersSessionMessageInfo(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetSessionMessageUser() // Should return zero value
+		_ = obj.GetUser() // Should return zero value
 	})
 
-	t.Run("GetSessionMessageSynthetic", func(t *testing.T) {
+	t.Run("GetSynthetic", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
 		var expected *SessionMessageSynthetic
-		obj.SessionMessageSynthetic = expected
+		obj.Synthetic = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageSynthetic(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetSynthetic(), "getter should return the property value")
 	})
 
-	t.Run("GetSessionMessageSynthetic_NilValue", func(t *testing.T) {
+	t.Run("GetSynthetic_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
-		obj.SessionMessageSynthetic = nil
+		obj.Synthetic = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageSynthetic(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetSynthetic(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetSessionMessageSynthetic_NilReceiver", func(t *testing.T) {
+	t.Run("GetSynthetic_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SessionMessageInfo
 		// Should not panic - getters should handle nil receiver gracefully
@@ -19793,31 +18428,31 @@ func TestGettersSessionMessageInfo(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetSessionMessageSynthetic() // Should return zero value
+		_ = obj.GetSynthetic() // Should return zero value
 	})
 
-	t.Run("GetSessionMessageSystem", func(t *testing.T) {
+	t.Run("GetSystem", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
 		var expected *SessionMessageSystem
-		obj.SessionMessageSystem = expected
+		obj.System = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageSystem(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetSystem(), "getter should return the property value")
 	})
 
-	t.Run("GetSessionMessageSystem_NilValue", func(t *testing.T) {
+	t.Run("GetSystem_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
-		obj.SessionMessageSystem = nil
+		obj.System = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageSystem(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetSystem(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetSessionMessageSystem_NilReceiver", func(t *testing.T) {
+	t.Run("GetSystem_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SessionMessageInfo
 		// Should not panic - getters should handle nil receiver gracefully
@@ -19826,31 +18461,31 @@ func TestGettersSessionMessageInfo(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetSessionMessageSystem() // Should return zero value
+		_ = obj.GetSystem() // Should return zero value
 	})
 
-	t.Run("GetSessionMessageSkill", func(t *testing.T) {
+	t.Run("GetSkill", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
 		var expected *SessionMessageSkill
-		obj.SessionMessageSkill = expected
+		obj.Skill = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageSkill(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetSkill(), "getter should return the property value")
 	})
 
-	t.Run("GetSessionMessageSkill_NilValue", func(t *testing.T) {
+	t.Run("GetSkill_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
-		obj.SessionMessageSkill = nil
+		obj.Skill = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageSkill(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetSkill(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetSessionMessageSkill_NilReceiver", func(t *testing.T) {
+	t.Run("GetSkill_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SessionMessageInfo
 		// Should not panic - getters should handle nil receiver gracefully
@@ -19859,31 +18494,31 @@ func TestGettersSessionMessageInfo(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetSessionMessageSkill() // Should return zero value
+		_ = obj.GetSkill() // Should return zero value
 	})
 
-	t.Run("GetSessionMessageShell", func(t *testing.T) {
+	t.Run("GetShell", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
 		var expected *SessionMessageShell
-		obj.SessionMessageShell = expected
+		obj.Shell = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageShell(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetShell(), "getter should return the property value")
 	})
 
-	t.Run("GetSessionMessageShell_NilValue", func(t *testing.T) {
+	t.Run("GetShell_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
-		obj.SessionMessageShell = nil
+		obj.Shell = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageShell(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetShell(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetSessionMessageShell_NilReceiver", func(t *testing.T) {
+	t.Run("GetShell_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SessionMessageInfo
 		// Should not panic - getters should handle nil receiver gracefully
@@ -19892,31 +18527,31 @@ func TestGettersSessionMessageInfo(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetSessionMessageShell() // Should return zero value
+		_ = obj.GetShell() // Should return zero value
 	})
 
-	t.Run("GetSessionMessageAssistant", func(t *testing.T) {
+	t.Run("GetAssistant", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
 		var expected *SessionMessageAssistant
-		obj.SessionMessageAssistant = expected
+		obj.Assistant = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageAssistant(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetAssistant(), "getter should return the property value")
 	})
 
-	t.Run("GetSessionMessageAssistant_NilValue", func(t *testing.T) {
+	t.Run("GetAssistant_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
-		obj.SessionMessageAssistant = nil
+		obj.Assistant = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageAssistant(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetAssistant(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetSessionMessageAssistant_NilReceiver", func(t *testing.T) {
+	t.Run("GetAssistant_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SessionMessageInfo
 		// Should not panic - getters should handle nil receiver gracefully
@@ -19925,31 +18560,31 @@ func TestGettersSessionMessageInfo(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetSessionMessageAssistant() // Should return zero value
+		_ = obj.GetAssistant() // Should return zero value
 	})
 
-	t.Run("GetSessionMessageCompactionRunning", func(t *testing.T) {
+	t.Run("GetCompaction", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
-		var expected *SessionMessageCompactionRunning
-		obj.SessionMessageCompactionRunning = expected
+		var expected *SessionMessageCompaction
+		obj.Compaction = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageCompactionRunning(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetCompaction(), "getter should return the property value")
 	})
 
-	t.Run("GetSessionMessageCompactionRunning_NilValue", func(t *testing.T) {
+	t.Run("GetCompaction_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
-		obj.SessionMessageCompactionRunning = nil
+		obj.Compaction = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageCompactionRunning(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetCompaction(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetSessionMessageCompactionRunning_NilReceiver", func(t *testing.T) {
+	t.Run("GetCompaction_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SessionMessageInfo
 		// Should not panic - getters should handle nil receiver gracefully
@@ -19958,97 +18593,31 @@ func TestGettersSessionMessageInfo(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetSessionMessageCompactionRunning() // Should return zero value
+		_ = obj.GetCompaction() // Should return zero value
 	})
 
-	t.Run("GetSessionMessageCompactionCompleted", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageInfo{}
-		var expected *SessionMessageCompactionCompleted
-		obj.SessionMessageCompactionCompleted = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageCompactionCompleted(), "getter should return the property value")
-	})
-
-	t.Run("GetSessionMessageCompactionCompleted_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageInfo{}
-		obj.SessionMessageCompactionCompleted = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageCompactionCompleted(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSessionMessageCompactionCompleted_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageInfo
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSessionMessageCompactionCompleted() // Should return zero value
-	})
-
-	t.Run("GetSessionMessageCompactionFailed", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageInfo{}
-		var expected *SessionMessageCompactionFailed
-		obj.SessionMessageCompactionFailed = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageCompactionFailed(), "getter should return the property value")
-	})
-
-	t.Run("GetSessionMessageCompactionFailed_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageInfo{}
-		obj.SessionMessageCompactionFailed = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageCompactionFailed(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetSessionMessageCompactionFailed_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageInfo
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSessionMessageCompactionFailed() // Should return zero value
-	})
-
-	t.Run("GetSessionMessageIdle", func(t *testing.T) {
+	t.Run("GetIdle", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
 		var expected *SessionMessageIdle
-		obj.SessionMessageIdle = expected
+		obj.Idle = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetSessionMessageIdle(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetIdle(), "getter should return the property value")
 	})
 
-	t.Run("GetSessionMessageIdle_NilValue", func(t *testing.T) {
+	t.Run("GetIdle_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SessionMessageInfo{}
-		obj.SessionMessageIdle = nil
+		obj.Idle = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetSessionMessageIdle(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetIdle(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetSessionMessageIdle_NilReceiver", func(t *testing.T) {
+	t.Run("GetIdle_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SessionMessageInfo
 		// Should not panic - getters should handle nil receiver gracefully
@@ -20057,7 +18626,7 @@ func TestGettersSessionMessageInfo(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetSessionMessageIdle() // Should return zero value
+		_ = obj.GetIdle() // Should return zero value
 	})
 
 }
@@ -20084,14 +18653,6 @@ func TestSettersSessionMessageLocationSwitched(t *testing.T) {
 		var fernTestValueTime *SessionMessageLocationSwitchedTime
 		obj.SetTime(fernTestValueTime)
 		assert.Equal(t, fernTestValueTime, obj.Time)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageLocationSwitched{}
-		var fernTestValueType SessionMessageLocationSwitchedType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -20217,29 +18778,6 @@ func TestGettersSessionMessageLocationSwitched(t *testing.T) {
 			}
 		}()
 		_ = obj.GetTime() // Should return zero value
-	})
-
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageLocationSwitched{}
-		var expected SessionMessageLocationSwitchedType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageLocationSwitched
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
 	})
 
 	t.Run("GetProjectID", func(t *testing.T) {
@@ -20447,37 +18985,6 @@ func TestSettersMarkExplicitSessionMessageLocationSwitched(t *testing.T) {
 
 		// Act
 		obj.SetTime(fernTestValueTime)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageLocationSwitched{}
-		var fernTestValueType SessionMessageLocationSwitchedType
-
-		// Act
-		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -20948,14 +19455,6 @@ func TestSettersSessionMessageModelSelected(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageModelSelected{}
-		var fernTestValueType SessionMessageModelSelectedType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetModel", func(t *testing.T) {
 		obj := &SessionMessageModelSelected{}
 		var fernTestValueModel *ModelRef
@@ -21062,29 +19561,6 @@ func TestGettersSessionMessageModelSelected(t *testing.T) {
 			}
 		}()
 		_ = obj.GetTime() // Should return zero value
-	})
-
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageModelSelected{}
-		var expected SessionMessageModelSelectedType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageModelSelected
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
 	})
 
 	t.Run("GetModel", func(t *testing.T) {
@@ -21226,37 +19702,6 @@ func TestSettersMarkExplicitSessionMessageModelSelected(t *testing.T) {
 
 		// Act
 		obj.SetTime(fernTestValueTime)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageModelSelected{}
-		var fernTestValueType SessionMessageModelSelectedType
-
-		// Act
-		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -21440,14 +19885,6 @@ func TestSettersSessionMessageShell(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageShell{}
-		var fernTestValueType SessionMessageShellType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetShellID", func(t *testing.T) {
 		obj := &SessionMessageShell{}
 		var fernTestValueShellID ShellID
@@ -21578,29 +20015,6 @@ func TestGettersSessionMessageShell(t *testing.T) {
 			}
 		}()
 		_ = obj.GetTime() // Should return zero value
-	})
-
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageShell{}
-		var expected SessionMessageShellType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageShell
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
 	})
 
 	t.Run("GetShellID", func(t *testing.T) {
@@ -21811,37 +20225,6 @@ func TestSettersMarkExplicitSessionMessageShell(t *testing.T) {
 
 		// Act
 		obj.SetTime(fernTestValueTime)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageShell{}
-		var fernTestValueType SessionMessageShellType
-
-		// Act
-		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -22496,14 +20879,6 @@ func TestSettersSessionMessageSkill(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageSkill{}
-		var fernTestValueType SessionMessageSkillType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetSkill", func(t *testing.T) {
 		obj := &SessionMessageSkill{}
 		var fernTestValueSkill SkillID
@@ -22618,29 +20993,6 @@ func TestGettersSessionMessageSkill(t *testing.T) {
 			}
 		}()
 		_ = obj.GetTime() // Should return zero value
-	})
-
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageSkill{}
-		var expected SessionMessageSkillType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageSkill
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
 	})
 
 	t.Run("GetSkill", func(t *testing.T) {
@@ -22785,37 +21137,6 @@ func TestSettersMarkExplicitSessionMessageSkill(t *testing.T) {
 
 		// Act
 		obj.SetTime(fernTestValueTime)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageSkill{}
-		var fernTestValueType SessionMessageSkillType
-
-		// Act
-		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -23046,14 +21367,6 @@ func TestSettersSessionMessageSynthetic(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageSynthetic{}
-		var fernTestValueType SessionMessageSyntheticType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 }
 
 func TestGettersSessionMessageSynthetic(t *testing.T) {
@@ -23200,29 +21513,6 @@ func TestGettersSessionMessageSynthetic(t *testing.T) {
 			}
 		}()
 		_ = obj.GetDescription() // Should return zero value
-	})
-
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageSynthetic{}
-		var expected SessionMessageSyntheticType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageSynthetic
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
 	})
 
 }
@@ -23383,37 +21673,6 @@ func TestSettersMarkExplicitSessionMessageSynthetic(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageSynthetic{}
-		var fernTestValueType SessionMessageSyntheticType
-
-		// Act
-		obj.SetType(fernTestValueType)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
 }
 
 func TestSettersSessionMessageSyntheticTime(t *testing.T) {
@@ -23509,14 +21768,6 @@ func TestSettersSessionMessageSystem(t *testing.T) {
 		var fernTestValueTime *SessionMessageSystemTime
 		obj.SetTime(fernTestValueTime)
 		assert.Equal(t, fernTestValueTime, obj.Time)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageSystem{}
-		var fernTestValueType SessionMessageSystemType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -23626,29 +21877,6 @@ func TestGettersSessionMessageSystem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetTime() // Should return zero value
-	})
-
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageSystem{}
-		var expected SessionMessageSystemType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageSystem
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
 	})
 
 	t.Run("GetText", func(t *testing.T) {
@@ -23780,37 +22008,6 @@ func TestSettersMarkExplicitSessionMessageSystem(t *testing.T) {
 
 		// Act
 		obj.SetTime(fernTestValueTime)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageSystem{}
-		var fernTestValueType SessionMessageSystemType
-
-		// Act
-		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -24772,14 +22969,6 @@ func TestSettersSessionMessageUser(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetType", func(t *testing.T) {
-		obj := &SessionMessageUser{}
-		var fernTestValueType SessionMessageUserType
-		obj.SetType(fernTestValueType)
-		assert.Equal(t, fernTestValueType, obj.Type)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 }
 
 func TestGettersSessionMessageUser(t *testing.T) {
@@ -24994,29 +23183,6 @@ func TestGettersSessionMessageUser(t *testing.T) {
 		_ = obj.GetSkills() // Should return zero value
 	})
 
-	t.Run("GetType", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageUser{}
-		var expected SessionMessageUserType
-		obj.Type = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
-	})
-
-	t.Run("GetType_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageUser
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetType() // Should return zero value
-	})
-
 }
 
 func TestSettersMarkExplicitSessionMessageUser(t *testing.T) {
@@ -25214,37 +23380,6 @@ func TestSettersMarkExplicitSessionMessageUser(t *testing.T) {
 
 		// Act
 		obj.SetSkills(fernTestValueSkills)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetType_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageUser{}
-		var fernTestValueType SessionMessageUserType
-
-		// Act
-		obj.SetType(fernTestValueType)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -32783,11 +30918,11 @@ func TestJSONMarshalingSessionMessageAssistantToolTime(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingSessionMessageCompactionCompleted(t *testing.T) {
+func TestJSONMarshalingSessionMessageCompaction(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -32796,31 +30931,31 @@ func TestJSONMarshalingSessionMessageCompactionCompleted(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled SessionMessageCompactionCompleted
+		var unmarshaled SessionMessageCompaction
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj SessionMessageCompactionCompleted
+		var obj SessionMessageCompaction
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj SessionMessageCompactionCompleted
+		var obj SessionMessageCompaction
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
 }
 
-func TestJSONMarshalingSessionMessageCompactionCompletedTime(t *testing.T) {
+func TestJSONMarshalingSessionMessageCompactionTime(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &SessionMessageCompactionCompletedTime{}
+		obj := &SessionMessageCompactionTime{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -32829,153 +30964,21 @@ func TestJSONMarshalingSessionMessageCompactionCompletedTime(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled SessionMessageCompactionCompletedTime
+		var unmarshaled SessionMessageCompactionTime
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj SessionMessageCompactionCompletedTime
+		var obj SessionMessageCompactionTime
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj SessionMessageCompactionCompletedTime
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingSessionMessageCompactionFailed(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailed{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled SessionMessageCompactionFailed
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj SessionMessageCompactionFailed
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj SessionMessageCompactionFailed
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingSessionMessageCompactionFailedTime(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionFailedTime{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled SessionMessageCompactionFailedTime
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj SessionMessageCompactionFailedTime
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj SessionMessageCompactionFailedTime
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingSessionMessageCompactionRunning(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunning{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled SessionMessageCompactionRunning
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj SessionMessageCompactionRunning
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj SessionMessageCompactionRunning
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingSessionMessageCompactionRunningTime(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &SessionMessageCompactionRunningTime{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled SessionMessageCompactionRunningTime
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj SessionMessageCompactionRunningTime
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj SessionMessageCompactionRunningTime
+		var obj SessionMessageCompactionTime
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -35283,97 +33286,33 @@ func TestStringSessionMessageAssistantToolTime(t *testing.T) {
 	})
 }
 
-func TestStringSessionMessageCompactionCompleted(t *testing.T) {
+func TestStringSessionMessageCompaction(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
+		var obj *SessionMessageCompaction
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
 }
 
-func TestStringSessionMessageCompactionCompletedTime(t *testing.T) {
+func TestStringSessionMessageCompactionTime(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &SessionMessageCompactionCompletedTime{}
+		obj := &SessionMessageCompactionTime{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompletedTime
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringSessionMessageCompactionFailed(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &SessionMessageCompactionFailed{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailed
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringSessionMessageCompactionFailedTime(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &SessionMessageCompactionFailedTime{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailedTime
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringSessionMessageCompactionRunning(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &SessionMessageCompactionRunning{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionRunning
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringSessionMessageCompactionRunningTime(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &SessionMessageCompactionRunningTime{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionRunningTime
+		var obj *SessionMessageCompactionTime
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -36420,28 +34359,6 @@ func TestEnumSessionListRequestParentIDOne(t *testing.T) {
 	})
 }
 
-func TestEnumSessionMessageAgentSelectedType(t *testing.T) {
-	t.Run("NewFromString_agent_switched", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageAgentSelectedTypeFromString("agent-switched")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageAgentSelectedType("agent-switched"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageAgentSelectedTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageAgentSelectedTypeFromString("agent-switched")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
 func TestEnumSessionMessageAssistantFinish(t *testing.T) {
 	t.Run("NewFromString_stop", func(t *testing.T) {
 		t.Parallel()
@@ -36499,50 +34416,28 @@ func TestEnumSessionMessageAssistantFinish(t *testing.T) {
 	})
 }
 
-func TestEnumSessionMessageAssistantType(t *testing.T) {
-	t.Run("NewFromString_assistant", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageAssistantTypeFromString("assistant")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageAssistantType("assistant"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageAssistantTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageAssistantTypeFromString("assistant")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageCompactionCompletedReason(t *testing.T) {
+func TestEnumSessionMessageCompactionReason(t *testing.T) {
 	t.Run("NewFromString_auto", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewSessionMessageCompactionCompletedReasonFromString("auto")
+		val, err := NewSessionMessageCompactionReasonFromString("auto")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageCompactionCompletedReason("auto"), val, "enum value should match expected wire value")
+		assert.Equal(t, SessionMessageCompactionReason("auto"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_manual", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewSessionMessageCompactionCompletedReasonFromString("manual")
+		val, err := NewSessionMessageCompactionReasonFromString("manual")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageCompactionCompletedReason("manual"), val, "enum value should match expected wire value")
+		assert.Equal(t, SessionMessageCompactionReason("manual"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageCompactionCompletedReasonFromString("invalid_value_that_does_not_exist")
+		_, err := NewSessionMessageCompactionReasonFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageCompactionCompletedReasonFromString("auto")
+		val, err := NewSessionMessageCompactionReasonFromString("auto")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -36550,189 +34445,35 @@ func TestEnumSessionMessageCompactionCompletedReason(t *testing.T) {
 	})
 }
 
-func TestEnumSessionMessageCompactionCompletedStatus(t *testing.T) {
-	t.Run("NewFromString_completed", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageCompactionCompletedStatusFromString("completed")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageCompactionCompletedStatus("completed"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageCompactionCompletedStatusFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageCompactionCompletedStatusFromString("completed")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageCompactionCompletedType(t *testing.T) {
-	t.Run("NewFromString_compaction", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageCompactionCompletedTypeFromString("compaction")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageCompactionCompletedType("compaction"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageCompactionCompletedTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageCompactionCompletedTypeFromString("compaction")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageCompactionFailedReason(t *testing.T) {
-	t.Run("NewFromString_auto", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageCompactionFailedReasonFromString("auto")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageCompactionFailedReason("auto"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_manual", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageCompactionFailedReasonFromString("manual")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageCompactionFailedReason("manual"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageCompactionFailedReasonFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageCompactionFailedReasonFromString("auto")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageCompactionFailedStatus(t *testing.T) {
-	t.Run("NewFromString_failed", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageCompactionFailedStatusFromString("failed")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageCompactionFailedStatus("failed"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageCompactionFailedStatusFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageCompactionFailedStatusFromString("failed")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageCompactionFailedType(t *testing.T) {
-	t.Run("NewFromString_compaction", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageCompactionFailedTypeFromString("compaction")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageCompactionFailedType("compaction"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageCompactionFailedTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageCompactionFailedTypeFromString("compaction")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageCompactionRunningReason(t *testing.T) {
-	t.Run("NewFromString_auto", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageCompactionRunningReasonFromString("auto")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageCompactionRunningReason("auto"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_manual", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageCompactionRunningReasonFromString("manual")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageCompactionRunningReason("manual"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageCompactionRunningReasonFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageCompactionRunningReasonFromString("auto")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageCompactionRunningStatus(t *testing.T) {
+func TestEnumSessionMessageCompactionStatus(t *testing.T) {
 	t.Run("NewFromString_running", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewSessionMessageCompactionRunningStatusFromString("running")
+		val, err := NewSessionMessageCompactionStatusFromString("running")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageCompactionRunningStatus("running"), val, "enum value should match expected wire value")
+		assert.Equal(t, SessionMessageCompactionStatus("running"), val, "enum value should match expected wire value")
 	})
 
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageCompactionRunningStatusFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageCompactionRunningStatusFromString("running")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageCompactionRunningType(t *testing.T) {
-	t.Run("NewFromString_compaction", func(t *testing.T) {
+	t.Run("NewFromString_completed", func(t *testing.T) {
 		t.Parallel()
-		val, err := NewSessionMessageCompactionRunningTypeFromString("compaction")
+		val, err := NewSessionMessageCompactionStatusFromString("completed")
 		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageCompactionRunningType("compaction"), val, "enum value should match expected wire value")
+		assert.Equal(t, SessionMessageCompactionStatus("completed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_failed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSessionMessageCompactionStatusFromString("failed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SessionMessageCompactionStatus("failed"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageCompactionRunningTypeFromString("invalid_value_that_does_not_exist")
+		_, err := NewSessionMessageCompactionStatusFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
 	})
 
 	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageCompactionRunningTypeFromString("compaction")
+		val, err := NewSessionMessageCompactionStatusFromString("running")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -36769,28 +34510,6 @@ func TestEnumSessionMessageIdleOutcome(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewSessionMessageIdleOutcomeFromString("succeeded")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageIdleType(t *testing.T) {
-	t.Run("NewFromString_idle", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageIdleTypeFromString("idle")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageIdleType("idle"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageIdleTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageIdleTypeFromString("idle")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -36919,50 +34638,6 @@ func TestEnumSessionMessageListRequestType(t *testing.T) {
 	})
 }
 
-func TestEnumSessionMessageLocationSwitchedType(t *testing.T) {
-	t.Run("NewFromString_location_switched", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageLocationSwitchedTypeFromString("location-switched")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageLocationSwitchedType("location-switched"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageLocationSwitchedTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageLocationSwitchedTypeFromString("location-switched")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageModelSelectedType(t *testing.T) {
-	t.Run("NewFromString_model_switched", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageModelSelectedTypeFromString("model-switched")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageModelSelectedType("model-switched"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageModelSelectedTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageModelSelectedTypeFromString("model-switched")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
 func TestEnumSessionMessageShellExitOne(t *testing.T) {
 	t.Run("NewFromString_Infinity", func(t *testing.T) {
 		t.Parallel()
@@ -37028,116 +34703,6 @@ func TestEnumSessionMessageShellStatus(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewSessionMessageShellStatusFromString("running")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageShellType(t *testing.T) {
-	t.Run("NewFromString_shell", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageShellTypeFromString("shell")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageShellType("shell"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageShellTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageShellTypeFromString("shell")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageSkillType(t *testing.T) {
-	t.Run("NewFromString_skill", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageSkillTypeFromString("skill")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageSkillType("skill"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageSkillTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageSkillTypeFromString("skill")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageSyntheticType(t *testing.T) {
-	t.Run("NewFromString_synthetic", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageSyntheticTypeFromString("synthetic")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageSyntheticType("synthetic"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageSyntheticTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageSyntheticTypeFromString("synthetic")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageSystemType(t *testing.T) {
-	t.Run("NewFromString_system", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageSystemTypeFromString("system")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageSystemType("system"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageSystemTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageSystemTypeFromString("system")
-		assert.NoError(t, err)
-		ptr := val.Ptr()
-		assert.NotNil(t, ptr)
-		assert.Equal(t, val, *ptr)
-	})
-}
-
-func TestEnumSessionMessageUserType(t *testing.T) {
-	t.Run("NewFromString_user", func(t *testing.T) {
-		t.Parallel()
-		val, err := NewSessionMessageUserTypeFromString("user")
-		assert.NoError(t, err, "valid enum value should not return error")
-		assert.Equal(t, SessionMessageUserType("user"), val, "enum value should match expected wire value")
-	})
-
-	t.Run("NewFromString_Invalid", func(t *testing.T) {
-		_, err := NewSessionMessageUserTypeFromString("invalid_value_that_does_not_exist")
-		assert.Error(t, err)
-	})
-
-	t.Run("Ptr", func(t *testing.T) {
-		val, err := NewSessionMessageUserTypeFromString("user")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -38308,10 +35873,10 @@ func TestExtraPropertiesSessionMessageAssistantToolTime(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesSessionMessageCompactionCompleted(t *testing.T) {
+func TestExtraPropertiesSessionMessageCompaction(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &SessionMessageCompactionCompleted{}
+		obj := &SessionMessageCompaction{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -38325,16 +35890,16 @@ func TestExtraPropertiesSessionMessageCompactionCompleted(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompleted
+		var obj *SessionMessageCompaction
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
 }
 
-func TestExtraPropertiesSessionMessageCompactionCompletedTime(t *testing.T) {
+func TestExtraPropertiesSessionMessageCompactionTime(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &SessionMessageCompactionCompletedTime{}
+		obj := &SessionMessageCompactionTime{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -38348,99 +35913,7 @@ func TestExtraPropertiesSessionMessageCompactionCompletedTime(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *SessionMessageCompactionCompletedTime
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesSessionMessageCompactionFailed(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &SessionMessageCompactionFailed{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailed
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesSessionMessageCompactionFailedTime(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &SessionMessageCompactionFailedTime{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionFailedTime
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesSessionMessageCompactionRunning(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &SessionMessageCompactionRunning{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionRunning
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesSessionMessageCompactionRunningTime(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &SessionMessageCompactionRunningTime{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *SessionMessageCompactionRunningTime
+		var obj *SessionMessageCompactionTime
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

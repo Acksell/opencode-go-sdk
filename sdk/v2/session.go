@@ -6763,16 +6763,14 @@ var (
 	sessionMessageAgentSelectedFieldID       = big.NewInt(1 << 0)
 	sessionMessageAgentSelectedFieldMetadata = big.NewInt(1 << 1)
 	sessionMessageAgentSelectedFieldTime     = big.NewInt(1 << 2)
-	sessionMessageAgentSelectedFieldType     = big.NewInt(1 << 3)
-	sessionMessageAgentSelectedFieldAgent    = big.NewInt(1 << 4)
-	sessionMessageAgentSelectedFieldPrevious = big.NewInt(1 << 5)
+	sessionMessageAgentSelectedFieldAgent    = big.NewInt(1 << 3)
+	sessionMessageAgentSelectedFieldPrevious = big.NewInt(1 << 4)
 )
 
 type SessionMessageAgentSelected struct {
 	ID       SessionMessageID                 `json:"id" url:"id"`
 	Metadata map[string]any                   `json:"metadata,omitempty" url:"metadata,omitempty"`
 	Time     *SessionMessageAgentSelectedTime `json:"time" url:"time"`
-	Type     SessionMessageAgentSelectedType  `json:"type" url:"type"`
 	Agent    AgentID                          `json:"agent" url:"agent"`
 	Previous *AgentID                         `json:"previous,omitempty" url:"previous,omitempty"`
 
@@ -6802,13 +6800,6 @@ func (s *SessionMessageAgentSelected) GetTime() *SessionMessageAgentSelectedTime
 		return nil
 	}
 	return s.Time
-}
-
-func (s *SessionMessageAgentSelected) GetType() SessionMessageAgentSelectedType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
 }
 
 func (s *SessionMessageAgentSelected) GetAgent() AgentID {
@@ -6858,13 +6849,6 @@ func (s *SessionMessageAgentSelected) SetMetadata(metadata map[string]any) {
 func (s *SessionMessageAgentSelected) SetTime(time *SessionMessageAgentSelectedTime) {
 	s.Time = time
 	s.require(sessionMessageAgentSelectedFieldTime)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageAgentSelected) SetType(type_ SessionMessageAgentSelectedType) {
-	s.Type = type_
-	s.require(sessionMessageAgentSelectedFieldType)
 }
 
 // SetAgent sets the Agent field and marks it as non-optional;
@@ -7007,48 +6991,27 @@ func (s *SessionMessageAgentSelectedTime) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-type SessionMessageAgentSelectedType string
-
-const (
-	SessionMessageAgentSelectedTypeAgentSwitched SessionMessageAgentSelectedType = "agent-switched"
-)
-
-func NewSessionMessageAgentSelectedTypeFromString(s string) (SessionMessageAgentSelectedType, error) {
-	switch s {
-	case "agent-switched":
-		return SessionMessageAgentSelectedTypeAgentSwitched, nil
-	}
-	var t SessionMessageAgentSelectedType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageAgentSelectedType) Ptr() *SessionMessageAgentSelectedType {
-	return &s
-}
-
 var (
 	sessionMessageAssistantFieldID        = big.NewInt(1 << 0)
 	sessionMessageAssistantFieldMetadata  = big.NewInt(1 << 1)
 	sessionMessageAssistantFieldTime      = big.NewInt(1 << 2)
-	sessionMessageAssistantFieldType      = big.NewInt(1 << 3)
-	sessionMessageAssistantFieldAgent     = big.NewInt(1 << 4)
-	sessionMessageAssistantFieldModel     = big.NewInt(1 << 5)
-	sessionMessageAssistantFieldContent   = big.NewInt(1 << 6)
-	sessionMessageAssistantFieldSnapshot  = big.NewInt(1 << 7)
-	sessionMessageAssistantFieldFinish    = big.NewInt(1 << 8)
-	sessionMessageAssistantFieldRawFinish = big.NewInt(1 << 9)
-	sessionMessageAssistantFieldNative    = big.NewInt(1 << 10)
-	sessionMessageAssistantFieldCost      = big.NewInt(1 << 11)
-	sessionMessageAssistantFieldTokens    = big.NewInt(1 << 12)
-	sessionMessageAssistantFieldError     = big.NewInt(1 << 13)
-	sessionMessageAssistantFieldRetry     = big.NewInt(1 << 14)
+	sessionMessageAssistantFieldAgent     = big.NewInt(1 << 3)
+	sessionMessageAssistantFieldModel     = big.NewInt(1 << 4)
+	sessionMessageAssistantFieldContent   = big.NewInt(1 << 5)
+	sessionMessageAssistantFieldSnapshot  = big.NewInt(1 << 6)
+	sessionMessageAssistantFieldFinish    = big.NewInt(1 << 7)
+	sessionMessageAssistantFieldRawFinish = big.NewInt(1 << 8)
+	sessionMessageAssistantFieldNative    = big.NewInt(1 << 9)
+	sessionMessageAssistantFieldCost      = big.NewInt(1 << 10)
+	sessionMessageAssistantFieldTokens    = big.NewInt(1 << 11)
+	sessionMessageAssistantFieldError     = big.NewInt(1 << 12)
+	sessionMessageAssistantFieldRetry     = big.NewInt(1 << 13)
 )
 
 type SessionMessageAssistant struct {
 	ID        SessionMessageID                      `json:"id" url:"id"`
 	Metadata  map[string]any                        `json:"metadata,omitempty" url:"metadata,omitempty"`
 	Time      *SessionMessageAssistantTime          `json:"time" url:"time"`
-	Type      SessionMessageAssistantType           `json:"type" url:"type"`
 	Agent     AgentID                               `json:"agent" url:"agent"`
 	Model     *ModelRef                             `json:"model" url:"model"`
 	Content   []*SessionMessageAssistantContentItem `json:"content" url:"content"`
@@ -7087,13 +7050,6 @@ func (s *SessionMessageAssistant) GetTime() *SessionMessageAssistantTime {
 		return nil
 	}
 	return s.Time
-}
-
-func (s *SessionMessageAssistant) GetType() SessionMessageAssistantType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
 }
 
 func (s *SessionMessageAssistant) GetAgent() AgentID {
@@ -7206,13 +7162,6 @@ func (s *SessionMessageAssistant) SetMetadata(metadata map[string]any) {
 func (s *SessionMessageAssistant) SetTime(time *SessionMessageAssistantTime) {
 	s.Time = time
 	s.require(sessionMessageAssistantFieldTime)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageAssistant) SetType(type_ SessionMessageAssistantType) {
-	s.Type = type_
-	s.require(sessionMessageAssistantFieldType)
 }
 
 // SetAgent sets the Agent field and marks it as non-optional;
@@ -8775,51 +8724,32 @@ func (s *SessionMessageAssistantToolTime) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-type SessionMessageAssistantType string
-
-const (
-	SessionMessageAssistantTypeAssistant SessionMessageAssistantType = "assistant"
-)
-
-func NewSessionMessageAssistantTypeFromString(s string) (SessionMessageAssistantType, error) {
-	switch s {
-	case "assistant":
-		return SessionMessageAssistantTypeAssistant, nil
-	}
-	var t SessionMessageAssistantType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageAssistantType) Ptr() *SessionMessageAssistantType {
-	return &s
-}
-
 var (
-	sessionMessageCompactionCompletedFieldType     = big.NewInt(1 << 0)
-	sessionMessageCompactionCompletedFieldID       = big.NewInt(1 << 1)
-	sessionMessageCompactionCompletedFieldMetadata = big.NewInt(1 << 2)
-	sessionMessageCompactionCompletedFieldTime     = big.NewInt(1 << 3)
-	sessionMessageCompactionCompletedFieldStatus   = big.NewInt(1 << 4)
-	sessionMessageCompactionCompletedFieldReason   = big.NewInt(1 << 5)
-	sessionMessageCompactionCompletedFieldModel    = big.NewInt(1 << 6)
-	sessionMessageCompactionCompletedFieldNative   = big.NewInt(1 << 7)
-	sessionMessageCompactionCompletedFieldSummary  = big.NewInt(1 << 8)
-	sessionMessageCompactionCompletedFieldCost     = big.NewInt(1 << 9)
-	sessionMessageCompactionCompletedFieldTokens   = big.NewInt(1 << 10)
+	sessionMessageCompactionFieldID       = big.NewInt(1 << 0)
+	sessionMessageCompactionFieldMetadata = big.NewInt(1 << 1)
+	sessionMessageCompactionFieldTime     = big.NewInt(1 << 2)
+	sessionMessageCompactionFieldStatus   = big.NewInt(1 << 3)
+	sessionMessageCompactionFieldReason   = big.NewInt(1 << 4)
+	sessionMessageCompactionFieldSummary  = big.NewInt(1 << 5)
+	sessionMessageCompactionFieldModel    = big.NewInt(1 << 6)
+	sessionMessageCompactionFieldNative   = big.NewInt(1 << 7)
+	sessionMessageCompactionFieldCost     = big.NewInt(1 << 8)
+	sessionMessageCompactionFieldTokens   = big.NewInt(1 << 9)
+	sessionMessageCompactionFieldError    = big.NewInt(1 << 10)
 )
 
-type SessionMessageCompactionCompleted struct {
-	Type     SessionMessageCompactionCompletedType   `json:"type" url:"type"`
-	ID       SessionMessageID                        `json:"id" url:"id"`
-	Metadata map[string]any                          `json:"metadata,omitempty" url:"metadata,omitempty"`
-	Time     *SessionMessageCompactionCompletedTime  `json:"time" url:"time"`
-	Status   SessionMessageCompactionCompletedStatus `json:"status" url:"status"`
-	Reason   SessionMessageCompactionCompletedReason `json:"reason" url:"reason"`
-	Model    *ModelRef                               `json:"model,omitempty" url:"model,omitempty"`
-	Native   *SessionMessageNative                   `json:"native,omitempty" url:"native,omitempty"`
-	Summary  string                                  `json:"summary" url:"summary"`
-	Cost     *MoneyUsd                               `json:"cost,omitempty" url:"cost,omitempty"`
-	Tokens   *TokenUsageInfo                         `json:"tokens,omitempty" url:"tokens,omitempty"`
+type SessionMessageCompaction struct {
+	ID       SessionMessageID               `json:"id" url:"id"`
+	Metadata map[string]any                 `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Time     *SessionMessageCompactionTime  `json:"time" url:"time"`
+	Status   SessionMessageCompactionStatus `json:"status" url:"status"`
+	Reason   SessionMessageCompactionReason `json:"reason" url:"reason"`
+	Summary  *string                        `json:"summary,omitempty" url:"summary,omitempty"`
+	Model    *ModelRef                      `json:"model,omitempty" url:"model,omitempty"`
+	Native   *SessionMessageNative          `json:"native,omitempty" url:"native,omitempty"`
+	Cost     *MoneyUsd                      `json:"cost,omitempty" url:"cost,omitempty"`
+	Tokens   *TokenUsageInfo                `json:"tokens,omitempty" url:"tokens,omitempty"`
+	Error    *SessionStructuredError        `json:"error,omitempty" url:"error,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -8828,861 +8758,181 @@ type SessionMessageCompactionCompleted struct {
 	rawJSON         json.RawMessage
 }
 
-func (s *SessionMessageCompactionCompleted) GetType() SessionMessageCompactionCompletedType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
-}
-
-func (s *SessionMessageCompactionCompleted) GetID() SessionMessageID {
+func (s *SessionMessageCompaction) GetID() SessionMessageID {
 	if s == nil {
 		return ""
 	}
 	return s.ID
 }
 
-func (s *SessionMessageCompactionCompleted) GetMetadata() map[string]any {
+func (s *SessionMessageCompaction) GetMetadata() map[string]any {
 	if s == nil {
 		return nil
 	}
 	return s.Metadata
 }
 
-func (s *SessionMessageCompactionCompleted) GetTime() *SessionMessageCompactionCompletedTime {
+func (s *SessionMessageCompaction) GetTime() *SessionMessageCompactionTime {
 	if s == nil {
 		return nil
 	}
 	return s.Time
 }
 
-func (s *SessionMessageCompactionCompleted) GetStatus() SessionMessageCompactionCompletedStatus {
+func (s *SessionMessageCompaction) GetStatus() SessionMessageCompactionStatus {
 	if s == nil {
 		return ""
 	}
 	return s.Status
 }
 
-func (s *SessionMessageCompactionCompleted) GetReason() SessionMessageCompactionCompletedReason {
+func (s *SessionMessageCompaction) GetReason() SessionMessageCompactionReason {
 	if s == nil {
 		return ""
 	}
 	return s.Reason
 }
 
-func (s *SessionMessageCompactionCompleted) GetModel() *ModelRef {
+func (s *SessionMessageCompaction) GetSummary() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Summary
+}
+
+func (s *SessionMessageCompaction) GetModel() *ModelRef {
 	if s == nil {
 		return nil
 	}
 	return s.Model
 }
 
-func (s *SessionMessageCompactionCompleted) GetNative() *SessionMessageNative {
+func (s *SessionMessageCompaction) GetNative() *SessionMessageNative {
 	if s == nil {
 		return nil
 	}
 	return s.Native
 }
 
-func (s *SessionMessageCompactionCompleted) GetSummary() string {
-	if s == nil {
-		return ""
-	}
-	return s.Summary
-}
-
-func (s *SessionMessageCompactionCompleted) GetCost() *MoneyUsd {
+func (s *SessionMessageCompaction) GetCost() *MoneyUsd {
 	if s == nil {
 		return nil
 	}
 	return s.Cost
 }
 
-func (s *SessionMessageCompactionCompleted) GetTokens() *TokenUsageInfo {
+func (s *SessionMessageCompaction) GetTokens() *TokenUsageInfo {
 	if s == nil {
 		return nil
 	}
 	return s.Tokens
 }
 
-func (s *SessionMessageCompactionCompleted) GetExtraProperties() map[string]interface{} {
-	if s == nil {
-		return nil
-	}
-	return s.extraProperties
-}
-
-func (s *SessionMessageCompactionCompleted) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
-	}
-	s.explicitFields.Or(s.explicitFields, field)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionCompleted) SetType(type_ SessionMessageCompactionCompletedType) {
-	s.Type = type_
-	s.require(sessionMessageCompactionCompletedFieldType)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionCompleted) SetID(id SessionMessageID) {
-	s.ID = id
-	s.require(sessionMessageCompactionCompletedFieldID)
-}
-
-// SetMetadata sets the Metadata field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionCompleted) SetMetadata(metadata map[string]any) {
-	s.Metadata = metadata
-	s.require(sessionMessageCompactionCompletedFieldMetadata)
-}
-
-// SetTime sets the Time field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionCompleted) SetTime(time *SessionMessageCompactionCompletedTime) {
-	s.Time = time
-	s.require(sessionMessageCompactionCompletedFieldTime)
-}
-
-// SetStatus sets the Status field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionCompleted) SetStatus(status SessionMessageCompactionCompletedStatus) {
-	s.Status = status
-	s.require(sessionMessageCompactionCompletedFieldStatus)
-}
-
-// SetReason sets the Reason field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionCompleted) SetReason(reason SessionMessageCompactionCompletedReason) {
-	s.Reason = reason
-	s.require(sessionMessageCompactionCompletedFieldReason)
-}
-
-// SetModel sets the Model field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionCompleted) SetModel(model *ModelRef) {
-	s.Model = model
-	s.require(sessionMessageCompactionCompletedFieldModel)
-}
-
-// SetNative sets the Native field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionCompleted) SetNative(native *SessionMessageNative) {
-	s.Native = native
-	s.require(sessionMessageCompactionCompletedFieldNative)
-}
-
-// SetSummary sets the Summary field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionCompleted) SetSummary(summary string) {
-	s.Summary = summary
-	s.require(sessionMessageCompactionCompletedFieldSummary)
-}
-
-// SetCost sets the Cost field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionCompleted) SetCost(cost *MoneyUsd) {
-	s.Cost = cost
-	s.require(sessionMessageCompactionCompletedFieldCost)
-}
-
-// SetTokens sets the Tokens field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionCompleted) SetTokens(tokens *TokenUsageInfo) {
-	s.Tokens = tokens
-	s.require(sessionMessageCompactionCompletedFieldTokens)
-}
-
-func (s *SessionMessageCompactionCompleted) UnmarshalJSON(data []byte) error {
-	type unmarshaler SessionMessageCompactionCompleted
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*s = SessionMessageCompactionCompleted(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *s)
-	if err != nil {
-		return err
-	}
-	s.extraProperties = extraProperties
-	s.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (s *SessionMessageCompactionCompleted) MarshalJSON() ([]byte, error) {
-	type embed SessionMessageCompactionCompleted
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*s),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (s *SessionMessageCompactionCompleted) String() string {
-	if s == nil {
-		return "<nil>"
-	}
-	if len(s.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(s); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", s)
-}
-
-type SessionMessageCompactionCompletedReason string
-
-const (
-	SessionMessageCompactionCompletedReasonAuto   SessionMessageCompactionCompletedReason = "auto"
-	SessionMessageCompactionCompletedReasonManual SessionMessageCompactionCompletedReason = "manual"
-)
-
-func NewSessionMessageCompactionCompletedReasonFromString(s string) (SessionMessageCompactionCompletedReason, error) {
-	switch s {
-	case "auto":
-		return SessionMessageCompactionCompletedReasonAuto, nil
-	case "manual":
-		return SessionMessageCompactionCompletedReasonManual, nil
-	}
-	var t SessionMessageCompactionCompletedReason
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageCompactionCompletedReason) Ptr() *SessionMessageCompactionCompletedReason {
-	return &s
-}
-
-type SessionMessageCompactionCompletedStatus string
-
-const (
-	SessionMessageCompactionCompletedStatusCompleted SessionMessageCompactionCompletedStatus = "completed"
-)
-
-func NewSessionMessageCompactionCompletedStatusFromString(s string) (SessionMessageCompactionCompletedStatus, error) {
-	switch s {
-	case "completed":
-		return SessionMessageCompactionCompletedStatusCompleted, nil
-	}
-	var t SessionMessageCompactionCompletedStatus
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageCompactionCompletedStatus) Ptr() *SessionMessageCompactionCompletedStatus {
-	return &s
-}
-
-var (
-	sessionMessageCompactionCompletedTimeFieldCreated = big.NewInt(1 << 0)
-)
-
-type SessionMessageCompactionCompletedTime struct {
-	Created float64 `json:"created" url:"created"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (s *SessionMessageCompactionCompletedTime) GetCreated() float64 {
-	if s == nil {
-		return 0
-	}
-	return s.Created
-}
-
-func (s *SessionMessageCompactionCompletedTime) GetExtraProperties() map[string]interface{} {
-	if s == nil {
-		return nil
-	}
-	return s.extraProperties
-}
-
-func (s *SessionMessageCompactionCompletedTime) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
-	}
-	s.explicitFields.Or(s.explicitFields, field)
-}
-
-// SetCreated sets the Created field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionCompletedTime) SetCreated(created float64) {
-	s.Created = created
-	s.require(sessionMessageCompactionCompletedTimeFieldCreated)
-}
-
-func (s *SessionMessageCompactionCompletedTime) UnmarshalJSON(data []byte) error {
-	type unmarshaler SessionMessageCompactionCompletedTime
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*s = SessionMessageCompactionCompletedTime(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *s)
-	if err != nil {
-		return err
-	}
-	s.extraProperties = extraProperties
-	s.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (s *SessionMessageCompactionCompletedTime) MarshalJSON() ([]byte, error) {
-	type embed SessionMessageCompactionCompletedTime
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*s),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (s *SessionMessageCompactionCompletedTime) String() string {
-	if s == nil {
-		return "<nil>"
-	}
-	if len(s.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(s); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", s)
-}
-
-type SessionMessageCompactionCompletedType string
-
-const (
-	SessionMessageCompactionCompletedTypeCompaction SessionMessageCompactionCompletedType = "compaction"
-)
-
-func NewSessionMessageCompactionCompletedTypeFromString(s string) (SessionMessageCompactionCompletedType, error) {
-	switch s {
-	case "compaction":
-		return SessionMessageCompactionCompletedTypeCompaction, nil
-	}
-	var t SessionMessageCompactionCompletedType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageCompactionCompletedType) Ptr() *SessionMessageCompactionCompletedType {
-	return &s
-}
-
-var (
-	sessionMessageCompactionFailedFieldType     = big.NewInt(1 << 0)
-	sessionMessageCompactionFailedFieldID       = big.NewInt(1 << 1)
-	sessionMessageCompactionFailedFieldMetadata = big.NewInt(1 << 2)
-	sessionMessageCompactionFailedFieldTime     = big.NewInt(1 << 3)
-	sessionMessageCompactionFailedFieldStatus   = big.NewInt(1 << 4)
-	sessionMessageCompactionFailedFieldReason   = big.NewInt(1 << 5)
-	sessionMessageCompactionFailedFieldError    = big.NewInt(1 << 6)
-	sessionMessageCompactionFailedFieldCost     = big.NewInt(1 << 7)
-	sessionMessageCompactionFailedFieldTokens   = big.NewInt(1 << 8)
-)
-
-type SessionMessageCompactionFailed struct {
-	Type     SessionMessageCompactionFailedType   `json:"type" url:"type"`
-	ID       SessionMessageID                     `json:"id" url:"id"`
-	Metadata map[string]any                       `json:"metadata,omitempty" url:"metadata,omitempty"`
-	Time     *SessionMessageCompactionFailedTime  `json:"time" url:"time"`
-	Status   SessionMessageCompactionFailedStatus `json:"status" url:"status"`
-	Reason   SessionMessageCompactionFailedReason `json:"reason" url:"reason"`
-	Error    *SessionStructuredError              `json:"error" url:"error"`
-	Cost     *MoneyUsd                            `json:"cost,omitempty" url:"cost,omitempty"`
-	Tokens   *TokenUsageInfo                      `json:"tokens,omitempty" url:"tokens,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (s *SessionMessageCompactionFailed) GetType() SessionMessageCompactionFailedType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
-}
-
-func (s *SessionMessageCompactionFailed) GetID() SessionMessageID {
-	if s == nil {
-		return ""
-	}
-	return s.ID
-}
-
-func (s *SessionMessageCompactionFailed) GetMetadata() map[string]any {
-	if s == nil {
-		return nil
-	}
-	return s.Metadata
-}
-
-func (s *SessionMessageCompactionFailed) GetTime() *SessionMessageCompactionFailedTime {
-	if s == nil {
-		return nil
-	}
-	return s.Time
-}
-
-func (s *SessionMessageCompactionFailed) GetStatus() SessionMessageCompactionFailedStatus {
-	if s == nil {
-		return ""
-	}
-	return s.Status
-}
-
-func (s *SessionMessageCompactionFailed) GetReason() SessionMessageCompactionFailedReason {
-	if s == nil {
-		return ""
-	}
-	return s.Reason
-}
-
-func (s *SessionMessageCompactionFailed) GetError() *SessionStructuredError {
+func (s *SessionMessageCompaction) GetError() *SessionStructuredError {
 	if s == nil {
 		return nil
 	}
 	return s.Error
 }
 
-func (s *SessionMessageCompactionFailed) GetCost() *MoneyUsd {
-	if s == nil {
-		return nil
-	}
-	return s.Cost
-}
-
-func (s *SessionMessageCompactionFailed) GetTokens() *TokenUsageInfo {
-	if s == nil {
-		return nil
-	}
-	return s.Tokens
-}
-
-func (s *SessionMessageCompactionFailed) GetExtraProperties() map[string]interface{} {
+func (s *SessionMessageCompaction) GetExtraProperties() map[string]interface{} {
 	if s == nil {
 		return nil
 	}
 	return s.extraProperties
 }
 
-func (s *SessionMessageCompactionFailed) require(field *big.Int) {
+func (s *SessionMessageCompaction) require(field *big.Int) {
 	if s.explicitFields == nil {
 		s.explicitFields = big.NewInt(0)
 	}
 	s.explicitFields.Or(s.explicitFields, field)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionFailed) SetType(type_ SessionMessageCompactionFailedType) {
-	s.Type = type_
-	s.require(sessionMessageCompactionFailedFieldType)
 }
 
 // SetID sets the ID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionFailed) SetID(id SessionMessageID) {
+func (s *SessionMessageCompaction) SetID(id SessionMessageID) {
 	s.ID = id
-	s.require(sessionMessageCompactionFailedFieldID)
+	s.require(sessionMessageCompactionFieldID)
 }
 
 // SetMetadata sets the Metadata field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionFailed) SetMetadata(metadata map[string]any) {
+func (s *SessionMessageCompaction) SetMetadata(metadata map[string]any) {
 	s.Metadata = metadata
-	s.require(sessionMessageCompactionFailedFieldMetadata)
+	s.require(sessionMessageCompactionFieldMetadata)
 }
 
 // SetTime sets the Time field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionFailed) SetTime(time *SessionMessageCompactionFailedTime) {
+func (s *SessionMessageCompaction) SetTime(time *SessionMessageCompactionTime) {
 	s.Time = time
-	s.require(sessionMessageCompactionFailedFieldTime)
+	s.require(sessionMessageCompactionFieldTime)
 }
 
 // SetStatus sets the Status field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionFailed) SetStatus(status SessionMessageCompactionFailedStatus) {
+func (s *SessionMessageCompaction) SetStatus(status SessionMessageCompactionStatus) {
 	s.Status = status
-	s.require(sessionMessageCompactionFailedFieldStatus)
+	s.require(sessionMessageCompactionFieldStatus)
 }
 
 // SetReason sets the Reason field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionFailed) SetReason(reason SessionMessageCompactionFailedReason) {
+func (s *SessionMessageCompaction) SetReason(reason SessionMessageCompactionReason) {
 	s.Reason = reason
-	s.require(sessionMessageCompactionFailedFieldReason)
-}
-
-// SetError sets the Error field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionFailed) SetError(error_ *SessionStructuredError) {
-	s.Error = error_
-	s.require(sessionMessageCompactionFailedFieldError)
-}
-
-// SetCost sets the Cost field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionFailed) SetCost(cost *MoneyUsd) {
-	s.Cost = cost
-	s.require(sessionMessageCompactionFailedFieldCost)
-}
-
-// SetTokens sets the Tokens field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionFailed) SetTokens(tokens *TokenUsageInfo) {
-	s.Tokens = tokens
-	s.require(sessionMessageCompactionFailedFieldTokens)
-}
-
-func (s *SessionMessageCompactionFailed) UnmarshalJSON(data []byte) error {
-	type unmarshaler SessionMessageCompactionFailed
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*s = SessionMessageCompactionFailed(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *s)
-	if err != nil {
-		return err
-	}
-	s.extraProperties = extraProperties
-	s.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (s *SessionMessageCompactionFailed) MarshalJSON() ([]byte, error) {
-	type embed SessionMessageCompactionFailed
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*s),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (s *SessionMessageCompactionFailed) String() string {
-	if s == nil {
-		return "<nil>"
-	}
-	if len(s.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(s); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", s)
-}
-
-type SessionMessageCompactionFailedReason string
-
-const (
-	SessionMessageCompactionFailedReasonAuto   SessionMessageCompactionFailedReason = "auto"
-	SessionMessageCompactionFailedReasonManual SessionMessageCompactionFailedReason = "manual"
-)
-
-func NewSessionMessageCompactionFailedReasonFromString(s string) (SessionMessageCompactionFailedReason, error) {
-	switch s {
-	case "auto":
-		return SessionMessageCompactionFailedReasonAuto, nil
-	case "manual":
-		return SessionMessageCompactionFailedReasonManual, nil
-	}
-	var t SessionMessageCompactionFailedReason
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageCompactionFailedReason) Ptr() *SessionMessageCompactionFailedReason {
-	return &s
-}
-
-type SessionMessageCompactionFailedStatus string
-
-const (
-	SessionMessageCompactionFailedStatusFailed SessionMessageCompactionFailedStatus = "failed"
-)
-
-func NewSessionMessageCompactionFailedStatusFromString(s string) (SessionMessageCompactionFailedStatus, error) {
-	switch s {
-	case "failed":
-		return SessionMessageCompactionFailedStatusFailed, nil
-	}
-	var t SessionMessageCompactionFailedStatus
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageCompactionFailedStatus) Ptr() *SessionMessageCompactionFailedStatus {
-	return &s
-}
-
-var (
-	sessionMessageCompactionFailedTimeFieldCreated = big.NewInt(1 << 0)
-)
-
-type SessionMessageCompactionFailedTime struct {
-	Created float64 `json:"created" url:"created"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (s *SessionMessageCompactionFailedTime) GetCreated() float64 {
-	if s == nil {
-		return 0
-	}
-	return s.Created
-}
-
-func (s *SessionMessageCompactionFailedTime) GetExtraProperties() map[string]interface{} {
-	if s == nil {
-		return nil
-	}
-	return s.extraProperties
-}
-
-func (s *SessionMessageCompactionFailedTime) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
-	}
-	s.explicitFields.Or(s.explicitFields, field)
-}
-
-// SetCreated sets the Created field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionFailedTime) SetCreated(created float64) {
-	s.Created = created
-	s.require(sessionMessageCompactionFailedTimeFieldCreated)
-}
-
-func (s *SessionMessageCompactionFailedTime) UnmarshalJSON(data []byte) error {
-	type unmarshaler SessionMessageCompactionFailedTime
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*s = SessionMessageCompactionFailedTime(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *s)
-	if err != nil {
-		return err
-	}
-	s.extraProperties = extraProperties
-	s.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (s *SessionMessageCompactionFailedTime) MarshalJSON() ([]byte, error) {
-	type embed SessionMessageCompactionFailedTime
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*s),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (s *SessionMessageCompactionFailedTime) String() string {
-	if s == nil {
-		return "<nil>"
-	}
-	if len(s.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(s); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", s)
-}
-
-type SessionMessageCompactionFailedType string
-
-const (
-	SessionMessageCompactionFailedTypeCompaction SessionMessageCompactionFailedType = "compaction"
-)
-
-func NewSessionMessageCompactionFailedTypeFromString(s string) (SessionMessageCompactionFailedType, error) {
-	switch s {
-	case "compaction":
-		return SessionMessageCompactionFailedTypeCompaction, nil
-	}
-	var t SessionMessageCompactionFailedType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageCompactionFailedType) Ptr() *SessionMessageCompactionFailedType {
-	return &s
-}
-
-var (
-	sessionMessageCompactionRunningFieldType     = big.NewInt(1 << 0)
-	sessionMessageCompactionRunningFieldID       = big.NewInt(1 << 1)
-	sessionMessageCompactionRunningFieldMetadata = big.NewInt(1 << 2)
-	sessionMessageCompactionRunningFieldTime     = big.NewInt(1 << 3)
-	sessionMessageCompactionRunningFieldStatus   = big.NewInt(1 << 4)
-	sessionMessageCompactionRunningFieldReason   = big.NewInt(1 << 5)
-	sessionMessageCompactionRunningFieldSummary  = big.NewInt(1 << 6)
-)
-
-type SessionMessageCompactionRunning struct {
-	Type     SessionMessageCompactionRunningType   `json:"type" url:"type"`
-	ID       SessionMessageID                      `json:"id" url:"id"`
-	Metadata map[string]any                        `json:"metadata,omitempty" url:"metadata,omitempty"`
-	Time     *SessionMessageCompactionRunningTime  `json:"time" url:"time"`
-	Status   SessionMessageCompactionRunningStatus `json:"status" url:"status"`
-	Reason   SessionMessageCompactionRunningReason `json:"reason" url:"reason"`
-	Summary  string                                `json:"summary" url:"summary"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (s *SessionMessageCompactionRunning) GetType() SessionMessageCompactionRunningType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
-}
-
-func (s *SessionMessageCompactionRunning) GetID() SessionMessageID {
-	if s == nil {
-		return ""
-	}
-	return s.ID
-}
-
-func (s *SessionMessageCompactionRunning) GetMetadata() map[string]any {
-	if s == nil {
-		return nil
-	}
-	return s.Metadata
-}
-
-func (s *SessionMessageCompactionRunning) GetTime() *SessionMessageCompactionRunningTime {
-	if s == nil {
-		return nil
-	}
-	return s.Time
-}
-
-func (s *SessionMessageCompactionRunning) GetStatus() SessionMessageCompactionRunningStatus {
-	if s == nil {
-		return ""
-	}
-	return s.Status
-}
-
-func (s *SessionMessageCompactionRunning) GetReason() SessionMessageCompactionRunningReason {
-	if s == nil {
-		return ""
-	}
-	return s.Reason
-}
-
-func (s *SessionMessageCompactionRunning) GetSummary() string {
-	if s == nil {
-		return ""
-	}
-	return s.Summary
-}
-
-func (s *SessionMessageCompactionRunning) GetExtraProperties() map[string]interface{} {
-	if s == nil {
-		return nil
-	}
-	return s.extraProperties
-}
-
-func (s *SessionMessageCompactionRunning) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
-	}
-	s.explicitFields.Or(s.explicitFields, field)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionRunning) SetType(type_ SessionMessageCompactionRunningType) {
-	s.Type = type_
-	s.require(sessionMessageCompactionRunningFieldType)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionRunning) SetID(id SessionMessageID) {
-	s.ID = id
-	s.require(sessionMessageCompactionRunningFieldID)
-}
-
-// SetMetadata sets the Metadata field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionRunning) SetMetadata(metadata map[string]any) {
-	s.Metadata = metadata
-	s.require(sessionMessageCompactionRunningFieldMetadata)
-}
-
-// SetTime sets the Time field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionRunning) SetTime(time *SessionMessageCompactionRunningTime) {
-	s.Time = time
-	s.require(sessionMessageCompactionRunningFieldTime)
-}
-
-// SetStatus sets the Status field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionRunning) SetStatus(status SessionMessageCompactionRunningStatus) {
-	s.Status = status
-	s.require(sessionMessageCompactionRunningFieldStatus)
-}
-
-// SetReason sets the Reason field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionRunning) SetReason(reason SessionMessageCompactionRunningReason) {
-	s.Reason = reason
-	s.require(sessionMessageCompactionRunningFieldReason)
+	s.require(sessionMessageCompactionFieldReason)
 }
 
 // SetSummary sets the Summary field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionRunning) SetSummary(summary string) {
+func (s *SessionMessageCompaction) SetSummary(summary *string) {
 	s.Summary = summary
-	s.require(sessionMessageCompactionRunningFieldSummary)
+	s.require(sessionMessageCompactionFieldSummary)
 }
 
-func (s *SessionMessageCompactionRunning) UnmarshalJSON(data []byte) error {
-	type unmarshaler SessionMessageCompactionRunning
+// SetModel sets the Model field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionMessageCompaction) SetModel(model *ModelRef) {
+	s.Model = model
+	s.require(sessionMessageCompactionFieldModel)
+}
+
+// SetNative sets the Native field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionMessageCompaction) SetNative(native *SessionMessageNative) {
+	s.Native = native
+	s.require(sessionMessageCompactionFieldNative)
+}
+
+// SetCost sets the Cost field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionMessageCompaction) SetCost(cost *MoneyUsd) {
+	s.Cost = cost
+	s.require(sessionMessageCompactionFieldCost)
+}
+
+// SetTokens sets the Tokens field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionMessageCompaction) SetTokens(tokens *TokenUsageInfo) {
+	s.Tokens = tokens
+	s.require(sessionMessageCompactionFieldTokens)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionMessageCompaction) SetError(error_ *SessionStructuredError) {
+	s.Error = error_
+	s.require(sessionMessageCompactionFieldError)
+}
+
+func (s *SessionMessageCompaction) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionMessageCompaction
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*s = SessionMessageCompactionRunning(value)
+	*s = SessionMessageCompaction(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *s)
 	if err != nil {
 		return err
@@ -9692,8 +8942,8 @@ func (s *SessionMessageCompactionRunning) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (s *SessionMessageCompactionRunning) MarshalJSON() ([]byte, error) {
-	type embed SessionMessageCompactionRunning
+func (s *SessionMessageCompaction) MarshalJSON() ([]byte, error) {
+	type embed SessionMessageCompaction
 	var marshaler = struct {
 		embed
 	}{
@@ -9703,7 +8953,7 @@ func (s *SessionMessageCompactionRunning) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (s *SessionMessageCompactionRunning) String() string {
+func (s *SessionMessageCompaction) String() string {
 	if s == nil {
 		return "<nil>"
 	}
@@ -9718,52 +8968,58 @@ func (s *SessionMessageCompactionRunning) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-type SessionMessageCompactionRunningReason string
+type SessionMessageCompactionReason string
 
 const (
-	SessionMessageCompactionRunningReasonAuto   SessionMessageCompactionRunningReason = "auto"
-	SessionMessageCompactionRunningReasonManual SessionMessageCompactionRunningReason = "manual"
+	SessionMessageCompactionReasonAuto   SessionMessageCompactionReason = "auto"
+	SessionMessageCompactionReasonManual SessionMessageCompactionReason = "manual"
 )
 
-func NewSessionMessageCompactionRunningReasonFromString(s string) (SessionMessageCompactionRunningReason, error) {
+func NewSessionMessageCompactionReasonFromString(s string) (SessionMessageCompactionReason, error) {
 	switch s {
 	case "auto":
-		return SessionMessageCompactionRunningReasonAuto, nil
+		return SessionMessageCompactionReasonAuto, nil
 	case "manual":
-		return SessionMessageCompactionRunningReasonManual, nil
+		return SessionMessageCompactionReasonManual, nil
 	}
-	var t SessionMessageCompactionRunningReason
+	var t SessionMessageCompactionReason
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (s SessionMessageCompactionRunningReason) Ptr() *SessionMessageCompactionRunningReason {
+func (s SessionMessageCompactionReason) Ptr() *SessionMessageCompactionReason {
 	return &s
 }
 
-type SessionMessageCompactionRunningStatus string
+type SessionMessageCompactionStatus string
 
 const (
-	SessionMessageCompactionRunningStatusRunning SessionMessageCompactionRunningStatus = "running"
+	SessionMessageCompactionStatusRunning   SessionMessageCompactionStatus = "running"
+	SessionMessageCompactionStatusCompleted SessionMessageCompactionStatus = "completed"
+	SessionMessageCompactionStatusFailed    SessionMessageCompactionStatus = "failed"
 )
 
-func NewSessionMessageCompactionRunningStatusFromString(s string) (SessionMessageCompactionRunningStatus, error) {
+func NewSessionMessageCompactionStatusFromString(s string) (SessionMessageCompactionStatus, error) {
 	switch s {
 	case "running":
-		return SessionMessageCompactionRunningStatusRunning, nil
+		return SessionMessageCompactionStatusRunning, nil
+	case "completed":
+		return SessionMessageCompactionStatusCompleted, nil
+	case "failed":
+		return SessionMessageCompactionStatusFailed, nil
 	}
-	var t SessionMessageCompactionRunningStatus
+	var t SessionMessageCompactionStatus
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
 }
 
-func (s SessionMessageCompactionRunningStatus) Ptr() *SessionMessageCompactionRunningStatus {
+func (s SessionMessageCompactionStatus) Ptr() *SessionMessageCompactionStatus {
 	return &s
 }
 
 var (
-	sessionMessageCompactionRunningTimeFieldCreated = big.NewInt(1 << 0)
+	sessionMessageCompactionTimeFieldCreated = big.NewInt(1 << 0)
 )
 
-type SessionMessageCompactionRunningTime struct {
+type SessionMessageCompactionTime struct {
 	Created float64 `json:"created" url:"created"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -9773,21 +9029,21 @@ type SessionMessageCompactionRunningTime struct {
 	rawJSON         json.RawMessage
 }
 
-func (s *SessionMessageCompactionRunningTime) GetCreated() float64 {
+func (s *SessionMessageCompactionTime) GetCreated() float64 {
 	if s == nil {
 		return 0
 	}
 	return s.Created
 }
 
-func (s *SessionMessageCompactionRunningTime) GetExtraProperties() map[string]interface{} {
+func (s *SessionMessageCompactionTime) GetExtraProperties() map[string]interface{} {
 	if s == nil {
 		return nil
 	}
 	return s.extraProperties
 }
 
-func (s *SessionMessageCompactionRunningTime) require(field *big.Int) {
+func (s *SessionMessageCompactionTime) require(field *big.Int) {
 	if s.explicitFields == nil {
 		s.explicitFields = big.NewInt(0)
 	}
@@ -9796,18 +9052,18 @@ func (s *SessionMessageCompactionRunningTime) require(field *big.Int) {
 
 // SetCreated sets the Created field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageCompactionRunningTime) SetCreated(created float64) {
+func (s *SessionMessageCompactionTime) SetCreated(created float64) {
 	s.Created = created
-	s.require(sessionMessageCompactionRunningTimeFieldCreated)
+	s.require(sessionMessageCompactionTimeFieldCreated)
 }
 
-func (s *SessionMessageCompactionRunningTime) UnmarshalJSON(data []byte) error {
-	type unmarshaler SessionMessageCompactionRunningTime
+func (s *SessionMessageCompactionTime) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionMessageCompactionTime
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*s = SessionMessageCompactionRunningTime(value)
+	*s = SessionMessageCompactionTime(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *s)
 	if err != nil {
 		return err
@@ -9817,8 +9073,8 @@ func (s *SessionMessageCompactionRunningTime) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (s *SessionMessageCompactionRunningTime) MarshalJSON() ([]byte, error) {
-	type embed SessionMessageCompactionRunningTime
+func (s *SessionMessageCompactionTime) MarshalJSON() ([]byte, error) {
+	type embed SessionMessageCompactionTime
 	var marshaler = struct {
 		embed
 	}{
@@ -9828,7 +9084,7 @@ func (s *SessionMessageCompactionRunningTime) MarshalJSON() ([]byte, error) {
 	return json.Marshal(explicitMarshaler)
 }
 
-func (s *SessionMessageCompactionRunningTime) String() string {
+func (s *SessionMessageCompactionTime) String() string {
 	if s == nil {
 		return "<nil>"
 	}
@@ -9841,25 +9097,6 @@ func (s *SessionMessageCompactionRunningTime) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", s)
-}
-
-type SessionMessageCompactionRunningType string
-
-const (
-	SessionMessageCompactionRunningTypeCompaction SessionMessageCompactionRunningType = "compaction"
-)
-
-func NewSessionMessageCompactionRunningTypeFromString(s string) (SessionMessageCompactionRunningType, error) {
-	switch s {
-	case "compaction":
-		return SessionMessageCompactionRunningTypeCompaction, nil
-	}
-	var t SessionMessageCompactionRunningType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageCompactionRunningType) Ptr() *SessionMessageCompactionRunningType {
-	return &s
 }
 
 var (
@@ -10262,16 +9499,14 @@ var (
 	sessionMessageIdleFieldID       = big.NewInt(1 << 0)
 	sessionMessageIdleFieldMetadata = big.NewInt(1 << 1)
 	sessionMessageIdleFieldTime     = big.NewInt(1 << 2)
-	sessionMessageIdleFieldType     = big.NewInt(1 << 3)
-	sessionMessageIdleFieldOutcome  = big.NewInt(1 << 4)
-	sessionMessageIdleFieldError    = big.NewInt(1 << 5)
+	sessionMessageIdleFieldOutcome  = big.NewInt(1 << 3)
+	sessionMessageIdleFieldError    = big.NewInt(1 << 4)
 )
 
 type SessionMessageIdle struct {
 	ID       SessionMessageID          `json:"id" url:"id"`
 	Metadata map[string]any            `json:"metadata,omitempty" url:"metadata,omitempty"`
 	Time     *SessionMessageIdleTime   `json:"time" url:"time"`
-	Type     SessionMessageIdleType    `json:"type" url:"type"`
 	Outcome  SessionMessageIdleOutcome `json:"outcome" url:"outcome"`
 	Error    *SessionStructuredError   `json:"error,omitempty" url:"error,omitempty"`
 
@@ -10301,13 +9536,6 @@ func (s *SessionMessageIdle) GetTime() *SessionMessageIdleTime {
 		return nil
 	}
 	return s.Time
-}
-
-func (s *SessionMessageIdle) GetType() SessionMessageIdleType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
 }
 
 func (s *SessionMessageIdle) GetOutcome() SessionMessageIdleOutcome {
@@ -10357,13 +9585,6 @@ func (s *SessionMessageIdle) SetMetadata(metadata map[string]any) {
 func (s *SessionMessageIdle) SetTime(time *SessionMessageIdleTime) {
 	s.Time = time
 	s.require(sessionMessageIdleFieldTime)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageIdle) SetType(type_ SessionMessageIdleType) {
-	s.Type = type_
-	s.require(sessionMessageIdleFieldType)
 }
 
 // SetOutcome sets the Outcome field and marks it as non-optional;
@@ -10531,334 +9752,353 @@ func (s *SessionMessageIdleTime) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-type SessionMessageIdleType string
-
-const (
-	SessionMessageIdleTypeIdle SessionMessageIdleType = "idle"
-)
-
-func NewSessionMessageIdleTypeFromString(s string) (SessionMessageIdleType, error) {
-	switch s {
-	case "idle":
-		return SessionMessageIdleTypeIdle, nil
-	}
-	var t SessionMessageIdleType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageIdleType) Ptr() *SessionMessageIdleType {
-	return &s
-}
-
 type SessionMessageInfo struct {
-	SessionMessageAgentSelected       *SessionMessageAgentSelected
-	SessionMessageModelSelected       *SessionMessageModelSelected
-	SessionMessageLocationSwitched    *SessionMessageLocationSwitched
-	SessionMessageUser                *SessionMessageUser
-	SessionMessageSynthetic           *SessionMessageSynthetic
-	SessionMessageSystem              *SessionMessageSystem
-	SessionMessageSkill               *SessionMessageSkill
-	SessionMessageShell               *SessionMessageShell
-	SessionMessageAssistant           *SessionMessageAssistant
-	SessionMessageCompactionRunning   *SessionMessageCompactionRunning
-	SessionMessageCompactionCompleted *SessionMessageCompactionCompleted
-	SessionMessageCompactionFailed    *SessionMessageCompactionFailed
-	SessionMessageIdle                *SessionMessageIdle
-
-	typ string
+	Type             string
+	AgentSwitched    *SessionMessageAgentSelected
+	ModelSwitched    *SessionMessageModelSelected
+	LocationSwitched *SessionMessageLocationSwitched
+	User             *SessionMessageUser
+	Synthetic        *SessionMessageSynthetic
+	System           *SessionMessageSystem
+	Skill            *SessionMessageSkill
+	Shell            *SessionMessageShell
+	Assistant        *SessionMessageAssistant
+	Compaction       *SessionMessageCompaction
+	Idle             *SessionMessageIdle
 }
 
-func (s *SessionMessageInfo) GetSessionMessageAgentSelected() *SessionMessageAgentSelected {
+func (s *SessionMessageInfo) GetType() string {
+	if s == nil {
+		return ""
+	}
+	return s.Type
+}
+
+func (s *SessionMessageInfo) GetAgentSwitched() *SessionMessageAgentSelected {
 	if s == nil {
 		return nil
 	}
-	return s.SessionMessageAgentSelected
+	return s.AgentSwitched
 }
 
-func (s *SessionMessageInfo) GetSessionMessageModelSelected() *SessionMessageModelSelected {
+func (s *SessionMessageInfo) GetModelSwitched() *SessionMessageModelSelected {
 	if s == nil {
 		return nil
 	}
-	return s.SessionMessageModelSelected
+	return s.ModelSwitched
 }
 
-func (s *SessionMessageInfo) GetSessionMessageLocationSwitched() *SessionMessageLocationSwitched {
+func (s *SessionMessageInfo) GetLocationSwitched() *SessionMessageLocationSwitched {
 	if s == nil {
 		return nil
 	}
-	return s.SessionMessageLocationSwitched
+	return s.LocationSwitched
 }
 
-func (s *SessionMessageInfo) GetSessionMessageUser() *SessionMessageUser {
+func (s *SessionMessageInfo) GetUser() *SessionMessageUser {
 	if s == nil {
 		return nil
 	}
-	return s.SessionMessageUser
+	return s.User
 }
 
-func (s *SessionMessageInfo) GetSessionMessageSynthetic() *SessionMessageSynthetic {
+func (s *SessionMessageInfo) GetSynthetic() *SessionMessageSynthetic {
 	if s == nil {
 		return nil
 	}
-	return s.SessionMessageSynthetic
+	return s.Synthetic
 }
 
-func (s *SessionMessageInfo) GetSessionMessageSystem() *SessionMessageSystem {
+func (s *SessionMessageInfo) GetSystem() *SessionMessageSystem {
 	if s == nil {
 		return nil
 	}
-	return s.SessionMessageSystem
+	return s.System
 }
 
-func (s *SessionMessageInfo) GetSessionMessageSkill() *SessionMessageSkill {
+func (s *SessionMessageInfo) GetSkill() *SessionMessageSkill {
 	if s == nil {
 		return nil
 	}
-	return s.SessionMessageSkill
+	return s.Skill
 }
 
-func (s *SessionMessageInfo) GetSessionMessageShell() *SessionMessageShell {
+func (s *SessionMessageInfo) GetShell() *SessionMessageShell {
 	if s == nil {
 		return nil
 	}
-	return s.SessionMessageShell
+	return s.Shell
 }
 
-func (s *SessionMessageInfo) GetSessionMessageAssistant() *SessionMessageAssistant {
+func (s *SessionMessageInfo) GetAssistant() *SessionMessageAssistant {
 	if s == nil {
 		return nil
 	}
-	return s.SessionMessageAssistant
+	return s.Assistant
 }
 
-func (s *SessionMessageInfo) GetSessionMessageCompactionRunning() *SessionMessageCompactionRunning {
+func (s *SessionMessageInfo) GetCompaction() *SessionMessageCompaction {
 	if s == nil {
 		return nil
 	}
-	return s.SessionMessageCompactionRunning
+	return s.Compaction
 }
 
-func (s *SessionMessageInfo) GetSessionMessageCompactionCompleted() *SessionMessageCompactionCompleted {
+func (s *SessionMessageInfo) GetIdle() *SessionMessageIdle {
 	if s == nil {
 		return nil
 	}
-	return s.SessionMessageCompactionCompleted
-}
-
-func (s *SessionMessageInfo) GetSessionMessageCompactionFailed() *SessionMessageCompactionFailed {
-	if s == nil {
-		return nil
-	}
-	return s.SessionMessageCompactionFailed
-}
-
-func (s *SessionMessageInfo) GetSessionMessageIdle() *SessionMessageIdle {
-	if s == nil {
-		return nil
-	}
-	return s.SessionMessageIdle
+	return s.Idle
 }
 
 func (s *SessionMessageInfo) UnmarshalJSON(data []byte) error {
-	valueSessionMessageAgentSelected := new(SessionMessageAgentSelected)
-	if err := json.Unmarshal(data, &valueSessionMessageAgentSelected); err == nil {
-		s.typ = "SessionMessageAgentSelected"
-		s.SessionMessageAgentSelected = valueSessionMessageAgentSelected
-		return nil
+	var unmarshaler struct {
+		Type string `json:"type"`
 	}
-	valueSessionMessageModelSelected := new(SessionMessageModelSelected)
-	if err := json.Unmarshal(data, &valueSessionMessageModelSelected); err == nil {
-		s.typ = "SessionMessageModelSelected"
-		s.SessionMessageModelSelected = valueSessionMessageModelSelected
-		return nil
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
 	}
-	valueSessionMessageLocationSwitched := new(SessionMessageLocationSwitched)
-	if err := json.Unmarshal(data, &valueSessionMessageLocationSwitched); err == nil {
-		s.typ = "SessionMessageLocationSwitched"
-		s.SessionMessageLocationSwitched = valueSessionMessageLocationSwitched
-		return nil
+	s.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", s)
 	}
-	valueSessionMessageUser := new(SessionMessageUser)
-	if err := json.Unmarshal(data, &valueSessionMessageUser); err == nil {
-		s.typ = "SessionMessageUser"
-		s.SessionMessageUser = valueSessionMessageUser
-		return nil
+	switch unmarshaler.Type {
+	case "agent-switched":
+		value := new(SessionMessageAgentSelected)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.AgentSwitched = value
+	case "model-switched":
+		value := new(SessionMessageModelSelected)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.ModelSwitched = value
+	case "location-switched":
+		value := new(SessionMessageLocationSwitched)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.LocationSwitched = value
+	case "user":
+		value := new(SessionMessageUser)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.User = value
+	case "synthetic":
+		value := new(SessionMessageSynthetic)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.Synthetic = value
+	case "system":
+		value := new(SessionMessageSystem)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.System = value
+	case "skill":
+		value := new(SessionMessageSkill)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.Skill = value
+	case "shell":
+		value := new(SessionMessageShell)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.Shell = value
+	case "assistant":
+		value := new(SessionMessageAssistant)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.Assistant = value
+	case "compaction":
+		value := new(SessionMessageCompaction)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.Compaction = value
+	case "idle":
+		value := new(SessionMessageIdle)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.Idle = value
 	}
-	valueSessionMessageSynthetic := new(SessionMessageSynthetic)
-	if err := json.Unmarshal(data, &valueSessionMessageSynthetic); err == nil {
-		s.typ = "SessionMessageSynthetic"
-		s.SessionMessageSynthetic = valueSessionMessageSynthetic
-		return nil
-	}
-	valueSessionMessageSystem := new(SessionMessageSystem)
-	if err := json.Unmarshal(data, &valueSessionMessageSystem); err == nil {
-		s.typ = "SessionMessageSystem"
-		s.SessionMessageSystem = valueSessionMessageSystem
-		return nil
-	}
-	valueSessionMessageSkill := new(SessionMessageSkill)
-	if err := json.Unmarshal(data, &valueSessionMessageSkill); err == nil {
-		s.typ = "SessionMessageSkill"
-		s.SessionMessageSkill = valueSessionMessageSkill
-		return nil
-	}
-	valueSessionMessageShell := new(SessionMessageShell)
-	if err := json.Unmarshal(data, &valueSessionMessageShell); err == nil {
-		s.typ = "SessionMessageShell"
-		s.SessionMessageShell = valueSessionMessageShell
-		return nil
-	}
-	valueSessionMessageAssistant := new(SessionMessageAssistant)
-	if err := json.Unmarshal(data, &valueSessionMessageAssistant); err == nil {
-		s.typ = "SessionMessageAssistant"
-		s.SessionMessageAssistant = valueSessionMessageAssistant
-		return nil
-	}
-	valueSessionMessageCompactionRunning := new(SessionMessageCompactionRunning)
-	if err := json.Unmarshal(data, &valueSessionMessageCompactionRunning); err == nil {
-		s.typ = "SessionMessageCompactionRunning"
-		s.SessionMessageCompactionRunning = valueSessionMessageCompactionRunning
-		return nil
-	}
-	valueSessionMessageCompactionCompleted := new(SessionMessageCompactionCompleted)
-	if err := json.Unmarshal(data, &valueSessionMessageCompactionCompleted); err == nil {
-		s.typ = "SessionMessageCompactionCompleted"
-		s.SessionMessageCompactionCompleted = valueSessionMessageCompactionCompleted
-		return nil
-	}
-	valueSessionMessageCompactionFailed := new(SessionMessageCompactionFailed)
-	if err := json.Unmarshal(data, &valueSessionMessageCompactionFailed); err == nil {
-		s.typ = "SessionMessageCompactionFailed"
-		s.SessionMessageCompactionFailed = valueSessionMessageCompactionFailed
-		return nil
-	}
-	valueSessionMessageIdle := new(SessionMessageIdle)
-	if err := json.Unmarshal(data, &valueSessionMessageIdle); err == nil {
-		s.typ = "SessionMessageIdle"
-		s.SessionMessageIdle = valueSessionMessageIdle
-		return nil
-	}
-	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+	return nil
 }
 
 func (s SessionMessageInfo) MarshalJSON() ([]byte, error) {
-	if s.typ == "SessionMessageAgentSelected" || s.SessionMessageAgentSelected != nil {
-		return json.Marshal(s.SessionMessageAgentSelected)
+	if err := s.validate(); err != nil {
+		return nil, err
 	}
-	if s.typ == "SessionMessageModelSelected" || s.SessionMessageModelSelected != nil {
-		return json.Marshal(s.SessionMessageModelSelected)
+	if s.AgentSwitched != nil {
+		return internal.MarshalJSONWithExtraProperty(s.AgentSwitched, "type", "agent-switched")
 	}
-	if s.typ == "SessionMessageLocationSwitched" || s.SessionMessageLocationSwitched != nil {
-		return json.Marshal(s.SessionMessageLocationSwitched)
+	if s.ModelSwitched != nil {
+		return internal.MarshalJSONWithExtraProperty(s.ModelSwitched, "type", "model-switched")
 	}
-	if s.typ == "SessionMessageUser" || s.SessionMessageUser != nil {
-		return json.Marshal(s.SessionMessageUser)
+	if s.LocationSwitched != nil {
+		return internal.MarshalJSONWithExtraProperty(s.LocationSwitched, "type", "location-switched")
 	}
-	if s.typ == "SessionMessageSynthetic" || s.SessionMessageSynthetic != nil {
-		return json.Marshal(s.SessionMessageSynthetic)
+	if s.User != nil {
+		return internal.MarshalJSONWithExtraProperty(s.User, "type", "user")
 	}
-	if s.typ == "SessionMessageSystem" || s.SessionMessageSystem != nil {
-		return json.Marshal(s.SessionMessageSystem)
+	if s.Synthetic != nil {
+		return internal.MarshalJSONWithExtraProperty(s.Synthetic, "type", "synthetic")
 	}
-	if s.typ == "SessionMessageSkill" || s.SessionMessageSkill != nil {
-		return json.Marshal(s.SessionMessageSkill)
+	if s.System != nil {
+		return internal.MarshalJSONWithExtraProperty(s.System, "type", "system")
 	}
-	if s.typ == "SessionMessageShell" || s.SessionMessageShell != nil {
-		return json.Marshal(s.SessionMessageShell)
+	if s.Skill != nil {
+		return internal.MarshalJSONWithExtraProperty(s.Skill, "type", "skill")
 	}
-	if s.typ == "SessionMessageAssistant" || s.SessionMessageAssistant != nil {
-		return json.Marshal(s.SessionMessageAssistant)
+	if s.Shell != nil {
+		return internal.MarshalJSONWithExtraProperty(s.Shell, "type", "shell")
 	}
-	if s.typ == "SessionMessageCompactionRunning" || s.SessionMessageCompactionRunning != nil {
-		return json.Marshal(s.SessionMessageCompactionRunning)
+	if s.Assistant != nil {
+		return internal.MarshalJSONWithExtraProperty(s.Assistant, "type", "assistant")
 	}
-	if s.typ == "SessionMessageCompactionCompleted" || s.SessionMessageCompactionCompleted != nil {
-		return json.Marshal(s.SessionMessageCompactionCompleted)
+	if s.Compaction != nil {
+		return internal.MarshalJSONWithExtraProperty(s.Compaction, "type", "compaction")
 	}
-	if s.typ == "SessionMessageCompactionFailed" || s.SessionMessageCompactionFailed != nil {
-		return json.Marshal(s.SessionMessageCompactionFailed)
+	if s.Idle != nil {
+		return internal.MarshalJSONWithExtraProperty(s.Idle, "type", "idle")
 	}
-	if s.typ == "SessionMessageIdle" || s.SessionMessageIdle != nil {
-		return json.Marshal(s.SessionMessageIdle)
-	}
-	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", s)
 }
 
 type SessionMessageInfoVisitor interface {
-	VisitSessionMessageAgentSelected(*SessionMessageAgentSelected) error
-	VisitSessionMessageModelSelected(*SessionMessageModelSelected) error
-	VisitSessionMessageLocationSwitched(*SessionMessageLocationSwitched) error
-	VisitSessionMessageUser(*SessionMessageUser) error
-	VisitSessionMessageSynthetic(*SessionMessageSynthetic) error
-	VisitSessionMessageSystem(*SessionMessageSystem) error
-	VisitSessionMessageSkill(*SessionMessageSkill) error
-	VisitSessionMessageShell(*SessionMessageShell) error
-	VisitSessionMessageAssistant(*SessionMessageAssistant) error
-	VisitSessionMessageCompactionRunning(*SessionMessageCompactionRunning) error
-	VisitSessionMessageCompactionCompleted(*SessionMessageCompactionCompleted) error
-	VisitSessionMessageCompactionFailed(*SessionMessageCompactionFailed) error
-	VisitSessionMessageIdle(*SessionMessageIdle) error
+	VisitAgentSwitched(*SessionMessageAgentSelected) error
+	VisitModelSwitched(*SessionMessageModelSelected) error
+	VisitLocationSwitched(*SessionMessageLocationSwitched) error
+	VisitUser(*SessionMessageUser) error
+	VisitSynthetic(*SessionMessageSynthetic) error
+	VisitSystem(*SessionMessageSystem) error
+	VisitSkill(*SessionMessageSkill) error
+	VisitShell(*SessionMessageShell) error
+	VisitAssistant(*SessionMessageAssistant) error
+	VisitCompaction(*SessionMessageCompaction) error
+	VisitIdle(*SessionMessageIdle) error
 }
 
 func (s *SessionMessageInfo) Accept(visitor SessionMessageInfoVisitor) error {
-	if s.typ == "SessionMessageAgentSelected" || s.SessionMessageAgentSelected != nil {
-		return visitor.VisitSessionMessageAgentSelected(s.SessionMessageAgentSelected)
+	if s.AgentSwitched != nil {
+		return visitor.VisitAgentSwitched(s.AgentSwitched)
 	}
-	if s.typ == "SessionMessageModelSelected" || s.SessionMessageModelSelected != nil {
-		return visitor.VisitSessionMessageModelSelected(s.SessionMessageModelSelected)
+	if s.ModelSwitched != nil {
+		return visitor.VisitModelSwitched(s.ModelSwitched)
 	}
-	if s.typ == "SessionMessageLocationSwitched" || s.SessionMessageLocationSwitched != nil {
-		return visitor.VisitSessionMessageLocationSwitched(s.SessionMessageLocationSwitched)
+	if s.LocationSwitched != nil {
+		return visitor.VisitLocationSwitched(s.LocationSwitched)
 	}
-	if s.typ == "SessionMessageUser" || s.SessionMessageUser != nil {
-		return visitor.VisitSessionMessageUser(s.SessionMessageUser)
+	if s.User != nil {
+		return visitor.VisitUser(s.User)
 	}
-	if s.typ == "SessionMessageSynthetic" || s.SessionMessageSynthetic != nil {
-		return visitor.VisitSessionMessageSynthetic(s.SessionMessageSynthetic)
+	if s.Synthetic != nil {
+		return visitor.VisitSynthetic(s.Synthetic)
 	}
-	if s.typ == "SessionMessageSystem" || s.SessionMessageSystem != nil {
-		return visitor.VisitSessionMessageSystem(s.SessionMessageSystem)
+	if s.System != nil {
+		return visitor.VisitSystem(s.System)
 	}
-	if s.typ == "SessionMessageSkill" || s.SessionMessageSkill != nil {
-		return visitor.VisitSessionMessageSkill(s.SessionMessageSkill)
+	if s.Skill != nil {
+		return visitor.VisitSkill(s.Skill)
 	}
-	if s.typ == "SessionMessageShell" || s.SessionMessageShell != nil {
-		return visitor.VisitSessionMessageShell(s.SessionMessageShell)
+	if s.Shell != nil {
+		return visitor.VisitShell(s.Shell)
 	}
-	if s.typ == "SessionMessageAssistant" || s.SessionMessageAssistant != nil {
-		return visitor.VisitSessionMessageAssistant(s.SessionMessageAssistant)
+	if s.Assistant != nil {
+		return visitor.VisitAssistant(s.Assistant)
 	}
-	if s.typ == "SessionMessageCompactionRunning" || s.SessionMessageCompactionRunning != nil {
-		return visitor.VisitSessionMessageCompactionRunning(s.SessionMessageCompactionRunning)
+	if s.Compaction != nil {
+		return visitor.VisitCompaction(s.Compaction)
 	}
-	if s.typ == "SessionMessageCompactionCompleted" || s.SessionMessageCompactionCompleted != nil {
-		return visitor.VisitSessionMessageCompactionCompleted(s.SessionMessageCompactionCompleted)
+	if s.Idle != nil {
+		return visitor.VisitIdle(s.Idle)
 	}
-	if s.typ == "SessionMessageCompactionFailed" || s.SessionMessageCompactionFailed != nil {
-		return visitor.VisitSessionMessageCompactionFailed(s.SessionMessageCompactionFailed)
+	return fmt.Errorf("type %T does not define a non-empty union type", s)
+}
+
+func (s *SessionMessageInfo) validate() error {
+	if s == nil {
+		return fmt.Errorf("type %T is nil", s)
 	}
-	if s.typ == "SessionMessageIdle" || s.SessionMessageIdle != nil {
-		return visitor.VisitSessionMessageIdle(s.SessionMessageIdle)
+	var fields []string
+	if s.AgentSwitched != nil {
+		fields = append(fields, "agent-switched")
 	}
-	return fmt.Errorf("type %T does not include a non-empty union type", s)
+	if s.ModelSwitched != nil {
+		fields = append(fields, "model-switched")
+	}
+	if s.LocationSwitched != nil {
+		fields = append(fields, "location-switched")
+	}
+	if s.User != nil {
+		fields = append(fields, "user")
+	}
+	if s.Synthetic != nil {
+		fields = append(fields, "synthetic")
+	}
+	if s.System != nil {
+		fields = append(fields, "system")
+	}
+	if s.Skill != nil {
+		fields = append(fields, "skill")
+	}
+	if s.Shell != nil {
+		fields = append(fields, "shell")
+	}
+	if s.Assistant != nil {
+		fields = append(fields, "assistant")
+	}
+	if s.Compaction != nil {
+		fields = append(fields, "compaction")
+	}
+	if s.Idle != nil {
+		fields = append(fields, "idle")
+	}
+	if len(fields) == 0 {
+		if s.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", s, s.Type)
+		}
+		return fmt.Errorf("type %T is empty", s)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", s, fields)
+	}
+	if s.Type != "" {
+		field := fields[0]
+		if s.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				s,
+				s.Type,
+				s,
+			)
+		}
+	}
+	return nil
 }
 
 var (
 	sessionMessageLocationSwitchedFieldID        = big.NewInt(1 << 0)
 	sessionMessageLocationSwitchedFieldMetadata  = big.NewInt(1 << 1)
 	sessionMessageLocationSwitchedFieldTime      = big.NewInt(1 << 2)
-	sessionMessageLocationSwitchedFieldType      = big.NewInt(1 << 3)
-	sessionMessageLocationSwitchedFieldProjectID = big.NewInt(1 << 4)
-	sessionMessageLocationSwitchedFieldSubpath   = big.NewInt(1 << 5)
-	sessionMessageLocationSwitchedFieldLocation  = big.NewInt(1 << 6)
-	sessionMessageLocationSwitchedFieldPrevious  = big.NewInt(1 << 7)
+	sessionMessageLocationSwitchedFieldProjectID = big.NewInt(1 << 3)
+	sessionMessageLocationSwitchedFieldSubpath   = big.NewInt(1 << 4)
+	sessionMessageLocationSwitchedFieldLocation  = big.NewInt(1 << 5)
+	sessionMessageLocationSwitchedFieldPrevious  = big.NewInt(1 << 6)
 )
 
 type SessionMessageLocationSwitched struct {
 	ID        SessionMessageID                        `json:"id" url:"id"`
 	Metadata  map[string]any                          `json:"metadata,omitempty" url:"metadata,omitempty"`
 	Time      *SessionMessageLocationSwitchedTime     `json:"time" url:"time"`
-	Type      SessionMessageLocationSwitchedType      `json:"type" url:"type"`
 	ProjectID *ProjectID                              `json:"projectID,omitempty" url:"projectID,omitempty"`
 	Subpath   *RelativePath                           `json:"subpath,omitempty" url:"subpath,omitempty"`
 	Location  *LocationPublicRef                      `json:"location" url:"location"`
@@ -10890,13 +10130,6 @@ func (s *SessionMessageLocationSwitched) GetTime() *SessionMessageLocationSwitch
 		return nil
 	}
 	return s.Time
-}
-
-func (s *SessionMessageLocationSwitched) GetType() SessionMessageLocationSwitchedType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
 }
 
 func (s *SessionMessageLocationSwitched) GetProjectID() *ProjectID {
@@ -10960,13 +10193,6 @@ func (s *SessionMessageLocationSwitched) SetMetadata(metadata map[string]any) {
 func (s *SessionMessageLocationSwitched) SetTime(time *SessionMessageLocationSwitchedTime) {
 	s.Time = time
 	s.require(sessionMessageLocationSwitchedFieldTime)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageLocationSwitched) SetType(type_ SessionMessageLocationSwitchedType) {
-	s.Type = type_
-	s.require(sessionMessageLocationSwitchedFieldType)
 }
 
 // SetProjectID sets the ProjectID field and marks it as non-optional;
@@ -11239,39 +10465,18 @@ func (s *SessionMessageLocationSwitchedTime) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-type SessionMessageLocationSwitchedType string
-
-const (
-	SessionMessageLocationSwitchedTypeLocationSwitched SessionMessageLocationSwitchedType = "location-switched"
-)
-
-func NewSessionMessageLocationSwitchedTypeFromString(s string) (SessionMessageLocationSwitchedType, error) {
-	switch s {
-	case "location-switched":
-		return SessionMessageLocationSwitchedTypeLocationSwitched, nil
-	}
-	var t SessionMessageLocationSwitchedType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageLocationSwitchedType) Ptr() *SessionMessageLocationSwitchedType {
-	return &s
-}
-
 var (
 	sessionMessageModelSelectedFieldID       = big.NewInt(1 << 0)
 	sessionMessageModelSelectedFieldMetadata = big.NewInt(1 << 1)
 	sessionMessageModelSelectedFieldTime     = big.NewInt(1 << 2)
-	sessionMessageModelSelectedFieldType     = big.NewInt(1 << 3)
-	sessionMessageModelSelectedFieldModel    = big.NewInt(1 << 4)
-	sessionMessageModelSelectedFieldPrevious = big.NewInt(1 << 5)
+	sessionMessageModelSelectedFieldModel    = big.NewInt(1 << 3)
+	sessionMessageModelSelectedFieldPrevious = big.NewInt(1 << 4)
 )
 
 type SessionMessageModelSelected struct {
 	ID       SessionMessageID                 `json:"id" url:"id"`
 	Metadata map[string]any                   `json:"metadata,omitempty" url:"metadata,omitempty"`
 	Time     *SessionMessageModelSelectedTime `json:"time" url:"time"`
-	Type     SessionMessageModelSelectedType  `json:"type" url:"type"`
 	Model    *ModelRef                        `json:"model" url:"model"`
 	Previous *ModelRef                        `json:"previous,omitempty" url:"previous,omitempty"`
 
@@ -11301,13 +10506,6 @@ func (s *SessionMessageModelSelected) GetTime() *SessionMessageModelSelectedTime
 		return nil
 	}
 	return s.Time
-}
-
-func (s *SessionMessageModelSelected) GetType() SessionMessageModelSelectedType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
 }
 
 func (s *SessionMessageModelSelected) GetModel() *ModelRef {
@@ -11357,13 +10555,6 @@ func (s *SessionMessageModelSelected) SetMetadata(metadata map[string]any) {
 func (s *SessionMessageModelSelected) SetTime(time *SessionMessageModelSelectedTime) {
 	s.Time = time
 	s.require(sessionMessageModelSelectedFieldTime)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageModelSelected) SetType(type_ SessionMessageModelSelectedType) {
-	s.Type = type_
-	s.require(sessionMessageModelSelectedFieldType)
 }
 
 // SetModel sets the Model field and marks it as non-optional;
@@ -11506,42 +10697,21 @@ func (s *SessionMessageModelSelectedTime) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-type SessionMessageModelSelectedType string
-
-const (
-	SessionMessageModelSelectedTypeModelSwitched SessionMessageModelSelectedType = "model-switched"
-)
-
-func NewSessionMessageModelSelectedTypeFromString(s string) (SessionMessageModelSelectedType, error) {
-	switch s {
-	case "model-switched":
-		return SessionMessageModelSelectedTypeModelSwitched, nil
-	}
-	var t SessionMessageModelSelectedType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageModelSelectedType) Ptr() *SessionMessageModelSelectedType {
-	return &s
-}
-
 var (
 	sessionMessageShellFieldID       = big.NewInt(1 << 0)
 	sessionMessageShellFieldMetadata = big.NewInt(1 << 1)
 	sessionMessageShellFieldTime     = big.NewInt(1 << 2)
-	sessionMessageShellFieldType     = big.NewInt(1 << 3)
-	sessionMessageShellFieldShellID  = big.NewInt(1 << 4)
-	sessionMessageShellFieldCommand  = big.NewInt(1 << 5)
-	sessionMessageShellFieldStatus   = big.NewInt(1 << 6)
-	sessionMessageShellFieldExit     = big.NewInt(1 << 7)
-	sessionMessageShellFieldOutput   = big.NewInt(1 << 8)
+	sessionMessageShellFieldShellID  = big.NewInt(1 << 3)
+	sessionMessageShellFieldCommand  = big.NewInt(1 << 4)
+	sessionMessageShellFieldStatus   = big.NewInt(1 << 5)
+	sessionMessageShellFieldExit     = big.NewInt(1 << 6)
+	sessionMessageShellFieldOutput   = big.NewInt(1 << 7)
 )
 
 type SessionMessageShell struct {
 	ID       SessionMessageID           `json:"id" url:"id"`
 	Metadata map[string]any             `json:"metadata,omitempty" url:"metadata,omitempty"`
 	Time     *SessionMessageShellTime   `json:"time" url:"time"`
-	Type     SessionMessageShellType    `json:"type" url:"type"`
 	ShellID  ShellID                    `json:"shellID" url:"shellID"`
 	Command  string                     `json:"command" url:"command"`
 	Status   SessionMessageShellStatus  `json:"status" url:"status"`
@@ -11574,13 +10744,6 @@ func (s *SessionMessageShell) GetTime() *SessionMessageShellTime {
 		return nil
 	}
 	return s.Time
-}
-
-func (s *SessionMessageShell) GetType() SessionMessageShellType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
 }
 
 func (s *SessionMessageShell) GetShellID() ShellID {
@@ -11651,13 +10814,6 @@ func (s *SessionMessageShell) SetMetadata(metadata map[string]any) {
 func (s *SessionMessageShell) SetTime(time *SessionMessageShellTime) {
 	s.Time = time
 	s.require(sessionMessageShellFieldTime)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageShell) SetType(type_ SessionMessageShellType) {
-	s.Type = type_
-	s.require(sessionMessageShellFieldType)
 }
 
 // SetShellID sets the ShellID field and marks it as non-optional;
@@ -12081,40 +11237,19 @@ func (s *SessionMessageShellTime) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-type SessionMessageShellType string
-
-const (
-	SessionMessageShellTypeShell SessionMessageShellType = "shell"
-)
-
-func NewSessionMessageShellTypeFromString(s string) (SessionMessageShellType, error) {
-	switch s {
-	case "shell":
-		return SessionMessageShellTypeShell, nil
-	}
-	var t SessionMessageShellType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageShellType) Ptr() *SessionMessageShellType {
-	return &s
-}
-
 var (
 	sessionMessageSkillFieldID       = big.NewInt(1 << 0)
 	sessionMessageSkillFieldMetadata = big.NewInt(1 << 1)
 	sessionMessageSkillFieldTime     = big.NewInt(1 << 2)
-	sessionMessageSkillFieldType     = big.NewInt(1 << 3)
-	sessionMessageSkillFieldSkill    = big.NewInt(1 << 4)
-	sessionMessageSkillFieldName     = big.NewInt(1 << 5)
-	sessionMessageSkillFieldText     = big.NewInt(1 << 6)
+	sessionMessageSkillFieldSkill    = big.NewInt(1 << 3)
+	sessionMessageSkillFieldName     = big.NewInt(1 << 4)
+	sessionMessageSkillFieldText     = big.NewInt(1 << 5)
 )
 
 type SessionMessageSkill struct {
 	ID       SessionMessageID         `json:"id" url:"id"`
 	Metadata map[string]any           `json:"metadata,omitempty" url:"metadata,omitempty"`
 	Time     *SessionMessageSkillTime `json:"time" url:"time"`
-	Type     SessionMessageSkillType  `json:"type" url:"type"`
 	Skill    SkillID                  `json:"skill" url:"skill"`
 	Name     SkillName                `json:"name" url:"name"`
 	Text     string                   `json:"text" url:"text"`
@@ -12145,13 +11280,6 @@ func (s *SessionMessageSkill) GetTime() *SessionMessageSkillTime {
 		return nil
 	}
 	return s.Time
-}
-
-func (s *SessionMessageSkill) GetType() SessionMessageSkillType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
 }
 
 func (s *SessionMessageSkill) GetSkill() SkillID {
@@ -12208,13 +11336,6 @@ func (s *SessionMessageSkill) SetMetadata(metadata map[string]any) {
 func (s *SessionMessageSkill) SetTime(time *SessionMessageSkillTime) {
 	s.Time = time
 	s.require(sessionMessageSkillFieldTime)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageSkill) SetType(type_ SessionMessageSkillType) {
-	s.Type = type_
-	s.require(sessionMessageSkillFieldType)
 }
 
 // SetSkill sets the Skill field and marks it as non-optional;
@@ -12364,32 +11485,12 @@ func (s *SessionMessageSkillTime) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-type SessionMessageSkillType string
-
-const (
-	SessionMessageSkillTypeSkill SessionMessageSkillType = "skill"
-)
-
-func NewSessionMessageSkillTypeFromString(s string) (SessionMessageSkillType, error) {
-	switch s {
-	case "skill":
-		return SessionMessageSkillTypeSkill, nil
-	}
-	var t SessionMessageSkillType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageSkillType) Ptr() *SessionMessageSkillType {
-	return &s
-}
-
 var (
 	sessionMessageSyntheticFieldID          = big.NewInt(1 << 0)
 	sessionMessageSyntheticFieldMetadata    = big.NewInt(1 << 1)
 	sessionMessageSyntheticFieldTime        = big.NewInt(1 << 2)
 	sessionMessageSyntheticFieldText        = big.NewInt(1 << 3)
 	sessionMessageSyntheticFieldDescription = big.NewInt(1 << 4)
-	sessionMessageSyntheticFieldType        = big.NewInt(1 << 5)
 )
 
 type SessionMessageSynthetic struct {
@@ -12398,7 +11499,6 @@ type SessionMessageSynthetic struct {
 	Time        *SessionMessageSyntheticTime `json:"time" url:"time"`
 	Text        string                       `json:"text" url:"text"`
 	Description *string                      `json:"description,omitempty" url:"description,omitempty"`
-	Type        SessionMessageSyntheticType  `json:"type" url:"type"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -12440,13 +11540,6 @@ func (s *SessionMessageSynthetic) GetDescription() *string {
 		return nil
 	}
 	return s.Description
-}
-
-func (s *SessionMessageSynthetic) GetType() SessionMessageSyntheticType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
 }
 
 func (s *SessionMessageSynthetic) GetExtraProperties() map[string]interface{} {
@@ -12496,13 +11589,6 @@ func (s *SessionMessageSynthetic) SetText(text string) {
 func (s *SessionMessageSynthetic) SetDescription(description *string) {
 	s.Description = description
 	s.require(sessionMessageSyntheticFieldDescription)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageSynthetic) SetType(type_ SessionMessageSyntheticType) {
-	s.Type = type_
-	s.require(sessionMessageSyntheticFieldType)
 }
 
 func (s *SessionMessageSynthetic) UnmarshalJSON(data []byte) error {
@@ -12631,39 +11717,18 @@ func (s *SessionMessageSyntheticTime) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-type SessionMessageSyntheticType string
-
-const (
-	SessionMessageSyntheticTypeSynthetic SessionMessageSyntheticType = "synthetic"
-)
-
-func NewSessionMessageSyntheticTypeFromString(s string) (SessionMessageSyntheticType, error) {
-	switch s {
-	case "synthetic":
-		return SessionMessageSyntheticTypeSynthetic, nil
-	}
-	var t SessionMessageSyntheticType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageSyntheticType) Ptr() *SessionMessageSyntheticType {
-	return &s
-}
-
 var (
 	sessionMessageSystemFieldID          = big.NewInt(1 << 0)
 	sessionMessageSystemFieldMetadata    = big.NewInt(1 << 1)
 	sessionMessageSystemFieldTime        = big.NewInt(1 << 2)
-	sessionMessageSystemFieldType        = big.NewInt(1 << 3)
-	sessionMessageSystemFieldText        = big.NewInt(1 << 4)
-	sessionMessageSystemFieldDescription = big.NewInt(1 << 5)
+	sessionMessageSystemFieldText        = big.NewInt(1 << 3)
+	sessionMessageSystemFieldDescription = big.NewInt(1 << 4)
 )
 
 type SessionMessageSystem struct {
 	ID          SessionMessageID          `json:"id" url:"id"`
 	Metadata    map[string]any            `json:"metadata,omitempty" url:"metadata,omitempty"`
 	Time        *SessionMessageSystemTime `json:"time" url:"time"`
-	Type        SessionMessageSystemType  `json:"type" url:"type"`
 	Text        string                    `json:"text" url:"text"`
 	Description *string                   `json:"description,omitempty" url:"description,omitempty"`
 
@@ -12693,13 +11758,6 @@ func (s *SessionMessageSystem) GetTime() *SessionMessageSystemTime {
 		return nil
 	}
 	return s.Time
-}
-
-func (s *SessionMessageSystem) GetType() SessionMessageSystemType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
 }
 
 func (s *SessionMessageSystem) GetText() string {
@@ -12749,13 +11807,6 @@ func (s *SessionMessageSystem) SetMetadata(metadata map[string]any) {
 func (s *SessionMessageSystem) SetTime(time *SessionMessageSystemTime) {
 	s.Time = time
 	s.require(sessionMessageSystemFieldTime)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageSystem) SetType(type_ SessionMessageSystemType) {
-	s.Type = type_
-	s.require(sessionMessageSystemFieldType)
 }
 
 // SetText sets the Text field and marks it as non-optional;
@@ -12896,25 +11947,6 @@ func (s *SessionMessageSystemTime) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", s)
-}
-
-type SessionMessageSystemType string
-
-const (
-	SessionMessageSystemTypeSystem SessionMessageSystemType = "system"
-)
-
-func NewSessionMessageSystemTypeFromString(s string) (SessionMessageSystemType, error) {
-	switch s {
-	case "system":
-		return SessionMessageSystemTypeSystem, nil
-	}
-	var t SessionMessageSystemType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageSystemType) Ptr() *SessionMessageSystemType {
-	return &s
 }
 
 var (
@@ -13357,7 +12389,6 @@ var (
 	sessionMessageUserFieldFiles    = big.NewInt(1 << 4)
 	sessionMessageUserFieldAgents   = big.NewInt(1 << 5)
 	sessionMessageUserFieldSkills   = big.NewInt(1 << 6)
-	sessionMessageUserFieldType     = big.NewInt(1 << 7)
 )
 
 type SessionMessageUser struct {
@@ -13368,7 +12399,6 @@ type SessionMessageUser struct {
 	Files    []*PromptFileAttachment  `json:"files,omitempty" url:"files,omitempty"`
 	Agents   []*PromptAgentAttachment `json:"agents,omitempty" url:"agents,omitempty"`
 	Skills   []*PromptSkillAttachment `json:"skills,omitempty" url:"skills,omitempty"`
-	Type     SessionMessageUserType   `json:"type" url:"type"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -13424,13 +12454,6 @@ func (s *SessionMessageUser) GetSkills() []*PromptSkillAttachment {
 		return nil
 	}
 	return s.Skills
-}
-
-func (s *SessionMessageUser) GetType() SessionMessageUserType {
-	if s == nil {
-		return ""
-	}
-	return s.Type
 }
 
 func (s *SessionMessageUser) GetExtraProperties() map[string]interface{} {
@@ -13494,13 +12517,6 @@ func (s *SessionMessageUser) SetAgents(agents []*PromptAgentAttachment) {
 func (s *SessionMessageUser) SetSkills(skills []*PromptSkillAttachment) {
 	s.Skills = skills
 	s.require(sessionMessageUserFieldSkills)
-}
-
-// SetType sets the Type field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SessionMessageUser) SetType(type_ SessionMessageUserType) {
-	s.Type = type_
-	s.require(sessionMessageUserFieldType)
 }
 
 func (s *SessionMessageUser) UnmarshalJSON(data []byte) error {
@@ -13627,25 +12643,6 @@ func (s *SessionMessageUserTime) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", s)
-}
-
-type SessionMessageUserType string
-
-const (
-	SessionMessageUserTypeUser SessionMessageUserType = "user"
-)
-
-func NewSessionMessageUserTypeFromString(s string) (SessionMessageUserType, error) {
-	switch s {
-	case "user":
-		return SessionMessageUserTypeUser, nil
-	}
-	var t SessionMessageUserType
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (s SessionMessageUserType) Ptr() *SessionMessageUserType {
-	return &s
 }
 
 var (
