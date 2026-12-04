@@ -358,8 +358,14 @@ def _merge_objects(members: list, schemas: dict) -> dict:
             values = list(dict.fromkeys(consts))
             if all(isinstance(c, bool) for c in values):
                 merged_props[k] = {"type": "boolean"}
-            else:
+            elif all(isinstance(c, str) for c in values):
                 merged_props[k] = {"type": "string", "enum": values}
+            elif all(isinstance(c, int) and not isinstance(c, bool) for c in values):
+                merged_props[k] = {"type": "integer", "enum": values}
+            elif all(isinstance(c, (int, float)) and not isinstance(c, bool) for c in values):
+                merged_props[k] = {"type": "number", "enum": values}
+            else:
+                merged_props[k] = {"enum": values}
         else:
             distinct = []
             for v in vs:
@@ -427,7 +433,9 @@ def merge_ambiguous_unions(schemas: dict) -> int:
         existing = schemas.get(name)
         same_union = isinstance(existing, dict) and \
             sorted(v.get("$ref", "") for v in existing.get("anyOf", [])) == sorted(refs)
-        if name and name not in [r.split("/")[-1] for r in refs] and (existing is None or same_union):
+        # A name another group already took stays with that group.
+        taken = name in new_schemas and new_schemas[name] != merged
+        if name and not taken and name not in [r.split("/")[-1] for r in refs] and (existing is None or same_union):
             new_schemas[name] = merged
             return {"$ref": f"#/components/schemas/{name}"}
         return merged
