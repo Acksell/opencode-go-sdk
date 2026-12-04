@@ -12,3 +12,9 @@ require (
 	github.com/davecgh/go-spew v1.1.1 // indirect
 	github.com/pmezard/go-difflib v1.0.0 // indirect
 )
+
+// Appended by `make generate` from scripts/retract/v2.txt (Fern rewrites go.mod).
+retract (
+	v2.4.4 // SessionMessageInfo decodes every message as the first variant (issue #13).
+	v2.4.3 // SessionMessageInfo decodes every message as the first variant (issue #13).
+)

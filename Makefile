@@ -70,12 +70,22 @@ trim:   ## filter the pulled spec to MAJOR's allow-list → fern/apis/vMAJOR/ope
 # sdk/v2 is a separate module nested inside sdk/. sdk/.fernignore keeps
 # Fern's v1 output step from deleting it; the guard fails loudly if that
 # ever stops working, rather than committing a deleted v2 SDK.
+# Published versions withdrawn with a go.mod `retract` directive. Fern
+# rewrites go.mod on every generate, so the directive lives in
+# scripts/retract/vMAJOR.txt and is appended here after generation. Go only
+# reads retractions from the newest version of a module, so they take effect
+# once the next version is tagged.
+RETRACT := scripts/retract/v$(MAJOR).txt
+
 .PHONY: generate
 generate:   ## run fern generate for MAJOR's API into its SDK directory
 	@had_v2=0; [ -f sdk/v2/go.mod ] && had_v2=1; \
 	(cd fern && fern generate --api $(FERN_API) --group local --force $(FERN_FLAGS)); \
 	if [ "$$had_v2" = 1 ] && [ ! -f sdk/v2/go.mod ]; then \
 	  echo "error: generating $(FERN_API) deleted sdk/v2 — check sdk/.fernignore"; exit 1; \
+	fi; \
+	if [ -f $(RETRACT) ] && ! grep -q '^retract' $(SDK_DIR)/go.mod; then \
+	  cat $(RETRACT) >>$(SDK_DIR)/go.mod; \
 	fi
 
 .PHONY: check

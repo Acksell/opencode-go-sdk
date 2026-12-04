@@ -11207,26 +11207,34 @@
               {
                 "type": "object",
                 "additionalProperties": {
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "disabled": {
-                          "type": "boolean",
-                          "enum": [
-                            true
-                          ]
-                        }
-                      },
-                      "required": [
-                        "disabled"
-                      ],
-                      "additionalProperties": false
+                  "type": "object",
+                  "properties": {
+                    "disabled": {
+                      "type": "boolean"
                     },
-                    {
-                      "$ref": "#/components/schemas/Config.LSP.ServerEncoded"
+                    "command": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "extensions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "env": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "initialization": {
+                      "type": "object"
                     }
-                  ]
+                  },
+                  "additionalProperties": false
                 }
               }
             ]
@@ -11385,10 +11393,7 @@
                   "type": "string"
                 },
                 {
-                  "$ref": "#/components/schemas/Config.Reference.GitEncoded"
-                },
-                {
-                  "$ref": "#/components/schemas/Config.Reference.LocalEncoded"
+                  "$ref": "#/components/schemas/Config.Reference"
                 }
               ]
             }
@@ -11651,39 +11656,6 @@
         },
         "additionalProperties": false
       },
-      "Config.LSP.ServerEncoded": {
-        "type": "object",
-        "properties": {
-          "command": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "extensions": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "env": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "string"
-            }
-          },
-          "initialization": {
-            "type": "object"
-          }
-        },
-        "required": [
-          "command"
-        ],
-        "additionalProperties": false
-      },
       "Config.Model.Capabilities": {
         "type": "object",
         "properties": {
@@ -11767,63 +11739,41 @@
         "additionalProperties": false
       },
       "Config.Model.Reasoning": {
-        "anyOf": [
-          {
-            "type": "object",
-            "properties": {
-              "supported": {
-                "type": "boolean",
-                "enum": [
-                  false
-                ]
-              }
-            },
-            "required": [
-              "supported"
-            ],
-            "additionalProperties": false
+        "type": "object",
+        "properties": {
+          "supported": {
+            "type": "boolean"
           },
-          {
+          "toggle": {
+            "type": "boolean"
+          },
+          "effort": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "budget": {
             "type": "object",
             "properties": {
-              "supported": {
-                "type": "boolean",
-                "enum": [
-                  true
-                ]
+              "min": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
               },
-              "toggle": {
-                "type": "boolean"
-              },
-              "effort": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "budget": {
-                "type": "object",
-                "properties": {
-                  "min": {
-                    "type": "integer",
-                    "minimum": -9007199254740991,
-                    "maximum": 9007199254740991
-                  },
-                  "max": {
-                    "type": "integer",
-                    "minimum": -9007199254740991,
-                    "maximum": 9007199254740991
-                  }
-                },
-                "additionalProperties": false
+              "max": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
               }
             },
-            "required": [
-              "supported"
-            ],
             "additionalProperties": false
           }
-        ]
+        },
+        "required": [
+          "supported"
+        ],
+        "additionalProperties": false
       },
       "Config.Model.Settings": {
         "type": "object",
@@ -12115,45 +12065,6 @@
             }
           }
         },
-        "additionalProperties": false
-      },
-      "Config.Reference.GitEncoded": {
-        "type": "object",
-        "properties": {
-          "repository": {
-            "type": "string"
-          },
-          "branch": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "hidden": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "repository"
-        ],
-        "additionalProperties": false
-      },
-      "Config.Reference.LocalEncoded": {
-        "type": "object",
-        "properties": {
-          "path": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "hidden": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "path"
-        ],
         "additionalProperties": false
       },
       "Config.WarmingEncoded": {
@@ -17773,7 +17684,7 @@
           }
         }
       },
-      "Session.Message.Compaction.Completed": {
+      "Session.Message.Compaction": {
         "type": "object",
         "properties": {
           "type": {
@@ -17803,72 +17714,8 @@
           "status": {
             "type": "string",
             "enum": [
-              "completed"
-            ]
-          },
-          "reason": {
-            "type": "string",
-            "enum": [
-              "auto",
-              "manual"
-            ]
-          },
-          "model": {
-            "$ref": "#/components/schemas/Model.Ref"
-          },
-          "native": {
-            "$ref": "#/components/schemas/Session.Message.Native"
-          },
-          "summary": {
-            "type": "string"
-          },
-          "cost": {
-            "$ref": "#/components/schemas/Money.USD"
-          },
-          "tokens": {
-            "$ref": "#/components/schemas/TokenUsage.Info"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "time",
-          "status",
-          "reason",
-          "summary"
-        ],
-        "additionalProperties": false
-      },
-      "Session.Message.Compaction.Failed": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "compaction"
-            ]
-          },
-          "id": {
-            "$ref": "#/components/schemas/Session.Message.ID"
-          },
-          "metadata": {
-            "type": "object"
-          },
-          "time": {
-            "type": "object",
-            "properties": {
-              "created": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "created"
-            ],
-            "additionalProperties": false
-          },
-          "status": {
-            "type": "string",
-            "enum": [
+              "running",
+              "completed",
               "failed"
             ]
           },
@@ -17879,14 +17726,23 @@
               "manual"
             ]
           },
-          "error": {
-            "$ref": "#/components/schemas/Session.StructuredError"
+          "summary": {
+            "type": "string"
+          },
+          "model": {
+            "$ref": "#/components/schemas/Model.Ref"
+          },
+          "native": {
+            "$ref": "#/components/schemas/Session.Message.Native"
           },
           "cost": {
             "$ref": "#/components/schemas/Money.USD"
           },
           "tokens": {
             "$ref": "#/components/schemas/TokenUsage.Info"
+          },
+          "error": {
+            "$ref": "#/components/schemas/Session.StructuredError"
           }
         },
         "required": [
@@ -17894,62 +17750,7 @@
           "id",
           "time",
           "status",
-          "reason",
-          "error"
-        ],
-        "additionalProperties": false
-      },
-      "Session.Message.Compaction.Running": {
-        "type": "object",
-        "properties": {
-          "type": {
-            "type": "string",
-            "enum": [
-              "compaction"
-            ]
-          },
-          "id": {
-            "$ref": "#/components/schemas/Session.Message.ID"
-          },
-          "metadata": {
-            "type": "object"
-          },
-          "time": {
-            "type": "object",
-            "properties": {
-              "created": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "created"
-            ],
-            "additionalProperties": false
-          },
-          "status": {
-            "type": "string",
-            "enum": [
-              "running"
-            ]
-          },
-          "reason": {
-            "type": "string",
-            "enum": [
-              "auto",
-              "manual"
-            ]
-          },
-          "summary": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "type",
-          "id",
-          "time",
-          "status",
-          "reason",
-          "summary"
+          "reason"
         ],
         "additionalProperties": false
       },
@@ -18034,18 +17835,28 @@
             "$ref": "#/components/schemas/Session.Message.Assistant"
           },
           {
-            "$ref": "#/components/schemas/Session.Message.Compaction.Running"
-          },
-          {
-            "$ref": "#/components/schemas/Session.Message.Compaction.Completed"
-          },
-          {
-            "$ref": "#/components/schemas/Session.Message.Compaction.Failed"
+            "$ref": "#/components/schemas/Session.Message.Compaction"
           },
           {
             "$ref": "#/components/schemas/Session.Message.Idle"
           }
-        ]
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "agent-switched": "#/components/schemas/Session.Message.AgentSelected",
+            "model-switched": "#/components/schemas/Session.Message.ModelSelected",
+            "location-switched": "#/components/schemas/Session.Message.LocationSwitched",
+            "user": "#/components/schemas/Session.Message.User",
+            "synthetic": "#/components/schemas/Session.Message.Synthetic",
+            "system": "#/components/schemas/Session.Message.System",
+            "skill": "#/components/schemas/Session.Message.Skill",
+            "shell": "#/components/schemas/Session.Message.Shell",
+            "assistant": "#/components/schemas/Session.Message.Assistant",
+            "compaction": "#/components/schemas/Session.Message.Compaction",
+            "idle": "#/components/schemas/Session.Message.Idle"
+          }
+        }
       },
       "Session.Message.LocationSwitched": {
         "type": "object",
@@ -26623,6 +26434,27 @@
           "message"
         ],
         "additionalProperties": true
+      },
+      "Config.Reference": {
+        "type": "object",
+        "properties": {
+          "repository": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
       }
     },
     "securitySchemes": {}

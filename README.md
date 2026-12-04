@@ -173,6 +173,14 @@ in the JSON, just not as typed fields.
    `type`/`role`/`status` value (flattening unions nested inside unions),
    so Fern generates correct union decoding. Event types the SDK doesn't
    know yet decode to an empty value instead of failing the stream.
+   For 2.x, unions Fern still couldn't tell apart are merged: variants
+   sharing a `type` value become one object (the three compaction messages
+   become one `SessionMessageCompaction` with a `Status`), and unions with
+   no usable discriminator become one object with all their fields.
+   Without this, Fern decodes such a union by trying each variant in order,
+   and the first one accepts every object. Hand-written regression tests
+   for this live in `sdk/v2/union_decoding_test.go` (kept across regens by
+   `sdk/v2/.fernignore`).
 6. Writes the trimmed spec to stdout. Stats (kept / dropped counts) go to
    stderr.
 
@@ -190,6 +198,14 @@ job resolves the newest upstream release of its line; if the mirrored
 pass — commits the regenerated SDK to `main`, tags it `sdk/v<version>`, and
 creates a GitHub release. As upstream does, the "Latest" release badge stays
 on the 1.x line.
+
+Published tags are never moved or deleted: the Go checksum database has
+already recorded them. A broken release is withdrawn instead with a `retract`
+directive, listed in `scripts/retract/v<major>.txt`. Fern rewrites `go.mod`
+on every generate, so `make generate` appends that file to it. Go reads
+retractions from the newest version of a module, so a retraction takes effect
+with the next tag; `go get` then skips the retracted versions and
+`go list -m -u` warns anyone still on one.
 
 ## Repo layout
 
@@ -209,6 +225,7 @@ opencode-go-sdk/
 │           └── openapi/trimmed.json      produced by `make trim MAJOR=2` (committed)
 ├── scripts/
 │   ├── resolve-upstream-release.py   newest upstream release tag for a major
+│   ├── retract/v2.txt                `retract` block appended to sdk/v2/go.mod
 │   └── trim-opencode-spec.py         per-major allow-list filter + schema pruner
 ├── specs/
 │   ├── opencode-v1.json              produced by `make pull MAJOR=1` (committed)

@@ -8389,101 +8389,74 @@ func TestGettersConfigInfoEncodedLsp(t *testing.T) {
 
 }
 
-func TestGettersConfigInfoEncodedLspOneValue(t *testing.T) {
-	t.Run("GetConfigInfoEncodedLspOneValueDisabled", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigInfoEncodedLspOneValue{}
-		var expected *ConfigInfoEncodedLspOneValueDisabled
-		obj.ConfigInfoEncodedLspOneValueDisabled = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetConfigInfoEncodedLspOneValueDisabled(), "getter should return the property value")
-	})
-
-	t.Run("GetConfigInfoEncodedLspOneValueDisabled_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigInfoEncodedLspOneValue{}
-		obj.ConfigInfoEncodedLspOneValueDisabled = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetConfigInfoEncodedLspOneValueDisabled(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetConfigInfoEncodedLspOneValueDisabled_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigInfoEncodedLspOneValue
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetConfigInfoEncodedLspOneValueDisabled() // Should return zero value
-	})
-
-	t.Run("GetConfigLspServerEncoded", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigInfoEncodedLspOneValue{}
-		var expected *ConfigLspServerEncoded
-		obj.ConfigLspServerEncoded = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetConfigLspServerEncoded(), "getter should return the property value")
-	})
-
-	t.Run("GetConfigLspServerEncoded_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigInfoEncodedLspOneValue{}
-		obj.ConfigLspServerEncoded = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetConfigLspServerEncoded(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetConfigLspServerEncoded_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigInfoEncodedLspOneValue
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetConfigLspServerEncoded() // Should return zero value
-	})
-
-}
-
-func TestSettersConfigInfoEncodedLspOneValueDisabled(t *testing.T) {
+func TestSettersConfigInfoEncodedLspOneValue(t *testing.T) {
 	t.Run("SetDisabled", func(t *testing.T) {
-		obj := &ConfigInfoEncodedLspOneValueDisabled{}
-		var fernTestValueDisabled bool
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var fernTestValueDisabled *bool
 		obj.SetDisabled(fernTestValueDisabled)
 		assert.Equal(t, fernTestValueDisabled, obj.Disabled)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCommand", func(t *testing.T) {
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var fernTestValueCommand []string
+		obj.SetCommand(fernTestValueCommand)
+		assert.Equal(t, fernTestValueCommand, obj.Command)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetExtensions", func(t *testing.T) {
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var fernTestValueExtensions []string
+		obj.SetExtensions(fernTestValueExtensions)
+		assert.Equal(t, fernTestValueExtensions, obj.Extensions)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEnv", func(t *testing.T) {
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var fernTestValueEnv map[string]string
+		obj.SetEnv(fernTestValueEnv)
+		assert.Equal(t, fernTestValueEnv, obj.Env)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetInitialization", func(t *testing.T) {
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var fernTestValueInitialization map[string]any
+		obj.SetInitialization(fernTestValueInitialization)
+		assert.Equal(t, fernTestValueInitialization, obj.Initialization)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
-func TestGettersConfigInfoEncodedLspOneValueDisabled(t *testing.T) {
+func TestGettersConfigInfoEncodedLspOneValue(t *testing.T) {
 	t.Run("GetDisabled", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigInfoEncodedLspOneValueDisabled{}
-		var expected bool
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var expected *bool
 		obj.Disabled = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetDisabled(), "getter should return the property value")
 	})
 
+	t.Run("GetDisabled_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		obj.Disabled = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDisabled(), "getter should return nil when property is nil")
+	})
+
 	t.Run("GetDisabled_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigInfoEncodedLspOneValueDisabled
+		var obj *ConfigInfoEncodedLspOneValue
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -8493,17 +8466,273 @@ func TestGettersConfigInfoEncodedLspOneValueDisabled(t *testing.T) {
 		_ = obj.GetDisabled() // Should return zero value
 	})
 
+	t.Run("GetCommand", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var expected []string
+		obj.Command = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCommand(), "getter should return the property value")
+	})
+
+	t.Run("GetCommand_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		obj.Command = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCommand(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCommand_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConfigInfoEncodedLspOneValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCommand() // Should return zero value
+	})
+
+	t.Run("GetExtensions", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var expected []string
+		obj.Extensions = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetExtensions(), "getter should return the property value")
+	})
+
+	t.Run("GetExtensions_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		obj.Extensions = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetExtensions(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetExtensions_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConfigInfoEncodedLspOneValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetExtensions() // Should return zero value
+	})
+
+	t.Run("GetEnv", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var expected map[string]string
+		obj.Env = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEnv(), "getter should return the property value")
+	})
+
+	t.Run("GetEnv_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		obj.Env = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEnv(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEnv_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConfigInfoEncodedLspOneValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEnv() // Should return zero value
+	})
+
+	t.Run("GetInitialization", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var expected map[string]any
+		obj.Initialization = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInitialization(), "getter should return the property value")
+	})
+
+	t.Run("GetInitialization_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		obj.Initialization = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetInitialization(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetInitialization_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConfigInfoEncodedLspOneValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInitialization() // Should return zero value
+	})
+
 }
 
-func TestSettersMarkExplicitConfigInfoEncodedLspOneValueDisabled(t *testing.T) {
+func TestSettersMarkExplicitConfigInfoEncodedLspOneValue(t *testing.T) {
 	t.Run("SetDisabled_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigInfoEncodedLspOneValueDisabled{}
-		var fernTestValueDisabled bool
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var fernTestValueDisabled *bool
 
 		// Act
 		obj.SetDisabled(fernTestValueDisabled)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCommand_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var fernTestValueCommand []string
+
+		// Act
+		obj.SetCommand(fernTestValueCommand)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetExtensions_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var fernTestValueExtensions []string
+
+		// Act
+		obj.SetExtensions(fernTestValueExtensions)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEnv_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var fernTestValueEnv map[string]string
+
+		// Act
+		obj.SetEnv(fernTestValueEnv)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetInitialization_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigInfoEncodedLspOneValue{}
+		var fernTestValueInitialization map[string]any
+
+		// Act
+		obj.SetInitialization(fernTestValueInitialization)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -9919,28 +10148,28 @@ func TestGettersConfigInfoEncodedReferencesValue(t *testing.T) {
 		_ = obj.GetString() // Should return zero value
 	})
 
-	t.Run("GetConfigReferenceGitEncoded", func(t *testing.T) {
+	t.Run("GetConfigReference", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ConfigInfoEncodedReferencesValue{}
-		var expected *ConfigReferenceGitEncoded
-		obj.ConfigReferenceGitEncoded = expected
+		var expected *ConfigReference
+		obj.ConfigReference = expected
 
 		// Act & Assert
-		assert.Equal(t, expected, obj.GetConfigReferenceGitEncoded(), "getter should return the property value")
+		assert.Equal(t, expected, obj.GetConfigReference(), "getter should return the property value")
 	})
 
-	t.Run("GetConfigReferenceGitEncoded_NilValue", func(t *testing.T) {
+	t.Run("GetConfigReference_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &ConfigInfoEncodedReferencesValue{}
-		obj.ConfigReferenceGitEncoded = nil
+		obj.ConfigReference = nil
 
 		// Act & Assert
-		assert.Nil(t, obj.GetConfigReferenceGitEncoded(), "getter should return nil when property is nil")
+		assert.Nil(t, obj.GetConfigReference(), "getter should return nil when property is nil")
 	})
 
-	t.Run("GetConfigReferenceGitEncoded_NilReceiver", func(t *testing.T) {
+	t.Run("GetConfigReference_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ConfigInfoEncodedReferencesValue
 		// Should not panic - getters should handle nil receiver gracefully
@@ -9949,40 +10178,7 @@ func TestGettersConfigInfoEncodedReferencesValue(t *testing.T) {
 				t.Errorf("Getter panicked on nil receiver: %v", r)
 			}
 		}()
-		_ = obj.GetConfigReferenceGitEncoded() // Should return zero value
-	})
-
-	t.Run("GetConfigReferenceLocalEncoded", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigInfoEncodedReferencesValue{}
-		var expected *ConfigReferenceLocalEncoded
-		obj.ConfigReferenceLocalEncoded = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetConfigReferenceLocalEncoded(), "getter should return the property value")
-	})
-
-	t.Run("GetConfigReferenceLocalEncoded_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigInfoEncodedReferencesValue{}
-		obj.ConfigReferenceLocalEncoded = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetConfigReferenceLocalEncoded(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetConfigReferenceLocalEncoded_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigInfoEncodedReferencesValue
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetConfigReferenceLocalEncoded() // Should return zero value
+		_ = obj.GetConfigReference() // Should return zero value
 	})
 
 }
@@ -10335,375 +10531,6 @@ func TestGettersConfigInfoEncodedWebsearch(t *testing.T) {
 			}
 		}()
 		_ = obj.GetConfigWebSearchInfoEncoded() // Should return zero value
-	})
-
-}
-
-func TestSettersConfigLspServerEncoded(t *testing.T) {
-	t.Run("SetCommand", func(t *testing.T) {
-		obj := &ConfigLspServerEncoded{}
-		var fernTestValueCommand []string
-		obj.SetCommand(fernTestValueCommand)
-		assert.Equal(t, fernTestValueCommand, obj.Command)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetExtensions", func(t *testing.T) {
-		obj := &ConfigLspServerEncoded{}
-		var fernTestValueExtensions []string
-		obj.SetExtensions(fernTestValueExtensions)
-		assert.Equal(t, fernTestValueExtensions, obj.Extensions)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetDisabled", func(t *testing.T) {
-		obj := &ConfigLspServerEncoded{}
-		var fernTestValueDisabled *bool
-		obj.SetDisabled(fernTestValueDisabled)
-		assert.Equal(t, fernTestValueDisabled, obj.Disabled)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetEnv", func(t *testing.T) {
-		obj := &ConfigLspServerEncoded{}
-		var fernTestValueEnv map[string]string
-		obj.SetEnv(fernTestValueEnv)
-		assert.Equal(t, fernTestValueEnv, obj.Env)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetInitialization", func(t *testing.T) {
-		obj := &ConfigLspServerEncoded{}
-		var fernTestValueInitialization map[string]any
-		obj.SetInitialization(fernTestValueInitialization)
-		assert.Equal(t, fernTestValueInitialization, obj.Initialization)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersConfigLspServerEncoded(t *testing.T) {
-	t.Run("GetCommand", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		var expected []string
-		obj.Command = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetCommand(), "getter should return the property value")
-	})
-
-	t.Run("GetCommand_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		obj.Command = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetCommand(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetCommand_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigLspServerEncoded
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetCommand() // Should return zero value
-	})
-
-	t.Run("GetExtensions", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		var expected []string
-		obj.Extensions = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetExtensions(), "getter should return the property value")
-	})
-
-	t.Run("GetExtensions_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		obj.Extensions = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetExtensions(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetExtensions_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigLspServerEncoded
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetExtensions() // Should return zero value
-	})
-
-	t.Run("GetDisabled", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		var expected *bool
-		obj.Disabled = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetDisabled(), "getter should return the property value")
-	})
-
-	t.Run("GetDisabled_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		obj.Disabled = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetDisabled(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetDisabled_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigLspServerEncoded
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetDisabled() // Should return zero value
-	})
-
-	t.Run("GetEnv", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		var expected map[string]string
-		obj.Env = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetEnv(), "getter should return the property value")
-	})
-
-	t.Run("GetEnv_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		obj.Env = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetEnv(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetEnv_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigLspServerEncoded
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetEnv() // Should return zero value
-	})
-
-	t.Run("GetInitialization", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		var expected map[string]any
-		obj.Initialization = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetInitialization(), "getter should return the property value")
-	})
-
-	t.Run("GetInitialization_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		obj.Initialization = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetInitialization(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetInitialization_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigLspServerEncoded
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetInitialization() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitConfigLspServerEncoded(t *testing.T) {
-	t.Run("SetCommand_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		var fernTestValueCommand []string
-
-		// Act
-		obj.SetCommand(fernTestValueCommand)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetExtensions_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		var fernTestValueExtensions []string
-
-		// Act
-		obj.SetExtensions(fernTestValueExtensions)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetDisabled_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		var fernTestValueDisabled *bool
-
-		// Act
-		obj.SetDisabled(fernTestValueDisabled)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetEnv_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		var fernTestValueEnv map[string]string
-
-		// Act
-		obj.SetEnv(fernTestValueEnv)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetInitialization_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-		var fernTestValueInitialization map[string]any
-
-		// Act
-		obj.SetInitialization(fernTestValueInitialization)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
 }
@@ -13382,78 +13209,9 @@ func TestSettersMarkExplicitConfigModelEncodedVariantsItem(t *testing.T) {
 
 }
 
-func TestGettersConfigModelReasoning(t *testing.T) {
-	t.Run("GetConfigModelReasoningZero", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigModelReasoning{}
-		var expected *ConfigModelReasoningZero
-		obj.ConfigModelReasoningZero = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetConfigModelReasoningZero(), "getter should return the property value")
-	})
-
-	t.Run("GetConfigModelReasoningZero_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigModelReasoning{}
-		obj.ConfigModelReasoningZero = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetConfigModelReasoningZero(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetConfigModelReasoningZero_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigModelReasoning
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetConfigModelReasoningZero() // Should return zero value
-	})
-
-	t.Run("GetConfigModelReasoningBudget", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigModelReasoning{}
-		var expected *ConfigModelReasoningBudget
-		obj.ConfigModelReasoningBudget = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetConfigModelReasoningBudget(), "getter should return the property value")
-	})
-
-	t.Run("GetConfigModelReasoningBudget_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigModelReasoning{}
-		obj.ConfigModelReasoningBudget = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetConfigModelReasoningBudget(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetConfigModelReasoningBudget_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigModelReasoning
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetConfigModelReasoningBudget() // Should return zero value
-	})
-
-}
-
-func TestSettersConfigModelReasoningBudget(t *testing.T) {
+func TestSettersConfigModelReasoning(t *testing.T) {
 	t.Run("SetSupported", func(t *testing.T) {
-		obj := &ConfigModelReasoningBudget{}
+		obj := &ConfigModelReasoning{}
 		var fernTestValueSupported bool
 		obj.SetSupported(fernTestValueSupported)
 		assert.Equal(t, fernTestValueSupported, obj.Supported)
@@ -13461,7 +13219,7 @@ func TestSettersConfigModelReasoningBudget(t *testing.T) {
 	})
 
 	t.Run("SetToggle", func(t *testing.T) {
-		obj := &ConfigModelReasoningBudget{}
+		obj := &ConfigModelReasoning{}
 		var fernTestValueToggle *bool
 		obj.SetToggle(fernTestValueToggle)
 		assert.Equal(t, fernTestValueToggle, obj.Toggle)
@@ -13469,7 +13227,7 @@ func TestSettersConfigModelReasoningBudget(t *testing.T) {
 	})
 
 	t.Run("SetEffort", func(t *testing.T) {
-		obj := &ConfigModelReasoningBudget{}
+		obj := &ConfigModelReasoning{}
 		var fernTestValueEffort []string
 		obj.SetEffort(fernTestValueEffort)
 		assert.Equal(t, fernTestValueEffort, obj.Effort)
@@ -13477,8 +13235,8 @@ func TestSettersConfigModelReasoningBudget(t *testing.T) {
 	})
 
 	t.Run("SetBudget", func(t *testing.T) {
-		obj := &ConfigModelReasoningBudget{}
-		var fernTestValueBudget *ConfigModelReasoningBudgetBudget
+		obj := &ConfigModelReasoning{}
+		var fernTestValueBudget *ConfigModelReasoningBudget
 		obj.SetBudget(fernTestValueBudget)
 		assert.Equal(t, fernTestValueBudget, obj.Budget)
 		assert.NotNil(t, obj.explicitFields)
@@ -13486,11 +13244,11 @@ func TestSettersConfigModelReasoningBudget(t *testing.T) {
 
 }
 
-func TestGettersConfigModelReasoningBudget(t *testing.T) {
+func TestGettersConfigModelReasoning(t *testing.T) {
 	t.Run("GetSupported", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudget{}
+		obj := &ConfigModelReasoning{}
 		var expected bool
 		obj.Supported = expected
 
@@ -13500,7 +13258,7 @@ func TestGettersConfigModelReasoningBudget(t *testing.T) {
 
 	t.Run("GetSupported_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigModelReasoningBudget
+		var obj *ConfigModelReasoning
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -13513,7 +13271,7 @@ func TestGettersConfigModelReasoningBudget(t *testing.T) {
 	t.Run("GetToggle", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudget{}
+		obj := &ConfigModelReasoning{}
 		var expected *bool
 		obj.Toggle = expected
 
@@ -13524,7 +13282,7 @@ func TestGettersConfigModelReasoningBudget(t *testing.T) {
 	t.Run("GetToggle_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudget{}
+		obj := &ConfigModelReasoning{}
 		obj.Toggle = nil
 
 		// Act & Assert
@@ -13533,7 +13291,7 @@ func TestGettersConfigModelReasoningBudget(t *testing.T) {
 
 	t.Run("GetToggle_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigModelReasoningBudget
+		var obj *ConfigModelReasoning
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -13546,7 +13304,7 @@ func TestGettersConfigModelReasoningBudget(t *testing.T) {
 	t.Run("GetEffort", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudget{}
+		obj := &ConfigModelReasoning{}
 		var expected []string
 		obj.Effort = expected
 
@@ -13557,7 +13315,7 @@ func TestGettersConfigModelReasoningBudget(t *testing.T) {
 	t.Run("GetEffort_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudget{}
+		obj := &ConfigModelReasoning{}
 		obj.Effort = nil
 
 		// Act & Assert
@@ -13566,7 +13324,7 @@ func TestGettersConfigModelReasoningBudget(t *testing.T) {
 
 	t.Run("GetEffort_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigModelReasoningBudget
+		var obj *ConfigModelReasoning
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -13579,8 +13337,8 @@ func TestGettersConfigModelReasoningBudget(t *testing.T) {
 	t.Run("GetBudget", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudget{}
-		var expected *ConfigModelReasoningBudgetBudget
+		obj := &ConfigModelReasoning{}
+		var expected *ConfigModelReasoningBudget
 		obj.Budget = expected
 
 		// Act & Assert
@@ -13590,7 +13348,7 @@ func TestGettersConfigModelReasoningBudget(t *testing.T) {
 	t.Run("GetBudget_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudget{}
+		obj := &ConfigModelReasoning{}
 		obj.Budget = nil
 
 		// Act & Assert
@@ -13599,7 +13357,7 @@ func TestGettersConfigModelReasoningBudget(t *testing.T) {
 
 	t.Run("GetBudget_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigModelReasoningBudget
+		var obj *ConfigModelReasoning
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -13611,11 +13369,11 @@ func TestGettersConfigModelReasoningBudget(t *testing.T) {
 
 }
 
-func TestSettersMarkExplicitConfigModelReasoningBudget(t *testing.T) {
+func TestSettersMarkExplicitConfigModelReasoning(t *testing.T) {
 	t.Run("SetSupported_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudget{}
+		obj := &ConfigModelReasoning{}
 		var fernTestValueSupported bool
 
 		// Act
@@ -13646,7 +13404,7 @@ func TestSettersMarkExplicitConfigModelReasoningBudget(t *testing.T) {
 	t.Run("SetToggle_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudget{}
+		obj := &ConfigModelReasoning{}
 		var fernTestValueToggle *bool
 
 		// Act
@@ -13677,7 +13435,7 @@ func TestSettersMarkExplicitConfigModelReasoningBudget(t *testing.T) {
 	t.Run("SetEffort_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudget{}
+		obj := &ConfigModelReasoning{}
 		var fernTestValueEffort []string
 
 		// Act
@@ -13708,8 +13466,8 @@ func TestSettersMarkExplicitConfigModelReasoningBudget(t *testing.T) {
 	t.Run("SetBudget_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudget{}
-		var fernTestValueBudget *ConfigModelReasoningBudgetBudget
+		obj := &ConfigModelReasoning{}
+		var fernTestValueBudget *ConfigModelReasoningBudget
 
 		// Act
 		obj.SetBudget(fernTestValueBudget)
@@ -13738,9 +13496,9 @@ func TestSettersMarkExplicitConfigModelReasoningBudget(t *testing.T) {
 
 }
 
-func TestSettersConfigModelReasoningBudgetBudget(t *testing.T) {
+func TestSettersConfigModelReasoningBudget(t *testing.T) {
 	t.Run("SetMin", func(t *testing.T) {
-		obj := &ConfigModelReasoningBudgetBudget{}
+		obj := &ConfigModelReasoningBudget{}
 		var fernTestValueMin *int
 		obj.SetMin(fernTestValueMin)
 		assert.Equal(t, fernTestValueMin, obj.Min)
@@ -13748,7 +13506,7 @@ func TestSettersConfigModelReasoningBudgetBudget(t *testing.T) {
 	})
 
 	t.Run("SetMax", func(t *testing.T) {
-		obj := &ConfigModelReasoningBudgetBudget{}
+		obj := &ConfigModelReasoningBudget{}
 		var fernTestValueMax *int
 		obj.SetMax(fernTestValueMax)
 		assert.Equal(t, fernTestValueMax, obj.Max)
@@ -13757,11 +13515,11 @@ func TestSettersConfigModelReasoningBudgetBudget(t *testing.T) {
 
 }
 
-func TestGettersConfigModelReasoningBudgetBudget(t *testing.T) {
+func TestGettersConfigModelReasoningBudget(t *testing.T) {
 	t.Run("GetMin", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudgetBudget{}
+		obj := &ConfigModelReasoningBudget{}
 		var expected *int
 		obj.Min = expected
 
@@ -13772,7 +13530,7 @@ func TestGettersConfigModelReasoningBudgetBudget(t *testing.T) {
 	t.Run("GetMin_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudgetBudget{}
+		obj := &ConfigModelReasoningBudget{}
 		obj.Min = nil
 
 		// Act & Assert
@@ -13781,7 +13539,7 @@ func TestGettersConfigModelReasoningBudgetBudget(t *testing.T) {
 
 	t.Run("GetMin_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigModelReasoningBudgetBudget
+		var obj *ConfigModelReasoningBudget
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -13794,7 +13552,7 @@ func TestGettersConfigModelReasoningBudgetBudget(t *testing.T) {
 	t.Run("GetMax", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudgetBudget{}
+		obj := &ConfigModelReasoningBudget{}
 		var expected *int
 		obj.Max = expected
 
@@ -13805,7 +13563,7 @@ func TestGettersConfigModelReasoningBudgetBudget(t *testing.T) {
 	t.Run("GetMax_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudgetBudget{}
+		obj := &ConfigModelReasoningBudget{}
 		obj.Max = nil
 
 		// Act & Assert
@@ -13814,7 +13572,7 @@ func TestGettersConfigModelReasoningBudgetBudget(t *testing.T) {
 
 	t.Run("GetMax_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigModelReasoningBudgetBudget
+		var obj *ConfigModelReasoningBudget
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -13826,11 +13584,11 @@ func TestGettersConfigModelReasoningBudgetBudget(t *testing.T) {
 
 }
 
-func TestSettersMarkExplicitConfigModelReasoningBudgetBudget(t *testing.T) {
+func TestSettersMarkExplicitConfigModelReasoningBudget(t *testing.T) {
 	t.Run("SetMin_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudgetBudget{}
+		obj := &ConfigModelReasoningBudget{}
 		var fernTestValueMin *int
 
 		// Act
@@ -13861,82 +13619,11 @@ func TestSettersMarkExplicitConfigModelReasoningBudgetBudget(t *testing.T) {
 	t.Run("SetMax_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigModelReasoningBudgetBudget{}
+		obj := &ConfigModelReasoningBudget{}
 		var fernTestValueMax *int
 
 		// Act
 		obj.SetMax(fernTestValueMax)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-}
-
-func TestSettersConfigModelReasoningZero(t *testing.T) {
-	t.Run("SetSupported", func(t *testing.T) {
-		obj := &ConfigModelReasoningZero{}
-		var fernTestValueSupported bool
-		obj.SetSupported(fernTestValueSupported)
-		assert.Equal(t, fernTestValueSupported, obj.Supported)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersConfigModelReasoningZero(t *testing.T) {
-	t.Run("GetSupported", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigModelReasoningZero{}
-		var expected bool
-		obj.Supported = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetSupported(), "getter should return the property value")
-	})
-
-	t.Run("GetSupported_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigModelReasoningZero
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetSupported() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitConfigModelReasoningZero(t *testing.T) {
-	t.Run("SetSupported_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigModelReasoningZero{}
-		var fernTestValueSupported bool
-
-		// Act
-		obj.SetSupported(fernTestValueSupported)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -15872,17 +15559,17 @@ func TestGettersConfigProviderSettingsTimeout(t *testing.T) {
 
 }
 
-func TestSettersConfigReferenceGitEncoded(t *testing.T) {
+func TestSettersConfigReference(t *testing.T) {
 	t.Run("SetRepository", func(t *testing.T) {
-		obj := &ConfigReferenceGitEncoded{}
-		var fernTestValueRepository string
+		obj := &ConfigReference{}
+		var fernTestValueRepository *string
 		obj.SetRepository(fernTestValueRepository)
 		assert.Equal(t, fernTestValueRepository, obj.Repository)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
 	t.Run("SetBranch", func(t *testing.T) {
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		var fernTestValueBranch *string
 		obj.SetBranch(fernTestValueBranch)
 		assert.Equal(t, fernTestValueBranch, obj.Branch)
@@ -15890,7 +15577,7 @@ func TestSettersConfigReferenceGitEncoded(t *testing.T) {
 	})
 
 	t.Run("SetDescription", func(t *testing.T) {
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		var fernTestValueDescription *string
 		obj.SetDescription(fernTestValueDescription)
 		assert.Equal(t, fernTestValueDescription, obj.Description)
@@ -15898,30 +15585,48 @@ func TestSettersConfigReferenceGitEncoded(t *testing.T) {
 	})
 
 	t.Run("SetHidden", func(t *testing.T) {
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		var fernTestValueHidden *bool
 		obj.SetHidden(fernTestValueHidden)
 		assert.Equal(t, fernTestValueHidden, obj.Hidden)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPath", func(t *testing.T) {
+		obj := &ConfigReference{}
+		var fernTestValuePath *string
+		obj.SetPath(fernTestValuePath)
+		assert.Equal(t, fernTestValuePath, obj.Path)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
-func TestGettersConfigReferenceGitEncoded(t *testing.T) {
+func TestGettersConfigReference(t *testing.T) {
 	t.Run("GetRepository", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceGitEncoded{}
-		var expected string
+		obj := &ConfigReference{}
+		var expected *string
 		obj.Repository = expected
 
 		// Act & Assert
 		assert.Equal(t, expected, obj.GetRepository(), "getter should return the property value")
 	})
 
+	t.Run("GetRepository_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigReference{}
+		obj.Repository = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRepository(), "getter should return nil when property is nil")
+	})
+
 	t.Run("GetRepository_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigReferenceGitEncoded
+		var obj *ConfigReference
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -15934,7 +15639,7 @@ func TestGettersConfigReferenceGitEncoded(t *testing.T) {
 	t.Run("GetBranch", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		var expected *string
 		obj.Branch = expected
 
@@ -15945,7 +15650,7 @@ func TestGettersConfigReferenceGitEncoded(t *testing.T) {
 	t.Run("GetBranch_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		obj.Branch = nil
 
 		// Act & Assert
@@ -15954,7 +15659,7 @@ func TestGettersConfigReferenceGitEncoded(t *testing.T) {
 
 	t.Run("GetBranch_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigReferenceGitEncoded
+		var obj *ConfigReference
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -15967,7 +15672,7 @@ func TestGettersConfigReferenceGitEncoded(t *testing.T) {
 	t.Run("GetDescription", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		var expected *string
 		obj.Description = expected
 
@@ -15978,7 +15683,7 @@ func TestGettersConfigReferenceGitEncoded(t *testing.T) {
 	t.Run("GetDescription_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		obj.Description = nil
 
 		// Act & Assert
@@ -15987,7 +15692,7 @@ func TestGettersConfigReferenceGitEncoded(t *testing.T) {
 
 	t.Run("GetDescription_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigReferenceGitEncoded
+		var obj *ConfigReference
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -16000,7 +15705,7 @@ func TestGettersConfigReferenceGitEncoded(t *testing.T) {
 	t.Run("GetHidden", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		var expected *bool
 		obj.Hidden = expected
 
@@ -16011,7 +15716,7 @@ func TestGettersConfigReferenceGitEncoded(t *testing.T) {
 	t.Run("GetHidden_NilValue", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		obj.Hidden = nil
 
 		// Act & Assert
@@ -16020,7 +15725,7 @@ func TestGettersConfigReferenceGitEncoded(t *testing.T) {
 
 	t.Run("GetHidden_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigReferenceGitEncoded
+		var obj *ConfigReference
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {
@@ -16030,14 +15735,47 @@ func TestGettersConfigReferenceGitEncoded(t *testing.T) {
 		_ = obj.GetHidden() // Should return zero value
 	})
 
+	t.Run("GetPath", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigReference{}
+		var expected *string
+		obj.Path = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPath(), "getter should return the property value")
+	})
+
+	t.Run("GetPath_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigReference{}
+		obj.Path = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPath(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPath_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConfigReference
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPath() // Should return zero value
+	})
+
 }
 
-func TestSettersMarkExplicitConfigReferenceGitEncoded(t *testing.T) {
+func TestSettersMarkExplicitConfigReference(t *testing.T) {
 	t.Run("SetRepository_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceGitEncoded{}
-		var fernTestValueRepository string
+		obj := &ConfigReference{}
+		var fernTestValueRepository *string
 
 		// Act
 		obj.SetRepository(fernTestValueRepository)
@@ -16067,7 +15805,7 @@ func TestSettersMarkExplicitConfigReferenceGitEncoded(t *testing.T) {
 	t.Run("SetBranch_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		var fernTestValueBranch *string
 
 		// Act
@@ -16098,7 +15836,7 @@ func TestSettersMarkExplicitConfigReferenceGitEncoded(t *testing.T) {
 	t.Run("SetDescription_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		var fernTestValueDescription *string
 
 		// Act
@@ -16129,7 +15867,7 @@ func TestSettersMarkExplicitConfigReferenceGitEncoded(t *testing.T) {
 	t.Run("SetHidden_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		var fernTestValueHidden *bool
 
 		// Act
@@ -16157,198 +15895,14 @@ func TestSettersMarkExplicitConfigReferenceGitEncoded(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
-}
-
-func TestSettersConfigReferenceLocalEncoded(t *testing.T) {
-	t.Run("SetPath", func(t *testing.T) {
-		obj := &ConfigReferenceLocalEncoded{}
-		var fernTestValuePath string
-		obj.SetPath(fernTestValuePath)
-		assert.Equal(t, fernTestValuePath, obj.Path)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetDescription", func(t *testing.T) {
-		obj := &ConfigReferenceLocalEncoded{}
-		var fernTestValueDescription *string
-		obj.SetDescription(fernTestValueDescription)
-		assert.Equal(t, fernTestValueDescription, obj.Description)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-	t.Run("SetHidden", func(t *testing.T) {
-		obj := &ConfigReferenceLocalEncoded{}
-		var fernTestValueHidden *bool
-		obj.SetHidden(fernTestValueHidden)
-		assert.Equal(t, fernTestValueHidden, obj.Hidden)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
-}
-
-func TestGettersConfigReferenceLocalEncoded(t *testing.T) {
-	t.Run("GetPath", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigReferenceLocalEncoded{}
-		var expected string
-		obj.Path = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetPath(), "getter should return the property value")
-	})
-
-	t.Run("GetPath_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigReferenceLocalEncoded
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetPath() // Should return zero value
-	})
-
-	t.Run("GetDescription", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigReferenceLocalEncoded{}
-		var expected *string
-		obj.Description = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetDescription(), "getter should return the property value")
-	})
-
-	t.Run("GetDescription_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigReferenceLocalEncoded{}
-		obj.Description = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetDescription(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetDescription_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigReferenceLocalEncoded
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetDescription() // Should return zero value
-	})
-
-	t.Run("GetHidden", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigReferenceLocalEncoded{}
-		var expected *bool
-		obj.Hidden = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetHidden(), "getter should return the property value")
-	})
-
-	t.Run("GetHidden_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigReferenceLocalEncoded{}
-		obj.Hidden = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetHidden(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetHidden_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigReferenceLocalEncoded
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetHidden() // Should return zero value
-	})
-
-}
-
-func TestSettersMarkExplicitConfigReferenceLocalEncoded(t *testing.T) {
 	t.Run("SetPath_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceLocalEncoded{}
-		var fernTestValuePath string
+		obj := &ConfigReference{}
+		var fernTestValuePath *string
 
 		// Act
 		obj.SetPath(fernTestValuePath)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetDescription_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigReferenceLocalEncoded{}
-		var fernTestValueDescription *string
-
-		// Act
-		obj.SetDescription(fernTestValueDescription)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetHidden_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigReferenceLocalEncoded{}
-		var fernTestValueHidden *bool
-
-		// Act
-		obj.SetHidden(fernTestValueHidden)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -19781,11 +19335,11 @@ func TestJSONMarshalingConfigInfoEncodedExperimentalVideoGenerateModelModelModel
 	})
 }
 
-func TestJSONMarshalingConfigInfoEncodedLspOneValueDisabled(t *testing.T) {
+func TestJSONMarshalingConfigInfoEncodedLspOneValue(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigInfoEncodedLspOneValueDisabled{}
+		obj := &ConfigInfoEncodedLspOneValue{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -19794,21 +19348,21 @@ func TestJSONMarshalingConfigInfoEncodedLspOneValueDisabled(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled ConfigInfoEncodedLspOneValueDisabled
+		var unmarshaled ConfigInfoEncodedLspOneValue
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj ConfigInfoEncodedLspOneValueDisabled
+		var obj ConfigInfoEncodedLspOneValue
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj ConfigInfoEncodedLspOneValueDisabled
+		var obj ConfigInfoEncodedLspOneValue
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -20078,39 +19632,6 @@ func TestJSONMarshalingConfigInfoEncodedWatcher(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingConfigLspServerEncoded(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigLspServerEncoded{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled ConfigLspServerEncoded
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj ConfigLspServerEncoded
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj ConfigLspServerEncoded
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
 func TestJSONMarshalingConfigModelCapabilities(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -20342,6 +19863,39 @@ func TestJSONMarshalingConfigModelEncodedVariantsItem(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingConfigModelReasoning(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigModelReasoning{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled ConfigModelReasoning
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj ConfigModelReasoning
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj ConfigModelReasoning
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingConfigModelReasoningBudget(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -20370,72 +19924,6 @@ func TestJSONMarshalingConfigModelReasoningBudget(t *testing.T) {
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj ConfigModelReasoningBudget
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingConfigModelReasoningBudgetBudget(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigModelReasoningBudgetBudget{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled ConfigModelReasoningBudgetBudget
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj ConfigModelReasoningBudgetBudget
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj ConfigModelReasoningBudgetBudget
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingConfigModelReasoningZero(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigModelReasoningZero{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled ConfigModelReasoningZero
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj ConfigModelReasoningZero
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj ConfigModelReasoningZero
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -20606,11 +20094,11 @@ func TestJSONMarshalingConfigProviderSettings(t *testing.T) {
 	})
 }
 
-func TestJSONMarshalingConfigReferenceGitEncoded(t *testing.T) {
+func TestJSONMarshalingConfigReference(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 
 		// Act - Marshal to JSON
 		data, err := json.Marshal(obj)
@@ -20619,54 +20107,21 @@ func TestJSONMarshalingConfigReferenceGitEncoded(t *testing.T) {
 		assert.NotEmpty(t, data, "marshaled data should not be empty")
 
 		// Unmarshal back and verify round-trip
-		var unmarshaled ConfigReferenceGitEncoded
+		var unmarshaled ConfigReference
 		err = json.Unmarshal(data, &unmarshaled)
 		assert.NoError(t, err, "round-trip unmarshal should succeed")
 	})
 
 	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
 		t.Parallel()
-		var obj ConfigReferenceGitEncoded
+		var obj ConfigReference
 		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
 		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
 	})
 
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
-		var obj ConfigReferenceGitEncoded
-		err := json.Unmarshal([]byte(`{}`), &obj)
-		assert.NoError(t, err, "unmarshaling empty object should succeed")
-	})
-}
-
-func TestJSONMarshalingConfigReferenceLocalEncoded(t *testing.T) {
-	t.Run("MarshalUnmarshal", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigReferenceLocalEncoded{}
-
-		// Act - Marshal to JSON
-		data, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed")
-		assert.NotNil(t, data, "marshaled data should not be nil")
-		assert.NotEmpty(t, data, "marshaled data should not be empty")
-
-		// Unmarshal back and verify round-trip
-		var unmarshaled ConfigReferenceLocalEncoded
-		err = json.Unmarshal(data, &unmarshaled)
-		assert.NoError(t, err, "round-trip unmarshal should succeed")
-	})
-
-	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
-		t.Parallel()
-		var obj ConfigReferenceLocalEncoded
-		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
-		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
-	})
-
-	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
-		t.Parallel()
-		var obj ConfigReferenceLocalEncoded
+		var obj ConfigReference
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -21273,17 +20728,17 @@ func TestStringConfigInfoEncodedExperimentalVideoGenerateModelModelModel(t *test
 	})
 }
 
-func TestStringConfigInfoEncodedLspOneValueDisabled(t *testing.T) {
+func TestStringConfigInfoEncodedLspOneValue(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &ConfigInfoEncodedLspOneValueDisabled{}
+		obj := &ConfigInfoEncodedLspOneValue{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigInfoEncodedLspOneValueDisabled
+		var obj *ConfigInfoEncodedLspOneValue
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -21417,22 +20872,6 @@ func TestStringConfigInfoEncodedWatcher(t *testing.T) {
 	})
 }
 
-func TestStringConfigLspServerEncoded(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &ConfigLspServerEncoded{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigLspServerEncoded
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
 func TestStringConfigModelCapabilities(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -21545,6 +20984,22 @@ func TestStringConfigModelEncodedVariantsItem(t *testing.T) {
 	})
 }
 
+func TestStringConfigModelReasoning(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &ConfigModelReasoning{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConfigModelReasoning
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringConfigModelReasoningBudget(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -21556,38 +21011,6 @@ func TestStringConfigModelReasoningBudget(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ConfigModelReasoningBudget
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringConfigModelReasoningBudgetBudget(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &ConfigModelReasoningBudgetBudget{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigModelReasoningBudgetBudget
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringConfigModelReasoningZero(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &ConfigModelReasoningZero{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigModelReasoningZero
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -21673,33 +21096,17 @@ func TestStringConfigProviderSettings(t *testing.T) {
 	})
 }
 
-func TestStringConfigReferenceGitEncoded(t *testing.T) {
+func TestStringConfigReference(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		result := obj.String()
 		assert.NotEmpty(t, result, "String() should return a non-empty representation")
 	})
 
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigReferenceGitEncoded
-		result := obj.String()
-		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
-	})
-}
-
-func TestStringConfigReferenceLocalEncoded(t *testing.T) {
-	t.Run("StringMethod", func(t *testing.T) {
-		t.Parallel()
-		obj := &ConfigReferenceLocalEncoded{}
-		result := obj.String()
-		assert.NotEmpty(t, result, "String() should return a non-empty representation")
-	})
-
-	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigReferenceLocalEncoded
+		var obj *ConfigReference
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -22724,10 +22131,10 @@ func TestExtraPropertiesConfigInfoEncodedExperimentalVideoGenerateModelModelMode
 	})
 }
 
-func TestExtraPropertiesConfigInfoEncodedLspOneValueDisabled(t *testing.T) {
+func TestExtraPropertiesConfigInfoEncodedLspOneValue(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &ConfigInfoEncodedLspOneValueDisabled{}
+		obj := &ConfigInfoEncodedLspOneValue{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -22741,7 +22148,7 @@ func TestExtraPropertiesConfigInfoEncodedLspOneValueDisabled(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigInfoEncodedLspOneValueDisabled
+		var obj *ConfigInfoEncodedLspOneValue
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -22931,29 +22338,6 @@ func TestExtraPropertiesConfigInfoEncodedWatcher(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesConfigLspServerEncoded(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &ConfigLspServerEncoded{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigLspServerEncoded
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
 func TestExtraPropertiesConfigModelCapabilities(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -23115,6 +22499,29 @@ func TestExtraPropertiesConfigModelEncodedVariantsItem(t *testing.T) {
 	})
 }
 
+func TestExtraPropertiesConfigModelReasoning(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &ConfigModelReasoning{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ConfigModelReasoning
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesConfigModelReasoningBudget(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -23133,52 +22540,6 @@ func TestExtraPropertiesConfigModelReasoningBudget(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *ConfigModelReasoningBudget
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesConfigModelReasoningBudgetBudget(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &ConfigModelReasoningBudgetBudget{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigModelReasoningBudgetBudget
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesConfigModelReasoningZero(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &ConfigModelReasoningZero{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigModelReasoningZero
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
@@ -23299,10 +22660,10 @@ func TestExtraPropertiesConfigProviderSettings(t *testing.T) {
 	})
 }
 
-func TestExtraPropertiesConfigReferenceGitEncoded(t *testing.T) {
+func TestExtraPropertiesConfigReference(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
-		obj := &ConfigReferenceGitEncoded{}
+		obj := &ConfigReference{}
 		// Should not panic when calling GetExtraProperties()
 		defer func() {
 			if r := recover(); r != nil {
@@ -23316,30 +22677,7 @@ func TestExtraPropertiesConfigReferenceGitEncoded(t *testing.T) {
 
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
-		var obj *ConfigReferenceGitEncoded
-		extraProps := obj.GetExtraProperties()
-		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
-	})
-}
-
-func TestExtraPropertiesConfigReferenceLocalEncoded(t *testing.T) {
-	t.Run("GetExtraProperties", func(t *testing.T) {
-		t.Parallel()
-		obj := &ConfigReferenceLocalEncoded{}
-		// Should not panic when calling GetExtraProperties()
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("GetExtraProperties() panicked: %v", r)
-			}
-		}()
-		extraProps := obj.GetExtraProperties()
-		// Result can be nil or an empty/non-empty map
-		_ = extraProps
-	})
-
-	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigReferenceLocalEncoded
+		var obj *ConfigReference
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
