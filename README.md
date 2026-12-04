@@ -199,6 +199,14 @@ pass — commits the regenerated SDK to `main`, tags it `sdk/v<version>`, and
 creates a GitHub release. As upstream does, the "Latest" release badge stays
 on the 1.x line.
 
+Published tags are never moved or deleted: the Go checksum database has
+already recorded them. A broken release is withdrawn instead with a `retract`
+directive, listed in `scripts/retract/v<major>.txt`. Fern rewrites `go.mod`
+on every generate, so `make generate` appends that file to it. Go reads
+retractions from the newest version of a module, so a retraction takes effect
+with the next tag; `go get` then skips the retracted versions and
+`go list -m -u` warns anyone still on one.
+
 ## Repo layout
 
 ```
@@ -217,6 +225,7 @@ opencode-go-sdk/
 │           └── openapi/trimmed.json      produced by `make trim MAJOR=2` (committed)
 ├── scripts/
 │   ├── resolve-upstream-release.py   newest upstream release tag for a major
+│   ├── retract/v2.txt                `retract` block appended to sdk/v2/go.mod
 │   └── trim-opencode-spec.py         per-major allow-list filter + schema pruner
 ├── specs/
 │   ├── opencode-v1.json              produced by `make pull MAJOR=1` (committed)
