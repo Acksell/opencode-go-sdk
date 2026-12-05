@@ -7445,6 +7445,16 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "ConflictError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
           }
         },
         "description": "Evaluate and, when approval is required, create a permission request for a session.",
@@ -8264,6 +8274,7 @@
                     "session.tool.input.delta",
                     "session.tool.input.ended",
                     "session.tool.called",
+                    "session.tool.durable",
                     "session.tool.progress",
                     "session.tool.success",
                     "session.tool.failed",
@@ -8377,6 +8388,7 @@
                           "session.tool.input.delta",
                           "session.tool.input.ended",
                           "session.tool.called",
+                          "session.tool.durable",
                           "session.tool.progress",
                           "session.tool.success",
                           "session.tool.failed",
@@ -11486,9 +11498,6 @@
                 "type": "boolean"
               },
               "opencode_api": {
-                "type": "boolean"
-              },
-              "mcp_resilience": {
                 "type": "boolean"
               },
               "mcp_skills": {
@@ -15259,6 +15268,9 @@
           "cacheFormat": {
             "$ref": "#/components/schemas/Model.CacheFormat"
           },
+          "requireSignature": {
+            "type": "boolean"
+          },
           "supportsThinkingBlockBinding": {
             "type": "boolean"
           },
@@ -16396,6 +16408,9 @@
           },
           "cacheFormat": {
             "$ref": "#/components/schemas/Model.CacheFormat"
+          },
+          "requireSignature": {
+            "type": "boolean"
           },
           "mediaInput": {
             "$ref": "#/components/schemas/Model.MediaInput"
@@ -18290,7 +18305,8 @@
           },
           "metadata": {
             "type": "object"
-          }
+          },
+          "data": {}
         },
         "required": [
           "status",
@@ -18611,6 +18627,9 @@
             "$ref": "#/components/schemas/session.tool.called"
           },
           {
+            "$ref": "#/components/schemas/session.tool.durable"
+          },
+          {
             "$ref": "#/components/schemas/session.tool.success"
           },
           {
@@ -18687,6 +18706,7 @@
             "session.tool.input.started": "#/components/schemas/session.tool.input.started",
             "session.tool.input.ended": "#/components/schemas/session.tool.input.ended",
             "session.tool.called": "#/components/schemas/session.tool.called",
+            "session.tool.durable": "#/components/schemas/session.tool.durable",
             "session.tool.success": "#/components/schemas/session.tool.success",
             "session.tool.failed": "#/components/schemas/session.tool.failed",
             "session.retry.scheduled": "#/components/schemas/session.retry.scheduled",
@@ -19613,6 +19633,9 @@
             "$ref": "#/components/schemas/session.tool.called"
           },
           {
+            "$ref": "#/components/schemas/session.tool.durable"
+          },
+          {
             "$ref": "#/components/schemas/session.tool.progress"
           },
           {
@@ -19830,6 +19853,7 @@
             "session.tool.input.delta": "#/components/schemas/session.tool.input.delta",
             "session.tool.input.ended": "#/components/schemas/session.tool.input.ended",
             "session.tool.called": "#/components/schemas/session.tool.called",
+            "session.tool.durable": "#/components/schemas/session.tool.durable",
             "session.tool.progress": "#/components/schemas/session.tool.progress",
             "session.tool.success": "#/components/schemas/session.tool.success",
             "session.tool.failed": "#/components/schemas/session.tool.failed",
@@ -25104,6 +25128,79 @@
               "id",
               "input",
               "executed"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "created",
+          "type",
+          "durable",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "session.tool.durable": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Event.ID"
+          },
+          "created": {
+            "type": "number"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "session.tool.durable"
+            ]
+          },
+          "durable": {
+            "type": "object",
+            "properties": {
+              "aggregateID": {
+                "type": "string"
+              },
+              "seq": {
+                "$ref": "#/components/schemas/Event.Seq"
+              },
+              "version": {
+                "$ref": "#/components/schemas/Event.VersionEncoded_c77c5abcb68d"
+              }
+            },
+            "required": [
+              "aggregateID",
+              "seq",
+              "version"
+            ],
+            "additionalProperties": false
+          },
+          "location": {
+            "$ref": "#/components/schemas/Location.Ref"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "sessionID": {
+                "$ref": "#/components/schemas/Session.ID"
+              },
+              "assistantMessageID": {
+                "$ref": "#/components/schemas/Session.Message.ID"
+              },
+              "id": {
+                "type": "string"
+              },
+              "data": {}
+            },
+            "required": [
+              "sessionID",
+              "assistantMessageID",
+              "id",
+              "data"
             ],
             "additionalProperties": false
           }

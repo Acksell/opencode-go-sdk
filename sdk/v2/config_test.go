@@ -5451,14 +5451,6 @@ func TestSettersConfigInfoEncodedExperimental(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
-	t.Run("SetMcpResilience", func(t *testing.T) {
-		obj := &ConfigInfoEncodedExperimental{}
-		var fernTestValueMcpResilience *bool
-		obj.SetMcpResilience(fernTestValueMcpResilience)
-		assert.Equal(t, fernTestValueMcpResilience, obj.McpResilience)
-		assert.NotNil(t, obj.explicitFields)
-	})
-
 	t.Run("SetMcpSkills", func(t *testing.T) {
 		obj := &ConfigInfoEncodedExperimental{}
 		var fernTestValueMcpSkills *bool
@@ -6010,39 +6002,6 @@ func TestGettersConfigInfoEncodedExperimental(t *testing.T) {
 			}
 		}()
 		_ = obj.GetOpencodeAPI() // Should return zero value
-	})
-
-	t.Run("GetMcpResilience", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigInfoEncodedExperimental{}
-		var expected *bool
-		obj.McpResilience = expected
-
-		// Act & Assert
-		assert.Equal(t, expected, obj.GetMcpResilience(), "getter should return the property value")
-	})
-
-	t.Run("GetMcpResilience_NilValue", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigInfoEncodedExperimental{}
-		obj.McpResilience = nil
-
-		// Act & Assert
-		assert.Nil(t, obj.GetMcpResilience(), "getter should return nil when property is nil")
-	})
-
-	t.Run("GetMcpResilience_NilReceiver", func(t *testing.T) {
-		t.Parallel()
-		var obj *ConfigInfoEncodedExperimental
-		// Should not panic - getters should handle nil receiver gracefully
-		defer func() {
-			if r := recover(); r != nil {
-				t.Errorf("Getter panicked on nil receiver: %v", r)
-			}
-		}()
-		_ = obj.GetMcpResilience() // Should return zero value
 	})
 
 	t.Run("GetMcpSkills", func(t *testing.T) {
@@ -6822,37 +6781,6 @@ func TestSettersMarkExplicitConfigInfoEncodedExperimental(t *testing.T) {
 
 		// Act
 		obj.SetOpencodeAPI(fernTestValueOpencodeAPI)
-
-		// Assert - object with explicitly set field can be marshaled/unmarshaled
-		bytes, err := json.Marshal(obj)
-		require.NoError(t, err, "marshaling should succeed for test setup")
-
-		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
-		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
-		if len(bytes) > 0 && bytes[0] == '{' {
-			// JSON object - unmarshal into map
-			var unmarshaled map[string]interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		} else {
-			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
-			var unmarshaled interface{}
-			err = json.Unmarshal(bytes, &unmarshaled)
-			require.NoError(t, err, "unmarshaling should succeed for test verification")
-		}
-
-		// Note: This does not explicitly assert the presence of a specific JSON field
-		// It verifies that setting a field via setter allows successful JSON round-trip
-	})
-
-	t.Run("SetMcpResilience_MarksExplicit", func(t *testing.T) {
-		t.Parallel()
-		// Arrange
-		obj := &ConfigInfoEncodedExperimental{}
-		var fernTestValueMcpResilience *bool
-
-		// Act
-		obj.SetMcpResilience(fernTestValueMcpResilience)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

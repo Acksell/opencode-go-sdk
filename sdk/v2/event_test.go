@@ -35723,6 +35723,39 @@ func TestGettersV2Event(t *testing.T) {
 		_ = obj.GetSessionToolCalled() // Should return zero value
 	})
 
+	t.Run("GetSessionToolDurable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &V2Event{}
+		var expected *SessionToolDurable
+		obj.SessionToolDurable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSessionToolDurable(), "getter should return the property value")
+	})
+
+	t.Run("GetSessionToolDurable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &V2Event{}
+		obj.SessionToolDurable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSessionToolDurable(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSessionToolDurable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *V2Event
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSessionToolDurable() // Should return zero value
+	})
+
 	t.Run("GetSessionToolProgress", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -46253,6 +46286,13 @@ func TestEnumEventSubscribeRequestTypesTwoItemZero(t *testing.T) {
 		assert.Equal(t, EventSubscribeRequestTypesTwoItemZero("session.tool.called"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_session_tool_durable", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventSubscribeRequestTypesTwoItemZeroFromString("session.tool.durable")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventSubscribeRequestTypesTwoItemZero("session.tool.durable"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_session_tool_progress", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewEventSubscribeRequestTypesTwoItemZeroFromString("session.tool.progress")
@@ -46966,6 +47006,13 @@ func TestEnumEventSubscribeRequestTypesZero(t *testing.T) {
 		val, err := NewEventSubscribeRequestTypesZeroFromString("session.tool.called")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, EventSubscribeRequestTypesZero("session.tool.called"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_session_tool_durable", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEventSubscribeRequestTypesZeroFromString("session.tool.durable")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EventSubscribeRequestTypesZero("session.tool.durable"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_session_tool_progress", func(t *testing.T) {

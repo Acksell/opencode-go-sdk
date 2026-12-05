@@ -5553,6 +5553,7 @@ type SessionLogItem struct {
 	SessionToolInputStarted      *SessionToolInputStarted
 	SessionToolInputEnded        *SessionToolInputEnded
 	SessionToolCalled            *SessionToolCalled
+	SessionToolDurable           *SessionToolDurable
 	SessionToolSuccess           *SessionToolSuccess
 	SessionToolFailed            *SessionToolFailed
 	SessionRetryScheduled        *SessionRetryScheduled
@@ -5831,6 +5832,13 @@ func (s *SessionLogItem) GetSessionToolCalled() *SessionToolCalled {
 		return nil
 	}
 	return s.SessionToolCalled
+}
+
+func (s *SessionLogItem) GetSessionToolDurable() *SessionToolDurable {
+	if s == nil {
+		return nil
+	}
+	return s.SessionToolDurable
 }
 
 func (s *SessionLogItem) GetSessionToolSuccess() *SessionToolSuccess {
@@ -6151,6 +6159,12 @@ func (s *SessionLogItem) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		s.SessionToolCalled = value
+	case "session.tool.durable":
+		value := new(SessionToolDurable)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		s.SessionToolDurable = value
 	case "session.tool.success":
 		value := new(SessionToolSuccess)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -6342,6 +6356,9 @@ func (s SessionLogItem) MarshalJSON() ([]byte, error) {
 	if s.SessionToolCalled != nil {
 		return internal.MarshalJSONWithExtraProperty(s.SessionToolCalled, "type", "session.tool.called")
 	}
+	if s.SessionToolDurable != nil {
+		return internal.MarshalJSONWithExtraProperty(s.SessionToolDurable, "type", "session.tool.durable")
+	}
 	if s.SessionToolSuccess != nil {
 		return internal.MarshalJSONWithExtraProperty(s.SessionToolSuccess, "type", "session.tool.success")
 	}
@@ -6419,6 +6436,7 @@ type SessionLogItemVisitor interface {
 	VisitSessionToolInputStarted(*SessionToolInputStarted) error
 	VisitSessionToolInputEnded(*SessionToolInputEnded) error
 	VisitSessionToolCalled(*SessionToolCalled) error
+	VisitSessionToolDurable(*SessionToolDurable) error
 	VisitSessionToolSuccess(*SessionToolSuccess) error
 	VisitSessionToolFailed(*SessionToolFailed) error
 	VisitSessionRetryScheduled(*SessionRetryScheduled) error
@@ -6544,6 +6562,9 @@ func (s *SessionLogItem) Accept(visitor SessionLogItemVisitor) error {
 	}
 	if s.SessionToolCalled != nil {
 		return visitor.VisitSessionToolCalled(s.SessionToolCalled)
+	}
+	if s.SessionToolDurable != nil {
+		return visitor.VisitSessionToolDurable(s.SessionToolDurable)
 	}
 	if s.SessionToolSuccess != nil {
 		return visitor.VisitSessionToolSuccess(s.SessionToolSuccess)
@@ -6699,6 +6720,9 @@ func (s *SessionLogItem) validate() error {
 	}
 	if s.SessionToolCalled != nil {
 		fields = append(fields, "session.tool.called")
+	}
+	if s.SessionToolDurable != nil {
+		fields = append(fields, "session.tool.durable")
 	}
 	if s.SessionToolSuccess != nil {
 		fields = append(fields, "session.tool.success")
@@ -12200,11 +12224,13 @@ func (s *SessionMessageToolStateError) String() string {
 var (
 	sessionMessageToolStateRunningFieldInput    = big.NewInt(1 << 0)
 	sessionMessageToolStateRunningFieldMetadata = big.NewInt(1 << 1)
+	sessionMessageToolStateRunningFieldData     = big.NewInt(1 << 2)
 )
 
 type SessionMessageToolStateRunning struct {
 	Input    map[string]any `json:"input" url:"input"`
 	Metadata map[string]any `json:"metadata" url:"metadata"`
+	Data     any            `json:"data,omitempty" url:"data,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -12225,6 +12251,13 @@ func (s *SessionMessageToolStateRunning) GetMetadata() map[string]any {
 		return nil
 	}
 	return s.Metadata
+}
+
+func (s *SessionMessageToolStateRunning) GetData() any {
+	if s == nil {
+		return nil
+	}
+	return s.Data
 }
 
 func (s *SessionMessageToolStateRunning) GetExtraProperties() map[string]interface{} {
@@ -12253,6 +12286,13 @@ func (s *SessionMessageToolStateRunning) SetInput(input map[string]any) {
 func (s *SessionMessageToolStateRunning) SetMetadata(metadata map[string]any) {
 	s.Metadata = metadata
 	s.require(sessionMessageToolStateRunningFieldMetadata)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionMessageToolStateRunning) SetData(data any) {
+	s.Data = data
+	s.require(sessionMessageToolStateRunningFieldData)
 }
 
 func (s *SessionMessageToolStateRunning) UnmarshalJSON(data []byte) error {

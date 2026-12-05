@@ -1342,6 +1342,7 @@ const (
 	EventSubscribeRequestTypesTwoItemZeroSessionToolInputDelta       EventSubscribeRequestTypesTwoItemZero = "session.tool.input.delta"
 	EventSubscribeRequestTypesTwoItemZeroSessionToolInputEnded       EventSubscribeRequestTypesTwoItemZero = "session.tool.input.ended"
 	EventSubscribeRequestTypesTwoItemZeroSessionToolCalled           EventSubscribeRequestTypesTwoItemZero = "session.tool.called"
+	EventSubscribeRequestTypesTwoItemZeroSessionToolDurable          EventSubscribeRequestTypesTwoItemZero = "session.tool.durable"
 	EventSubscribeRequestTypesTwoItemZeroSessionToolProgress         EventSubscribeRequestTypesTwoItemZero = "session.tool.progress"
 	EventSubscribeRequestTypesTwoItemZeroSessionToolSuccess          EventSubscribeRequestTypesTwoItemZero = "session.tool.success"
 	EventSubscribeRequestTypesTwoItemZeroSessionToolFailed           EventSubscribeRequestTypesTwoItemZero = "session.tool.failed"
@@ -1495,6 +1496,8 @@ func NewEventSubscribeRequestTypesTwoItemZeroFromString(s string) (EventSubscrib
 		return EventSubscribeRequestTypesTwoItemZeroSessionToolInputEnded, nil
 	case "session.tool.called":
 		return EventSubscribeRequestTypesTwoItemZeroSessionToolCalled, nil
+	case "session.tool.durable":
+		return EventSubscribeRequestTypesTwoItemZeroSessionToolDurable, nil
 	case "session.tool.progress":
 		return EventSubscribeRequestTypesTwoItemZeroSessionToolProgress, nil
 	case "session.tool.success":
@@ -1658,6 +1661,7 @@ const (
 	EventSubscribeRequestTypesZeroSessionToolInputDelta       EventSubscribeRequestTypesZero = "session.tool.input.delta"
 	EventSubscribeRequestTypesZeroSessionToolInputEnded       EventSubscribeRequestTypesZero = "session.tool.input.ended"
 	EventSubscribeRequestTypesZeroSessionToolCalled           EventSubscribeRequestTypesZero = "session.tool.called"
+	EventSubscribeRequestTypesZeroSessionToolDurable          EventSubscribeRequestTypesZero = "session.tool.durable"
 	EventSubscribeRequestTypesZeroSessionToolProgress         EventSubscribeRequestTypesZero = "session.tool.progress"
 	EventSubscribeRequestTypesZeroSessionToolSuccess          EventSubscribeRequestTypesZero = "session.tool.success"
 	EventSubscribeRequestTypesZeroSessionToolFailed           EventSubscribeRequestTypesZero = "session.tool.failed"
@@ -1811,6 +1815,8 @@ func NewEventSubscribeRequestTypesZeroFromString(s string) (EventSubscribeReques
 		return EventSubscribeRequestTypesZeroSessionToolInputEnded, nil
 	case "session.tool.called":
 		return EventSubscribeRequestTypesZeroSessionToolCalled, nil
+	case "session.tool.durable":
+		return EventSubscribeRequestTypesZeroSessionToolDurable, nil
 	case "session.tool.progress":
 		return EventSubscribeRequestTypesZeroSessionToolProgress, nil
 	case "session.tool.success":
@@ -17669,6 +17675,7 @@ type V2Event struct {
 	SessionToolInputDelta       *SessionToolInputDelta
 	SessionToolInputEnded       *SessionToolInputEnded
 	SessionToolCalled           *SessionToolCalled
+	SessionToolDurable          *SessionToolDurable
 	SessionToolProgress         *SessionToolProgress
 	SessionToolSuccess          *SessionToolSuccess
 	SessionToolFailed           *SessionToolFailed
@@ -18074,6 +18081,13 @@ func (v *V2Event) GetSessionToolCalled() *SessionToolCalled {
 		return nil
 	}
 	return v.SessionToolCalled
+}
+
+func (v *V2Event) GetSessionToolDurable() *SessionToolDurable {
+	if v == nil {
+		return nil
+	}
+	return v.SessionToolDurable
 }
 
 func (v *V2Event) GetSessionToolProgress() *SessionToolProgress {
@@ -18767,6 +18781,12 @@ func (v *V2Event) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		v.SessionToolCalled = value
+	case "session.tool.durable":
+		value := new(SessionToolDurable)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		v.SessionToolDurable = value
 	case "session.tool.progress":
 		value := new(SessionToolProgress)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -19252,6 +19272,9 @@ func (v V2Event) MarshalJSON() ([]byte, error) {
 	if v.SessionToolCalled != nil {
 		return internal.MarshalJSONWithExtraProperty(v.SessionToolCalled, "type", "session.tool.called")
 	}
+	if v.SessionToolDurable != nil {
+		return internal.MarshalJSONWithExtraProperty(v.SessionToolDurable, "type", "session.tool.durable")
+	}
 	if v.SessionToolProgress != nil {
 		return internal.MarshalJSONWithExtraProperty(v.SessionToolProgress, "type", "session.tool.progress")
 	}
@@ -19470,6 +19493,7 @@ type V2EventVisitor interface {
 	VisitSessionToolInputDelta(*SessionToolInputDelta) error
 	VisitSessionToolInputEnded(*SessionToolInputEnded) error
 	VisitSessionToolCalled(*SessionToolCalled) error
+	VisitSessionToolDurable(*SessionToolDurable) error
 	VisitSessionToolProgress(*SessionToolProgress) error
 	VisitSessionToolSuccess(*SessionToolSuccess) error
 	VisitSessionToolFailed(*SessionToolFailed) error
@@ -19674,6 +19698,9 @@ func (v *V2Event) Accept(visitor V2EventVisitor) error {
 	}
 	if v.SessionToolCalled != nil {
 		return visitor.VisitSessionToolCalled(v.SessionToolCalled)
+	}
+	if v.SessionToolDurable != nil {
+		return visitor.VisitSessionToolDurable(v.SessionToolDurable)
 	}
 	if v.SessionToolProgress != nil {
 		return visitor.VisitSessionToolProgress(v.SessionToolProgress)
@@ -19994,6 +20021,9 @@ func (v *V2Event) validate() error {
 	}
 	if v.SessionToolCalled != nil {
 		fields = append(fields, "session.tool.called")
+	}
+	if v.SessionToolDurable != nil {
+		fields = append(fields, "session.tool.durable")
 	}
 	if v.SessionToolProgress != nil {
 		fields = append(fields, "session.tool.progress")

@@ -2370,18 +2370,17 @@ var (
 	configInfoEncodedExperimentalFieldHomeMemory           = big.NewInt(1 << 11)
 	configInfoEncodedExperimentalFieldProjectOverlay       = big.NewInt(1 << 12)
 	configInfoEncodedExperimentalFieldOpencodeAPI          = big.NewInt(1 << 13)
-	configInfoEncodedExperimentalFieldMcpResilience        = big.NewInt(1 << 14)
-	configInfoEncodedExperimentalFieldMcpSkills            = big.NewInt(1 << 15)
-	configInfoEncodedExperimentalFieldCompactionJobs       = big.NewInt(1 << 16)
-	configInfoEncodedExperimentalFieldSqliteFts            = big.NewInt(1 << 17)
-	configInfoEncodedExperimentalFieldGoogleAiPlan         = big.NewInt(1 << 18)
-	configInfoEncodedExperimentalFieldBrowserStreamTunnel  = big.NewInt(1 << 19)
-	configInfoEncodedExperimentalFieldVideoGenerate        = big.NewInt(1 << 20)
-	configInfoEncodedExperimentalFieldPartRows             = big.NewInt(1 << 21)
-	configInfoEncodedExperimentalFieldImageGenerate        = big.NewInt(1 << 22)
-	configInfoEncodedExperimentalFieldSubagentDepth        = big.NewInt(1 << 23)
-	configInfoEncodedExperimentalFieldLocationIdleTimeout  = big.NewInt(1 << 24)
-	configInfoEncodedExperimentalFieldPolicies             = big.NewInt(1 << 25)
+	configInfoEncodedExperimentalFieldMcpSkills            = big.NewInt(1 << 14)
+	configInfoEncodedExperimentalFieldCompactionJobs       = big.NewInt(1 << 15)
+	configInfoEncodedExperimentalFieldSqliteFts            = big.NewInt(1 << 16)
+	configInfoEncodedExperimentalFieldGoogleAiPlan         = big.NewInt(1 << 17)
+	configInfoEncodedExperimentalFieldBrowserStreamTunnel  = big.NewInt(1 << 18)
+	configInfoEncodedExperimentalFieldVideoGenerate        = big.NewInt(1 << 19)
+	configInfoEncodedExperimentalFieldPartRows             = big.NewInt(1 << 20)
+	configInfoEncodedExperimentalFieldImageGenerate        = big.NewInt(1 << 21)
+	configInfoEncodedExperimentalFieldSubagentDepth        = big.NewInt(1 << 22)
+	configInfoEncodedExperimentalFieldLocationIdleTimeout  = big.NewInt(1 << 23)
+	configInfoEncodedExperimentalFieldPolicies             = big.NewInt(1 << 24)
 )
 
 type ConfigInfoEncodedExperimental struct {
@@ -2399,7 +2398,6 @@ type ConfigInfoEncodedExperimental struct {
 	HomeMemory           *bool                                             `json:"home_memory,omitempty" url:"home_memory,omitempty"`
 	ProjectOverlay       *bool                                             `json:"project_overlay,omitempty" url:"project_overlay,omitempty"`
 	OpencodeAPI          *bool                                             `json:"opencode_api,omitempty" url:"opencode_api,omitempty"`
-	McpResilience        *bool                                             `json:"mcp_resilience,omitempty" url:"mcp_resilience,omitempty"`
 	McpSkills            *bool                                             `json:"mcp_skills,omitempty" url:"mcp_skills,omitempty"`
 	CompactionJobs       *bool                                             `json:"compaction_jobs,omitempty" url:"compaction_jobs,omitempty"`
 	SqliteFts            *bool                                             `json:"sqlite_fts,omitempty" url:"sqlite_fts,omitempty"`
@@ -2515,13 +2513,6 @@ func (c *ConfigInfoEncodedExperimental) GetOpencodeAPI() *bool {
 		return nil
 	}
 	return c.OpencodeAPI
-}
-
-func (c *ConfigInfoEncodedExperimental) GetMcpResilience() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.McpResilience
 }
 
 func (c *ConfigInfoEncodedExperimental) GetMcpSkills() *bool {
@@ -2711,13 +2702,6 @@ func (c *ConfigInfoEncodedExperimental) SetProjectOverlay(projectOverlay *bool) 
 func (c *ConfigInfoEncodedExperimental) SetOpencodeAPI(opencodeAPI *bool) {
 	c.OpencodeAPI = opencodeAPI
 	c.require(configInfoEncodedExperimentalFieldOpencodeAPI)
-}
-
-// SetMcpResilience sets the McpResilience field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetMcpResilience(mcpResilience *bool) {
-	c.McpResilience = mcpResilience
-	c.require(configInfoEncodedExperimentalFieldMcpResilience)
 }
 
 // SetMcpSkills sets the McpSkills field and marks it as non-optional;

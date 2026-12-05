@@ -3360,10 +3360,11 @@ var (
 	modelCompatibilityFieldSupportsPromptCacheKey       = big.NewInt(1 << 5)
 	modelCompatibilityFieldStreamUsage                  = big.NewInt(1 << 6)
 	modelCompatibilityFieldCacheFormat                  = big.NewInt(1 << 7)
-	modelCompatibilityFieldSupportsThinkingBlockBinding = big.NewInt(1 << 8)
-	modelCompatibilityFieldSupportsEffortUpdates        = big.NewInt(1 << 9)
-	modelCompatibilityFieldSupportsSystemUpdates        = big.NewInt(1 << 10)
-	modelCompatibilityFieldMediaInput                   = big.NewInt(1 << 11)
+	modelCompatibilityFieldRequireSignature             = big.NewInt(1 << 8)
+	modelCompatibilityFieldSupportsThinkingBlockBinding = big.NewInt(1 << 9)
+	modelCompatibilityFieldSupportsEffortUpdates        = big.NewInt(1 << 10)
+	modelCompatibilityFieldSupportsSystemUpdates        = big.NewInt(1 << 11)
+	modelCompatibilityFieldMediaInput                   = big.NewInt(1 << 12)
 )
 
 type ModelCompatibility struct {
@@ -3375,6 +3376,7 @@ type ModelCompatibility struct {
 	SupportsPromptCacheKey       *bool                `json:"supportsPromptCacheKey,omitempty" url:"supportsPromptCacheKey,omitempty"`
 	StreamUsage                  *bool                `json:"streamUsage,omitempty" url:"streamUsage,omitempty"`
 	CacheFormat                  *ModelCacheFormat    `json:"cacheFormat,omitempty" url:"cacheFormat,omitempty"`
+	RequireSignature             *bool                `json:"requireSignature,omitempty" url:"requireSignature,omitempty"`
 	SupportsThinkingBlockBinding *bool                `json:"supportsThinkingBlockBinding,omitempty" url:"supportsThinkingBlockBinding,omitempty"`
 	SupportsEffortUpdates        *bool                `json:"supportsEffortUpdates,omitempty" url:"supportsEffortUpdates,omitempty"`
 	SupportsSystemUpdates        *bool                `json:"supportsSystemUpdates,omitempty" url:"supportsSystemUpdates,omitempty"`
@@ -3441,6 +3443,13 @@ func (m *ModelCompatibility) GetCacheFormat() *ModelCacheFormat {
 		return nil
 	}
 	return m.CacheFormat
+}
+
+func (m *ModelCompatibility) GetRequireSignature() *bool {
+	if m == nil {
+		return nil
+	}
+	return m.RequireSignature
 }
 
 func (m *ModelCompatibility) GetSupportsThinkingBlockBinding() *bool {
@@ -3539,6 +3548,13 @@ func (m *ModelCompatibility) SetStreamUsage(streamUsage *bool) {
 func (m *ModelCompatibility) SetCacheFormat(cacheFormat *ModelCacheFormat) {
 	m.CacheFormat = cacheFormat
 	m.require(modelCompatibilityFieldCacheFormat)
+}
+
+// SetRequireSignature sets the RequireSignature field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelCompatibility) SetRequireSignature(requireSignature *bool) {
+	m.RequireSignature = requireSignature
+	m.require(modelCompatibilityFieldRequireSignature)
 }
 
 // SetSupportsThinkingBlockBinding sets the SupportsThinkingBlockBinding field and marks it as non-optional;
@@ -6486,7 +6502,8 @@ var (
 	providerCompatibilityFieldSupportsPromptCacheKey    = big.NewInt(1 << 5)
 	providerCompatibilityFieldStreamUsage               = big.NewInt(1 << 6)
 	providerCompatibilityFieldCacheFormat               = big.NewInt(1 << 7)
-	providerCompatibilityFieldMediaInput                = big.NewInt(1 << 8)
+	providerCompatibilityFieldRequireSignature          = big.NewInt(1 << 8)
+	providerCompatibilityFieldMediaInput                = big.NewInt(1 << 9)
 )
 
 type ProviderCompatibility struct {
@@ -6498,6 +6515,7 @@ type ProviderCompatibility struct {
 	SupportsPromptCacheKey    *bool                `json:"supportsPromptCacheKey,omitempty" url:"supportsPromptCacheKey,omitempty"`
 	StreamUsage               *bool                `json:"streamUsage,omitempty" url:"streamUsage,omitempty"`
 	CacheFormat               *ModelCacheFormat    `json:"cacheFormat,omitempty" url:"cacheFormat,omitempty"`
+	RequireSignature          *bool                `json:"requireSignature,omitempty" url:"requireSignature,omitempty"`
 	MediaInput                *ModelMediaInput     `json:"mediaInput,omitempty" url:"mediaInput,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -6561,6 +6579,13 @@ func (p *ProviderCompatibility) GetCacheFormat() *ModelCacheFormat {
 		return nil
 	}
 	return p.CacheFormat
+}
+
+func (p *ProviderCompatibility) GetRequireSignature() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.RequireSignature
 }
 
 func (p *ProviderCompatibility) GetMediaInput() *ModelMediaInput {
@@ -6638,6 +6663,13 @@ func (p *ProviderCompatibility) SetStreamUsage(streamUsage *bool) {
 func (p *ProviderCompatibility) SetCacheFormat(cacheFormat *ModelCacheFormat) {
 	p.CacheFormat = cacheFormat
 	p.require(providerCompatibilityFieldCacheFormat)
+}
+
+// SetRequireSignature sets the RequireSignature field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProviderCompatibility) SetRequireSignature(requireSignature *bool) {
+	p.RequireSignature = requireSignature
+	p.require(providerCompatibilityFieldRequireSignature)
 }
 
 // SetMediaInput sets the MediaInput field and marks it as non-optional;
@@ -25558,6 +25590,418 @@ func (s *SessionToolCalledDurable) MarshalJSON() ([]byte, error) {
 }
 
 func (s *SessionToolCalledDurable) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionToolDurableFieldID       = big.NewInt(1 << 0)
+	sessionToolDurableFieldCreated  = big.NewInt(1 << 1)
+	sessionToolDurableFieldMetadata = big.NewInt(1 << 2)
+	sessionToolDurableFieldDurable  = big.NewInt(1 << 3)
+	sessionToolDurableFieldLocation = big.NewInt(1 << 4)
+	sessionToolDurableFieldData     = big.NewInt(1 << 5)
+)
+
+type SessionToolDurable struct {
+	ID       EventID                    `json:"id" url:"id"`
+	Created  float64                    `json:"created" url:"created"`
+	Metadata map[string]any             `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Durable  *SessionToolDurableDurable `json:"durable" url:"durable"`
+	Location *LocationRef               `json:"location,omitempty" url:"location,omitempty"`
+	Data     *SessionToolDurableData    `json:"data" url:"data"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionToolDurable) GetID() EventID {
+	if s == nil {
+		return ""
+	}
+	return s.ID
+}
+
+func (s *SessionToolDurable) GetCreated() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Created
+}
+
+func (s *SessionToolDurable) GetMetadata() map[string]any {
+	if s == nil {
+		return nil
+	}
+	return s.Metadata
+}
+
+func (s *SessionToolDurable) GetDurable() *SessionToolDurableDurable {
+	if s == nil {
+		return nil
+	}
+	return s.Durable
+}
+
+func (s *SessionToolDurable) GetLocation() *LocationRef {
+	if s == nil {
+		return nil
+	}
+	return s.Location
+}
+
+func (s *SessionToolDurable) GetData() *SessionToolDurableData {
+	if s == nil {
+		return nil
+	}
+	return s.Data
+}
+
+func (s *SessionToolDurable) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionToolDurable) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurable) SetID(id EventID) {
+	s.ID = id
+	s.require(sessionToolDurableFieldID)
+}
+
+// SetCreated sets the Created field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurable) SetCreated(created float64) {
+	s.Created = created
+	s.require(sessionToolDurableFieldCreated)
+}
+
+// SetMetadata sets the Metadata field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurable) SetMetadata(metadata map[string]any) {
+	s.Metadata = metadata
+	s.require(sessionToolDurableFieldMetadata)
+}
+
+// SetDurable sets the Durable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurable) SetDurable(durable *SessionToolDurableDurable) {
+	s.Durable = durable
+	s.require(sessionToolDurableFieldDurable)
+}
+
+// SetLocation sets the Location field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurable) SetLocation(location *LocationRef) {
+	s.Location = location
+	s.require(sessionToolDurableFieldLocation)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurable) SetData(data *SessionToolDurableData) {
+	s.Data = data
+	s.require(sessionToolDurableFieldData)
+}
+
+func (s *SessionToolDurable) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionToolDurable
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionToolDurable(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionToolDurable) MarshalJSON() ([]byte, error) {
+	type embed SessionToolDurable
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionToolDurable) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionToolDurableDataFieldSessionID          = big.NewInt(1 << 0)
+	sessionToolDurableDataFieldAssistantMessageID = big.NewInt(1 << 1)
+	sessionToolDurableDataFieldID                 = big.NewInt(1 << 2)
+	sessionToolDurableDataFieldData               = big.NewInt(1 << 3)
+)
+
+type SessionToolDurableData struct {
+	SessionID          SessionID        `json:"sessionID" url:"sessionID"`
+	AssistantMessageID SessionMessageID `json:"assistantMessageID" url:"assistantMessageID"`
+	ID                 string           `json:"id" url:"id"`
+	Data               any              `json:"data" url:"data"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionToolDurableData) GetSessionID() SessionID {
+	if s == nil {
+		return ""
+	}
+	return s.SessionID
+}
+
+func (s *SessionToolDurableData) GetAssistantMessageID() SessionMessageID {
+	if s == nil {
+		return ""
+	}
+	return s.AssistantMessageID
+}
+
+func (s *SessionToolDurableData) GetID() string {
+	if s == nil {
+		return ""
+	}
+	return s.ID
+}
+
+func (s *SessionToolDurableData) GetData() any {
+	if s == nil {
+		return nil
+	}
+	return s.Data
+}
+
+func (s *SessionToolDurableData) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionToolDurableData) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetSessionID sets the SessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurableData) SetSessionID(sessionID SessionID) {
+	s.SessionID = sessionID
+	s.require(sessionToolDurableDataFieldSessionID)
+}
+
+// SetAssistantMessageID sets the AssistantMessageID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurableData) SetAssistantMessageID(assistantMessageID SessionMessageID) {
+	s.AssistantMessageID = assistantMessageID
+	s.require(sessionToolDurableDataFieldAssistantMessageID)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurableData) SetID(id string) {
+	s.ID = id
+	s.require(sessionToolDurableDataFieldID)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurableData) SetData(data any) {
+	s.Data = data
+	s.require(sessionToolDurableDataFieldData)
+}
+
+func (s *SessionToolDurableData) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionToolDurableData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionToolDurableData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionToolDurableData) MarshalJSON() ([]byte, error) {
+	type embed SessionToolDurableData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionToolDurableData) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionToolDurableDurableFieldAggregateID = big.NewInt(1 << 0)
+	sessionToolDurableDurableFieldSeq         = big.NewInt(1 << 1)
+	sessionToolDurableDurableFieldVersion     = big.NewInt(1 << 2)
+)
+
+type SessionToolDurableDurable struct {
+	AggregateID string                          `json:"aggregateID" url:"aggregateID"`
+	Seq         EventSeq                        `json:"seq" url:"seq"`
+	Version     EventVersionEncodedC77C5Abcb68D `json:"version" url:"version"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionToolDurableDurable) GetAggregateID() string {
+	if s == nil {
+		return ""
+	}
+	return s.AggregateID
+}
+
+func (s *SessionToolDurableDurable) GetSeq() EventSeq {
+	if s == nil {
+		return 0
+	}
+	return s.Seq
+}
+
+func (s *SessionToolDurableDurable) GetVersion() EventVersionEncodedC77C5Abcb68D {
+	if s == nil {
+		return 0
+	}
+	return s.Version
+}
+
+func (s *SessionToolDurableDurable) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionToolDurableDurable) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetAggregateID sets the AggregateID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurableDurable) SetAggregateID(aggregateID string) {
+	s.AggregateID = aggregateID
+	s.require(sessionToolDurableDurableFieldAggregateID)
+}
+
+// SetSeq sets the Seq field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurableDurable) SetSeq(seq EventSeq) {
+	s.Seq = seq
+	s.require(sessionToolDurableDurableFieldSeq)
+}
+
+// SetVersion sets the Version field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionToolDurableDurable) SetVersion(version EventVersionEncodedC77C5Abcb68D) {
+	s.Version = version
+	s.require(sessionToolDurableDurableFieldVersion)
+}
+
+func (s *SessionToolDurableDurable) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionToolDurableDurable
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionToolDurableDurable(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionToolDurableDurable) MarshalJSON() ([]byte, error) {
+	type embed SessionToolDurableDurable
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionToolDurableDurable) String() string {
 	if s == nil {
 		return "<nil>"
 	}
