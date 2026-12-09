@@ -2363,8 +2363,8 @@ var (
 	configInfoEncodedExperimentalFieldMediaBlob            = big.NewInt(1 << 4)
 	configInfoEncodedExperimentalFieldArtifacts            = big.NewInt(1 << 5)
 	configInfoEncodedExperimentalFieldConsoleWatches       = big.NewInt(1 << 6)
-	configInfoEncodedExperimentalFieldModelSpeeds          = big.NewInt(1 << 7)
-	configInfoEncodedExperimentalFieldFullCodemode         = big.NewInt(1 << 8)
+	configInfoEncodedExperimentalFieldFullCodemode         = big.NewInt(1 << 7)
+	configInfoEncodedExperimentalFieldCodemodeRepl         = big.NewInt(1 << 8)
 	configInfoEncodedExperimentalFieldCodemodeAgents       = big.NewInt(1 << 9)
 	configInfoEncodedExperimentalFieldMachines             = big.NewInt(1 << 10)
 	configInfoEncodedExperimentalFieldHomeMemory           = big.NewInt(1 << 11)
@@ -2375,12 +2375,14 @@ var (
 	configInfoEncodedExperimentalFieldSqliteFts            = big.NewInt(1 << 16)
 	configInfoEncodedExperimentalFieldGoogleAiPlan         = big.NewInt(1 << 17)
 	configInfoEncodedExperimentalFieldBrowserStreamTunnel  = big.NewInt(1 << 18)
-	configInfoEncodedExperimentalFieldVideoGenerate        = big.NewInt(1 << 19)
-	configInfoEncodedExperimentalFieldPartRows             = big.NewInt(1 << 20)
-	configInfoEncodedExperimentalFieldImageGenerate        = big.NewInt(1 << 21)
-	configInfoEncodedExperimentalFieldSubagentDepth        = big.NewInt(1 << 22)
-	configInfoEncodedExperimentalFieldLocationIdleTimeout  = big.NewInt(1 << 23)
-	configInfoEncodedExperimentalFieldPolicies             = big.NewInt(1 << 24)
+	configInfoEncodedExperimentalFieldRichMedia            = big.NewInt(1 << 19)
+	configInfoEncodedExperimentalFieldVideoGenerate        = big.NewInt(1 << 20)
+	configInfoEncodedExperimentalFieldPartRows             = big.NewInt(1 << 21)
+	configInfoEncodedExperimentalFieldImageGenerate        = big.NewInt(1 << 22)
+	configInfoEncodedExperimentalFieldSubagentDepth        = big.NewInt(1 << 23)
+	configInfoEncodedExperimentalFieldLocationIdleTimeout  = big.NewInt(1 << 24)
+	configInfoEncodedExperimentalFieldMachineRelays        = big.NewInt(1 << 25)
+	configInfoEncodedExperimentalFieldPolicies             = big.NewInt(1 << 26)
 )
 
 type ConfigInfoEncodedExperimental struct {
@@ -2391,8 +2393,8 @@ type ConfigInfoEncodedExperimental struct {
 	MediaBlob            *bool                                             `json:"media_blob,omitempty" url:"media_blob,omitempty"`
 	Artifacts            *bool                                             `json:"artifacts,omitempty" url:"artifacts,omitempty"`
 	ConsoleWatches       *bool                                             `json:"console_watches,omitempty" url:"console_watches,omitempty"`
-	ModelSpeeds          *bool                                             `json:"model_speeds,omitempty" url:"model_speeds,omitempty"`
 	FullCodemode         *bool                                             `json:"full_codemode,omitempty" url:"full_codemode,omitempty"`
+	CodemodeRepl         *bool                                             `json:"codemode_repl,omitempty" url:"codemode_repl,omitempty"`
 	CodemodeAgents       *bool                                             `json:"codemode_agents,omitempty" url:"codemode_agents,omitempty"`
 	Machines             *bool                                             `json:"machines,omitempty" url:"machines,omitempty"`
 	HomeMemory           *bool                                             `json:"home_memory,omitempty" url:"home_memory,omitempty"`
@@ -2403,11 +2405,13 @@ type ConfigInfoEncodedExperimental struct {
 	SqliteFts            *bool                                             `json:"sqlite_fts,omitempty" url:"sqlite_fts,omitempty"`
 	GoogleAiPlan         *bool                                             `json:"google_ai_plan,omitempty" url:"google_ai_plan,omitempty"`
 	BrowserStreamTunnel  *bool                                             `json:"browser_stream_tunnel,omitempty" url:"browser_stream_tunnel,omitempty"`
+	RichMedia            *bool                                             `json:"rich_media,omitempty" url:"rich_media,omitempty"`
 	VideoGenerate        *ConfigInfoEncodedExperimentalVideoGenerate       `json:"video_generate,omitempty" url:"video_generate,omitempty"`
 	PartRows             *bool                                             `json:"part_rows,omitempty" url:"part_rows,omitempty"`
 	ImageGenerate        *ConfigInfoEncodedExperimentalImageGenerate       `json:"image_generate,omitempty" url:"image_generate,omitempty"`
 	SubagentDepth        *int                                              `json:"subagent_depth,omitempty" url:"subagent_depth,omitempty"`
 	LocationIdleTimeout  *ConfigInfoEncodedExperimentalLocationIdleTimeout `json:"location_idle_timeout,omitempty" url:"location_idle_timeout,omitempty"`
+	MachineRelays        *ConfigInfoEncodedExperimentalMachineRelays       `json:"machine_relays,omitempty" url:"machine_relays,omitempty"`
 	Policies             []*ConfigInfoEncodedExperimentalPoliciesItem      `json:"policies,omitempty" url:"policies,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -2466,18 +2470,18 @@ func (c *ConfigInfoEncodedExperimental) GetConsoleWatches() *bool {
 	return c.ConsoleWatches
 }
 
-func (c *ConfigInfoEncodedExperimental) GetModelSpeeds() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.ModelSpeeds
-}
-
 func (c *ConfigInfoEncodedExperimental) GetFullCodemode() *bool {
 	if c == nil {
 		return nil
 	}
 	return c.FullCodemode
+}
+
+func (c *ConfigInfoEncodedExperimental) GetCodemodeRepl() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.CodemodeRepl
 }
 
 func (c *ConfigInfoEncodedExperimental) GetCodemodeAgents() *bool {
@@ -2550,6 +2554,13 @@ func (c *ConfigInfoEncodedExperimental) GetBrowserStreamTunnel() *bool {
 	return c.BrowserStreamTunnel
 }
 
+func (c *ConfigInfoEncodedExperimental) GetRichMedia() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.RichMedia
+}
+
 func (c *ConfigInfoEncodedExperimental) GetVideoGenerate() *ConfigInfoEncodedExperimentalVideoGenerate {
 	if c == nil {
 		return nil
@@ -2583,6 +2594,13 @@ func (c *ConfigInfoEncodedExperimental) GetLocationIdleTimeout() *ConfigInfoEnco
 		return nil
 	}
 	return c.LocationIdleTimeout
+}
+
+func (c *ConfigInfoEncodedExperimental) GetMachineRelays() *ConfigInfoEncodedExperimentalMachineRelays {
+	if c == nil {
+		return nil
+	}
+	return c.MachineRelays
 }
 
 func (c *ConfigInfoEncodedExperimental) GetPolicies() []*ConfigInfoEncodedExperimentalPoliciesItem {
@@ -2655,18 +2673,18 @@ func (c *ConfigInfoEncodedExperimental) SetConsoleWatches(consoleWatches *bool) 
 	c.require(configInfoEncodedExperimentalFieldConsoleWatches)
 }
 
-// SetModelSpeeds sets the ModelSpeeds field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetModelSpeeds(modelSpeeds *bool) {
-	c.ModelSpeeds = modelSpeeds
-	c.require(configInfoEncodedExperimentalFieldModelSpeeds)
-}
-
 // SetFullCodemode sets the FullCodemode field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigInfoEncodedExperimental) SetFullCodemode(fullCodemode *bool) {
 	c.FullCodemode = fullCodemode
 	c.require(configInfoEncodedExperimentalFieldFullCodemode)
+}
+
+// SetCodemodeRepl sets the CodemodeRepl field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetCodemodeRepl(codemodeRepl *bool) {
+	c.CodemodeRepl = codemodeRepl
+	c.require(configInfoEncodedExperimentalFieldCodemodeRepl)
 }
 
 // SetCodemodeAgents sets the CodemodeAgents field and marks it as non-optional;
@@ -2739,6 +2757,13 @@ func (c *ConfigInfoEncodedExperimental) SetBrowserStreamTunnel(browserStreamTunn
 	c.require(configInfoEncodedExperimentalFieldBrowserStreamTunnel)
 }
 
+// SetRichMedia sets the RichMedia field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetRichMedia(richMedia *bool) {
+	c.RichMedia = richMedia
+	c.require(configInfoEncodedExperimentalFieldRichMedia)
+}
+
 // SetVideoGenerate sets the VideoGenerate field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigInfoEncodedExperimental) SetVideoGenerate(videoGenerate *ConfigInfoEncodedExperimentalVideoGenerate) {
@@ -2772,6 +2797,13 @@ func (c *ConfigInfoEncodedExperimental) SetSubagentDepth(subagentDepth *int) {
 func (c *ConfigInfoEncodedExperimental) SetLocationIdleTimeout(locationIdleTimeout *ConfigInfoEncodedExperimentalLocationIdleTimeout) {
 	c.LocationIdleTimeout = locationIdleTimeout
 	c.require(configInfoEncodedExperimentalFieldLocationIdleTimeout)
+}
+
+// SetMachineRelays sets the MachineRelays field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetMachineRelays(machineRelays *ConfigInfoEncodedExperimentalMachineRelays) {
+	c.MachineRelays = machineRelays
+	c.require(configInfoEncodedExperimentalFieldMachineRelays)
 }
 
 // SetPolicies sets the Policies field and marks it as non-optional;
@@ -3209,6 +3241,68 @@ func (c *ConfigInfoEncodedExperimentalLocationIdleTimeout) Accept(visitor Config
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
+type ConfigInfoEncodedExperimentalMachineRelays struct {
+	StringList []string
+	Boolean    bool
+
+	typ string
+}
+
+func (c *ConfigInfoEncodedExperimentalMachineRelays) GetStringList() []string {
+	if c == nil {
+		return nil
+	}
+	return c.StringList
+}
+
+func (c *ConfigInfoEncodedExperimentalMachineRelays) GetBoolean() bool {
+	if c == nil {
+		return false
+	}
+	return c.Boolean
+}
+
+func (c *ConfigInfoEncodedExperimentalMachineRelays) UnmarshalJSON(data []byte) error {
+	var valueStringList []string
+	if err := json.Unmarshal(data, &valueStringList); err == nil {
+		c.typ = "StringList"
+		c.StringList = valueStringList
+		return nil
+	}
+	var valueBoolean bool
+	if err := json.Unmarshal(data, &valueBoolean); err == nil {
+		c.typ = "Boolean"
+		c.Boolean = valueBoolean
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
+}
+
+func (c ConfigInfoEncodedExperimentalMachineRelays) MarshalJSON() ([]byte, error) {
+	if c.typ == "StringList" || c.StringList != nil {
+		return json.Marshal(c.StringList)
+	}
+	if c.typ == "Boolean" || c.Boolean != false {
+		return json.Marshal(c.Boolean)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type ConfigInfoEncodedExperimentalMachineRelaysVisitor interface {
+	VisitStringList([]string) error
+	VisitBoolean(bool) error
+}
+
+func (c *ConfigInfoEncodedExperimentalMachineRelays) Accept(visitor ConfigInfoEncodedExperimentalMachineRelaysVisitor) error {
+	if c.typ == "StringList" || c.StringList != nil {
+		return visitor.VisitStringList(c.StringList)
+	}
+	if c.typ == "Boolean" || c.Boolean != false {
+		return visitor.VisitBoolean(c.Boolean)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
 var (
 	configInfoEncodedExperimentalPoliciesItemFieldAction   = big.NewInt(1 << 0)
 	configInfoEncodedExperimentalPoliciesItemFieldResource = big.NewInt(1 << 1)
@@ -3332,6 +3426,7 @@ const (
 	ConfigInfoEncodedExperimentalPoliciesItemActionToolUse                    ConfigInfoEncodedExperimentalPoliciesItemAction = "tool.use"
 	ConfigInfoEncodedExperimentalPoliciesItemActionExperimentalToolAuto       ConfigInfoEncodedExperimentalPoliciesItemAction = "experimental.tool.auto"
 	ConfigInfoEncodedExperimentalPoliciesItemActionExperimentalPermissionSave ConfigInfoEncodedExperimentalPoliciesItemAction = "experimental.permission.save"
+	ConfigInfoEncodedExperimentalPoliciesItemActionExperimentalServerPair     ConfigInfoEncodedExperimentalPoliciesItemAction = "experimental.server.pair"
 	ConfigInfoEncodedExperimentalPoliciesItemActionIntegrationConnect         ConfigInfoEncodedExperimentalPoliciesItemAction = "integration.connect"
 	ConfigInfoEncodedExperimentalPoliciesItemActionIntegrationUse             ConfigInfoEncodedExperimentalPoliciesItemAction = "integration.use"
 	ConfigInfoEncodedExperimentalPoliciesItemActionMcpUse                     ConfigInfoEncodedExperimentalPoliciesItemAction = "mcp.use"
@@ -3350,6 +3445,8 @@ func NewConfigInfoEncodedExperimentalPoliciesItemActionFromString(s string) (Con
 		return ConfigInfoEncodedExperimentalPoliciesItemActionExperimentalToolAuto, nil
 	case "experimental.permission.save":
 		return ConfigInfoEncodedExperimentalPoliciesItemActionExperimentalPermissionSave, nil
+	case "experimental.server.pair":
+		return ConfigInfoEncodedExperimentalPoliciesItemActionExperimentalServerPair, nil
 	case "integration.connect":
 		return ConfigInfoEncodedExperimentalPoliciesItemActionIntegrationConnect, nil
 	case "integration.use":
@@ -4901,6 +4998,7 @@ const (
 	ConfigInfoEncodedPoliciesItemActionToolUse                    ConfigInfoEncodedPoliciesItemAction = "tool.use"
 	ConfigInfoEncodedPoliciesItemActionExperimentalToolAuto       ConfigInfoEncodedPoliciesItemAction = "experimental.tool.auto"
 	ConfigInfoEncodedPoliciesItemActionExperimentalPermissionSave ConfigInfoEncodedPoliciesItemAction = "experimental.permission.save"
+	ConfigInfoEncodedPoliciesItemActionExperimentalServerPair     ConfigInfoEncodedPoliciesItemAction = "experimental.server.pair"
 	ConfigInfoEncodedPoliciesItemActionIntegrationConnect         ConfigInfoEncodedPoliciesItemAction = "integration.connect"
 	ConfigInfoEncodedPoliciesItemActionIntegrationUse             ConfigInfoEncodedPoliciesItemAction = "integration.use"
 	ConfigInfoEncodedPoliciesItemActionMcpUse                     ConfigInfoEncodedPoliciesItemAction = "mcp.use"
@@ -4919,6 +5017,8 @@ func NewConfigInfoEncodedPoliciesItemActionFromString(s string) (ConfigInfoEncod
 		return ConfigInfoEncodedPoliciesItemActionExperimentalToolAuto, nil
 	case "experimental.permission.save":
 		return ConfigInfoEncodedPoliciesItemActionExperimentalPermissionSave, nil
+	case "experimental.server.pair":
+		return ConfigInfoEncodedPoliciesItemActionExperimentalServerPair, nil
 	case "integration.connect":
 		return ConfigInfoEncodedPoliciesItemActionIntegrationConnect, nil
 	case "integration.use":

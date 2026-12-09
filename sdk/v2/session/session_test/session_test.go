@@ -676,6 +676,56 @@ func TestSessionRevertCommitWithWireMock(
 	VerifyRequestCount(t, "TestSessionRevertCommitWithWireMock", "POST", "/api/session/sessionID/revert/commit", nil, 1)
 }
 
+func TestSessionExperimentalSessionContextUsageWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &v2.ExperimentalSessionContextUsageRequest{
+		SessionID: "sessionID",
+	}
+	_, invocationErr := client.Session.ExperimentalSessionContextUsage(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSessionExperimentalSessionContextUsageWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSessionExperimentalSessionContextUsageWithWireMock", "GET", "/api/experimental/session/sessionID/context/usage", nil, 1)
+}
+
+func TestSessionExperimentalSessionContextRawWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &v2.ExperimentalSessionContextRawRequest{
+		SessionID: "sessionID",
+	}
+	_, invocationErr := client.Session.ExperimentalSessionContextRaw(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSessionExperimentalSessionContextRawWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSessionExperimentalSessionContextRawWithWireMock", "GET", "/api/experimental/session/sessionID/context/raw", nil, 1)
+}
+
 func TestSessionContextWithWireMock(
 	t *testing.T,
 ) {

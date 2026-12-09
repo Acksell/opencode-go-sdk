@@ -830,6 +830,68 @@
       }
     },
     {
+      "id": "f537549e-e3fb-436c-bec6-821db47e77f2",
+      "name": "Get session context usage - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/context/usage",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"sessionID\": \"sessionID\",\n    \"throughSeq\": 1,\n    \"compacted\": true,\n    \"compactionCount\": 1,\n    \"estimatedTotal\": 1,\n    \"window\": {\n      \"measured\": 1,\n      \"limit\": 1,\n      \"compactionTrigger\": 1,\n      \"reserve\": 1,\n      \"lastOutput\": 1,\n      \"lastReasoning\": 1,\n      \"model\": {\n        \"id\": \"id\",\n        \"providerID\": \"providerID\"\n      }\n    },\n    \"cache\": {\n      \"last\": {\n        \"input\": 1,\n        \"cacheRead\": 1,\n        \"cacheWrite\": 1\n      },\n      \"session\": {\n        \"input\": 1,\n        \"cacheRead\": 1,\n        \"cacheWrite\": 1\n      },\n      \"misses\": 1\n    },\n    \"media\": {\n      \"count\": 1,\n      \"bytes\": 1,\n      \"dims\": [\n        {\n          \"width\": 1,\n          \"height\": 1,\n          \"mime\": \"mime\"\n        }\n      ]\n    },\n    \"prompt\": {\n      \"source\": \"live\",\n      \"system\": [\n        {\n          \"label\": \"label\",\n          \"source\": \"source\",\n          \"chars\": 1,\n          \"tokens\": 1\n        }\n      ],\n      \"tools\": [\n        {\n          \"label\": \"label\",\n          \"source\": \"source\",\n          \"chars\": 1,\n          \"tokens\": 1\n        }\n      ]\n    },\n    \"buckets\": [\n      {\n        \"id\": \"codemode\",\n        \"tokens\": 1,\n        \"count\": 1,\n        \"items\": [\n          {\n            \"id\": \"id\",\n            \"label\": \"label\",\n            \"tokens\": 1,\n            \"chars\": 1\n          }\n        ]\n      }\n    ],\n    \"steps\": [\n      {\n        \"seq\": 1,\n        \"messageID\": \"messageID\",\n        \"prompt\": 1,\n        \"input\": 1,\n        \"output\": 1,\n        \"reasoning\": 1,\n        \"cacheRead\": 1,\n        \"cacheWrite\": 1,\n        \"delta\": 1,\n        \"label\": \"label\"\n      }\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f537549e-e3fb-436c-bec6-821db47e77f2",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "77ad04de-9ee8-4ad1-8d5e-7e0132137bc7",
+      "name": "Get ordered raw session context index - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/context/raw",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"sessionID\": \"sessionID\",\n    \"throughSeq\": 1,\n    \"source\": \"live\",\n    \"model\": {\n      \"id\": \"id\",\n      \"providerID\": \"providerID\",\n      \"variant\": \"variant\"\n    },\n    \"measuredPrompt\": 1,\n    \"parts\": [\n      {\n        \"index\": 1,\n        \"slot\": \"system\",\n        \"wire\": \"wire\",\n        \"role\": \"system\",\n        \"category\": \"codemode\",\n        \"title\": \"title\",\n        \"chars\": 1,\n        \"tokens\": 1,\n        \"offsetTokens\": 1\n      }\n    ]\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "77ad04de-9ee8-4ad1-8d5e-7e0132137bc7",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "ea19eac6-db6f-4031-9bd4-2e77163d8d3f",
       "name": "Get session context - default",
       "request": {
@@ -1540,7 +1602,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"modelID\": \"modelID\",\n    \"providerID\": \"providerID\",\n    \"canonical\": \"canonical\",\n    \"type\": \"chat\",\n    \"family\": \"family\",\n    \"name\": \"name\",\n    \"compatibility\": {\n      \"reasoningField\": \"reasoning\",\n      \"requireReasoning\": true,\n      \"maxTokensField\": \"max_completion_tokens\",\n      \"requireFinishReason\": true,\n      \"requireAssistantAfterTool\": true,\n      \"supportsPromptCacheKey\": true,\n      \"streamUsage\": true,\n      \"cacheFormat\": \"anthropic\",\n      \"requireSignature\": true,\n      \"supportsThinkingBlockBinding\": true,\n      \"supportsEffortUpdates\": true,\n      \"supportsSystemUpdates\": true,\n      \"mediaInput\": \"assets\"\n    },\n    \"package\": \"package\",\n    \"settings\": {\n      \"compaction\": {\n        \"type\": \"summary\"\n      },\n      \"encoding\": \"zstd\"\n    },\n    \"headers\": {\n      \"key\": \"value\"\n    },\n    \"body\": {\n      \"key\": \"value\"\n    },\n    \"capabilities\": {\n      \"tools\": true,\n      \"freeform\": [\n        \"text\"\n      ],\n      \"input\": [\n        \"input\"\n      ],\n      \"output\": [\n        \"output\"\n      ],\n      \"temperature\": true\n    },\n    \"variants\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"experimental\": {\n      \"speed\": {\n        \"base\": \"base\",\n        \"id\": \"id\",\n        \"faster\": true\n      }\n    },\n    \"time\": {\n      \"released\": 1.1\n    },\n    \"cost\": [\n      {\n        \"input\": 1.1,\n        \"output\": 1.1,\n        \"cache\": {\n          \"read\": 1.1,\n          \"write\": 1.1\n        }\n      }\n    ],\n    \"status\": \"alpha\",\n    \"enabled\": true,\n    \"limit\": {\n      \"context\": 1,\n      \"input\": 1,\n      \"output\": 1\n    }\n  }\n}",
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"modelID\": \"modelID\",\n    \"providerID\": \"providerID\",\n    \"canonical\": \"canonical\",\n    \"type\": \"chat\",\n    \"family\": \"family\",\n    \"name\": \"name\",\n    \"compatibility\": {\n      \"reasoningField\": \"reasoning\",\n      \"requireReasoning\": true,\n      \"maxTokensField\": \"max_completion_tokens\",\n      \"requireFinishReason\": true,\n      \"requireAssistantAfterTool\": true,\n      \"supportsPromptCacheKey\": true,\n      \"streamUsage\": true,\n      \"cacheFormat\": \"anthropic\",\n      \"requireSignature\": true,\n      \"supportsThinkingBlockBinding\": true,\n      \"supportsEffortUpdates\": true,\n      \"supportsSystemUpdates\": true,\n      \"mediaInput\": \"assets\"\n    },\n    \"package\": \"package\",\n    \"settings\": {\n      \"compaction\": {\n        \"type\": \"summary\"\n      },\n      \"encoding\": \"zstd\"\n    },\n    \"headers\": {\n      \"key\": \"value\"\n    },\n    \"body\": {\n      \"key\": \"value\"\n    },\n    \"capabilities\": {\n      \"tools\": true,\n      \"freeform\": [\n        \"text\"\n      ],\n      \"input\": [\n        \"input\"\n      ],\n      \"output\": [\n        \"output\"\n      ],\n      \"temperature\": true\n    },\n    \"variants\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"time\": {\n      \"released\": 1.1\n    },\n    \"cost\": [\n      {\n        \"input\": 1.1,\n        \"output\": 1.1,\n        \"cache\": {\n          \"read\": 1.1,\n          \"write\": 1.1\n        }\n      }\n    ],\n    \"status\": \"alpha\",\n    \"enabled\": true,\n    \"limit\": {\n      \"context\": 1,\n      \"input\": 1,\n      \"output\": 1\n    }\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3290,6 +3352,6 @@
     }
   ],
   "meta": {
-    "total": 110
+    "total": 112
   }
 }

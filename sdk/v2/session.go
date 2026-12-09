@@ -450,6 +450,86 @@ func (s *SessionEnvironmentRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	experimentalSessionContextRawRequestFieldSessionID     = big.NewInt(1 << 0)
+	experimentalSessionContextRawRequestFieldIncludePrompt = big.NewInt(1 << 1)
+)
+
+type ExperimentalSessionContextRawRequest struct {
+	SessionID SessionID `json:"-" url:"-"`
+	// When true, embed verbatim text on system and tools parts only (message bodies stay lazy). Defaults to false.
+	IncludePrompt *ExperimentalSessionContextRawRequestIncludePrompt `json:"-" url:"includePrompt,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (e *ExperimentalSessionContextRawRequest) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetSessionID sets the SessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionContextRawRequest) SetSessionID(sessionID SessionID) {
+	e.SessionID = sessionID
+	e.require(experimentalSessionContextRawRequestFieldSessionID)
+}
+
+// SetIncludePrompt sets the IncludePrompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionContextRawRequest) SetIncludePrompt(includePrompt *ExperimentalSessionContextRawRequestIncludePrompt) {
+	e.IncludePrompt = includePrompt
+	e.require(experimentalSessionContextRawRequestFieldIncludePrompt)
+}
+
+var (
+	experimentalSessionContextUsageRequestFieldSessionID   = big.NewInt(1 << 0)
+	experimentalSessionContextUsageRequestFieldTopItems    = big.NewInt(1 << 1)
+	experimentalSessionContextUsageRequestFieldIncludeText = big.NewInt(1 << 2)
+)
+
+type ExperimentalSessionContextUsageRequest struct {
+	SessionID SessionID `json:"-" url:"-"`
+	// Maximum number of top items returned per bucket (1-50). Defaults to 12.
+	TopItems *string `json:"-" url:"topItems,omitempty"`
+	// When true, include verbatim text/JSON bodies on prompt.system[] and prompt.tools[] entries. Defaults to false.
+	IncludeText *ExperimentalSessionContextUsageRequestIncludeText `json:"-" url:"includeText,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (e *ExperimentalSessionContextUsageRequest) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetSessionID sets the SessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionContextUsageRequest) SetSessionID(sessionID SessionID) {
+	e.SessionID = sessionID
+	e.require(experimentalSessionContextUsageRequestFieldSessionID)
+}
+
+// SetTopItems sets the TopItems field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionContextUsageRequest) SetTopItems(topItems *string) {
+	e.TopItems = topItems
+	e.require(experimentalSessionContextUsageRequestFieldTopItems)
+}
+
+// SetIncludeText sets the IncludeText field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionContextUsageRequest) SetIncludeText(includeText *ExperimentalSessionContextUsageRequestIncludeText) {
+	e.IncludeText = includeText
+	e.require(experimentalSessionContextUsageRequestFieldIncludeText)
+}
+
+var (
 	experimentalSessionExportRequestFieldSessionID = big.NewInt(1 << 0)
 	experimentalSessionExportRequestFieldSanitize  = big.NewInt(1 << 1)
 )
@@ -3204,6 +3284,2523 @@ func (p *PromptInputSkillAttachment) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	sessionContextUsageBucketFieldID     = big.NewInt(1 << 0)
+	sessionContextUsageBucketFieldTokens = big.NewInt(1 << 1)
+	sessionContextUsageBucketFieldCount  = big.NewInt(1 << 2)
+	sessionContextUsageBucketFieldItems  = big.NewInt(1 << 3)
+	sessionContextUsageBucketFieldInTok  = big.NewInt(1 << 4)
+	sessionContextUsageBucketFieldOutTok = big.NewInt(1 << 5)
+)
+
+type SessionContextUsageBucket struct {
+	ID     SessionContextUsageBucketID      `json:"id" url:"id"`
+	Tokens int                              `json:"tokens" url:"tokens"`
+	Count  int                              `json:"count" url:"count"`
+	Items  []*SessionContextUsageBucketItem `json:"items" url:"items"`
+	InTok  *int                             `json:"inTok,omitempty" url:"inTok,omitempty"`
+	OutTok *int                             `json:"outTok,omitempty" url:"outTok,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsageBucket) GetID() SessionContextUsageBucketID {
+	if s == nil {
+		return ""
+	}
+	return s.ID
+}
+
+func (s *SessionContextUsageBucket) GetTokens() int {
+	if s == nil {
+		return 0
+	}
+	return s.Tokens
+}
+
+func (s *SessionContextUsageBucket) GetCount() int {
+	if s == nil {
+		return 0
+	}
+	return s.Count
+}
+
+func (s *SessionContextUsageBucket) GetItems() []*SessionContextUsageBucketItem {
+	if s == nil {
+		return nil
+	}
+	return s.Items
+}
+
+func (s *SessionContextUsageBucket) GetInTok() *int {
+	if s == nil {
+		return nil
+	}
+	return s.InTok
+}
+
+func (s *SessionContextUsageBucket) GetOutTok() *int {
+	if s == nil {
+		return nil
+	}
+	return s.OutTok
+}
+
+func (s *SessionContextUsageBucket) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsageBucket) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucket) SetID(id SessionContextUsageBucketID) {
+	s.ID = id
+	s.require(sessionContextUsageBucketFieldID)
+}
+
+// SetTokens sets the Tokens field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucket) SetTokens(tokens int) {
+	s.Tokens = tokens
+	s.require(sessionContextUsageBucketFieldTokens)
+}
+
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucket) SetCount(count int) {
+	s.Count = count
+	s.require(sessionContextUsageBucketFieldCount)
+}
+
+// SetItems sets the Items field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucket) SetItems(items []*SessionContextUsageBucketItem) {
+	s.Items = items
+	s.require(sessionContextUsageBucketFieldItems)
+}
+
+// SetInTok sets the InTok field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucket) SetInTok(inTok *int) {
+	s.InTok = inTok
+	s.require(sessionContextUsageBucketFieldInTok)
+}
+
+// SetOutTok sets the OutTok field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucket) SetOutTok(outTok *int) {
+	s.OutTok = outTok
+	s.require(sessionContextUsageBucketFieldOutTok)
+}
+
+func (s *SessionContextUsageBucket) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsageBucket
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsageBucket(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsageBucket) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsageBucket
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsageBucket) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SessionContextUsageBucketID string
+
+const (
+	SessionContextUsageBucketIDCodemode     SessionContextUsageBucketID = "codemode"
+	SessionContextUsageBucketIDFiles        SessionContextUsageBucketID = "files"
+	SessionContextUsageBucketIDShell        SessionContextUsageBucketID = "shell"
+	SessionContextUsageBucketIDAgents       SessionContextUsageBucketID = "agents"
+	SessionContextUsageBucketIDMedia        SessionContextUsageBucketID = "media"
+	SessionContextUsageBucketIDCompaction   SessionContextUsageBucketID = "compaction"
+	SessionContextUsageBucketIDNotices      SessionContextUsageBucketID = "notices"
+	SessionContextUsageBucketIDSkills       SessionContextUsageBucketID = "skills"
+	SessionContextUsageBucketIDAgentsGlobal SessionContextUsageBucketID = "agents_global"
+	SessionContextUsageBucketIDAgentsLocal  SessionContextUsageBucketID = "agents_local"
+	SessionContextUsageBucketIDMcp          SessionContextUsageBucketID = "mcp"
+	SessionContextUsageBucketIDCmCatalog    SessionContextUsageBucketID = "cm_catalog"
+	SessionContextUsageBucketIDBaseline     SessionContextUsageBucketID = "baseline"
+	SessionContextUsageBucketIDReasoning    SessionContextUsageBucketID = "reasoning"
+	SessionContextUsageBucketIDChat         SessionContextUsageBucketID = "chat"
+)
+
+func NewSessionContextUsageBucketIDFromString(s string) (SessionContextUsageBucketID, error) {
+	switch s {
+	case "codemode":
+		return SessionContextUsageBucketIDCodemode, nil
+	case "files":
+		return SessionContextUsageBucketIDFiles, nil
+	case "shell":
+		return SessionContextUsageBucketIDShell, nil
+	case "agents":
+		return SessionContextUsageBucketIDAgents, nil
+	case "media":
+		return SessionContextUsageBucketIDMedia, nil
+	case "compaction":
+		return SessionContextUsageBucketIDCompaction, nil
+	case "notices":
+		return SessionContextUsageBucketIDNotices, nil
+	case "skills":
+		return SessionContextUsageBucketIDSkills, nil
+	case "agents_global":
+		return SessionContextUsageBucketIDAgentsGlobal, nil
+	case "agents_local":
+		return SessionContextUsageBucketIDAgentsLocal, nil
+	case "mcp":
+		return SessionContextUsageBucketIDMcp, nil
+	case "cm_catalog":
+		return SessionContextUsageBucketIDCmCatalog, nil
+	case "baseline":
+		return SessionContextUsageBucketIDBaseline, nil
+	case "reasoning":
+		return SessionContextUsageBucketIDReasoning, nil
+	case "chat":
+		return SessionContextUsageBucketIDChat, nil
+	}
+	var t SessionContextUsageBucketID
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SessionContextUsageBucketID) Ptr() *SessionContextUsageBucketID {
+	return &s
+}
+
+var (
+	sessionContextUsageBucketItemFieldID     = big.NewInt(1 << 0)
+	sessionContextUsageBucketItemFieldLabel  = big.NewInt(1 << 1)
+	sessionContextUsageBucketItemFieldTokens = big.NewInt(1 << 2)
+	sessionContextUsageBucketItemFieldChars  = big.NewInt(1 << 3)
+	sessionContextUsageBucketItemFieldRef    = big.NewInt(1 << 4)
+	sessionContextUsageBucketItemFieldInTok  = big.NewInt(1 << 5)
+	sessionContextUsageBucketItemFieldOutTok = big.NewInt(1 << 6)
+)
+
+type SessionContextUsageBucketItem struct {
+	ID     string                      `json:"id" url:"id"`
+	Label  string                      `json:"label" url:"label"`
+	Tokens int                         `json:"tokens" url:"tokens"`
+	Chars  int                         `json:"chars" url:"chars"`
+	Ref    *SessionContextUsageItemRef `json:"ref,omitempty" url:"ref,omitempty"`
+	InTok  *int                        `json:"inTok,omitempty" url:"inTok,omitempty"`
+	OutTok *int                        `json:"outTok,omitempty" url:"outTok,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsageBucketItem) GetID() string {
+	if s == nil {
+		return ""
+	}
+	return s.ID
+}
+
+func (s *SessionContextUsageBucketItem) GetLabel() string {
+	if s == nil {
+		return ""
+	}
+	return s.Label
+}
+
+func (s *SessionContextUsageBucketItem) GetTokens() int {
+	if s == nil {
+		return 0
+	}
+	return s.Tokens
+}
+
+func (s *SessionContextUsageBucketItem) GetChars() int {
+	if s == nil {
+		return 0
+	}
+	return s.Chars
+}
+
+func (s *SessionContextUsageBucketItem) GetRef() *SessionContextUsageItemRef {
+	if s == nil {
+		return nil
+	}
+	return s.Ref
+}
+
+func (s *SessionContextUsageBucketItem) GetInTok() *int {
+	if s == nil {
+		return nil
+	}
+	return s.InTok
+}
+
+func (s *SessionContextUsageBucketItem) GetOutTok() *int {
+	if s == nil {
+		return nil
+	}
+	return s.OutTok
+}
+
+func (s *SessionContextUsageBucketItem) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsageBucketItem) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucketItem) SetID(id string) {
+	s.ID = id
+	s.require(sessionContextUsageBucketItemFieldID)
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucketItem) SetLabel(label string) {
+	s.Label = label
+	s.require(sessionContextUsageBucketItemFieldLabel)
+}
+
+// SetTokens sets the Tokens field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucketItem) SetTokens(tokens int) {
+	s.Tokens = tokens
+	s.require(sessionContextUsageBucketItemFieldTokens)
+}
+
+// SetChars sets the Chars field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucketItem) SetChars(chars int) {
+	s.Chars = chars
+	s.require(sessionContextUsageBucketItemFieldChars)
+}
+
+// SetRef sets the Ref field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucketItem) SetRef(ref *SessionContextUsageItemRef) {
+	s.Ref = ref
+	s.require(sessionContextUsageBucketItemFieldRef)
+}
+
+// SetInTok sets the InTok field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucketItem) SetInTok(inTok *int) {
+	s.InTok = inTok
+	s.require(sessionContextUsageBucketItemFieldInTok)
+}
+
+// SetOutTok sets the OutTok field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageBucketItem) SetOutTok(outTok *int) {
+	s.OutTok = outTok
+	s.require(sessionContextUsageBucketItemFieldOutTok)
+}
+
+func (s *SessionContextUsageBucketItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsageBucketItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsageBucketItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsageBucketItem) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsageBucketItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsageBucketItem) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionContextUsageCacheFieldLast    = big.NewInt(1 << 0)
+	sessionContextUsageCacheFieldSession = big.NewInt(1 << 1)
+	sessionContextUsageCacheFieldMisses  = big.NewInt(1 << 2)
+)
+
+type SessionContextUsageCache struct {
+	Last    *SessionContextUsageCacheTokens `json:"last" url:"last"`
+	Session *SessionContextUsageCacheTokens `json:"session" url:"session"`
+	Misses  int                             `json:"misses" url:"misses"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsageCache) GetLast() *SessionContextUsageCacheTokens {
+	if s == nil {
+		return nil
+	}
+	return s.Last
+}
+
+func (s *SessionContextUsageCache) GetSession() *SessionContextUsageCacheTokens {
+	if s == nil {
+		return nil
+	}
+	return s.Session
+}
+
+func (s *SessionContextUsageCache) GetMisses() int {
+	if s == nil {
+		return 0
+	}
+	return s.Misses
+}
+
+func (s *SessionContextUsageCache) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsageCache) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetLast sets the Last field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageCache) SetLast(last *SessionContextUsageCacheTokens) {
+	s.Last = last
+	s.require(sessionContextUsageCacheFieldLast)
+}
+
+// SetSession sets the Session field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageCache) SetSession(session *SessionContextUsageCacheTokens) {
+	s.Session = session
+	s.require(sessionContextUsageCacheFieldSession)
+}
+
+// SetMisses sets the Misses field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageCache) SetMisses(misses int) {
+	s.Misses = misses
+	s.require(sessionContextUsageCacheFieldMisses)
+}
+
+func (s *SessionContextUsageCache) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsageCache
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsageCache(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsageCache) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsageCache
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsageCache) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionContextUsageCacheTokensFieldInput      = big.NewInt(1 << 0)
+	sessionContextUsageCacheTokensFieldCacheRead  = big.NewInt(1 << 1)
+	sessionContextUsageCacheTokensFieldCacheWrite = big.NewInt(1 << 2)
+)
+
+type SessionContextUsageCacheTokens struct {
+	Input      int `json:"input" url:"input"`
+	CacheRead  int `json:"cacheRead" url:"cacheRead"`
+	CacheWrite int `json:"cacheWrite" url:"cacheWrite"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsageCacheTokens) GetInput() int {
+	if s == nil {
+		return 0
+	}
+	return s.Input
+}
+
+func (s *SessionContextUsageCacheTokens) GetCacheRead() int {
+	if s == nil {
+		return 0
+	}
+	return s.CacheRead
+}
+
+func (s *SessionContextUsageCacheTokens) GetCacheWrite() int {
+	if s == nil {
+		return 0
+	}
+	return s.CacheWrite
+}
+
+func (s *SessionContextUsageCacheTokens) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsageCacheTokens) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetInput sets the Input field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageCacheTokens) SetInput(input int) {
+	s.Input = input
+	s.require(sessionContextUsageCacheTokensFieldInput)
+}
+
+// SetCacheRead sets the CacheRead field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageCacheTokens) SetCacheRead(cacheRead int) {
+	s.CacheRead = cacheRead
+	s.require(sessionContextUsageCacheTokensFieldCacheRead)
+}
+
+// SetCacheWrite sets the CacheWrite field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageCacheTokens) SetCacheWrite(cacheWrite int) {
+	s.CacheWrite = cacheWrite
+	s.require(sessionContextUsageCacheTokensFieldCacheWrite)
+}
+
+func (s *SessionContextUsageCacheTokens) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsageCacheTokens
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsageCacheTokens(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsageCacheTokens) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsageCacheTokens
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsageCacheTokens) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionContextUsageInfoFieldSessionID       = big.NewInt(1 << 0)
+	sessionContextUsageInfoFieldThroughSeq      = big.NewInt(1 << 1)
+	sessionContextUsageInfoFieldCompacted       = big.NewInt(1 << 2)
+	sessionContextUsageInfoFieldCompactionCount = big.NewInt(1 << 3)
+	sessionContextUsageInfoFieldEstimatedTotal  = big.NewInt(1 << 4)
+	sessionContextUsageInfoFieldWindow          = big.NewInt(1 << 5)
+	sessionContextUsageInfoFieldCache           = big.NewInt(1 << 6)
+	sessionContextUsageInfoFieldMedia           = big.NewInt(1 << 7)
+	sessionContextUsageInfoFieldPrompt          = big.NewInt(1 << 8)
+	sessionContextUsageInfoFieldBuckets         = big.NewInt(1 << 9)
+	sessionContextUsageInfoFieldSteps           = big.NewInt(1 << 10)
+)
+
+type SessionContextUsageInfo struct {
+	SessionID       SessionID                    `json:"sessionID" url:"sessionID"`
+	ThroughSeq      int                          `json:"throughSeq" url:"throughSeq"`
+	Compacted       bool                         `json:"compacted" url:"compacted"`
+	CompactionCount int                          `json:"compactionCount" url:"compactionCount"`
+	EstimatedTotal  int                          `json:"estimatedTotal" url:"estimatedTotal"`
+	Window          *SessionContextUsageWindow   `json:"window" url:"window"`
+	Cache           *SessionContextUsageCache    `json:"cache" url:"cache"`
+	Media           *SessionContextUsageMedia    `json:"media" url:"media"`
+	Prompt          *SessionContextUsagePrompt   `json:"prompt" url:"prompt"`
+	Buckets         []*SessionContextUsageBucket `json:"buckets" url:"buckets"`
+	Steps           []*SessionContextUsageStep   `json:"steps" url:"steps"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsageInfo) GetSessionID() SessionID {
+	if s == nil {
+		return ""
+	}
+	return s.SessionID
+}
+
+func (s *SessionContextUsageInfo) GetThroughSeq() int {
+	if s == nil {
+		return 0
+	}
+	return s.ThroughSeq
+}
+
+func (s *SessionContextUsageInfo) GetCompacted() bool {
+	if s == nil {
+		return false
+	}
+	return s.Compacted
+}
+
+func (s *SessionContextUsageInfo) GetCompactionCount() int {
+	if s == nil {
+		return 0
+	}
+	return s.CompactionCount
+}
+
+func (s *SessionContextUsageInfo) GetEstimatedTotal() int {
+	if s == nil {
+		return 0
+	}
+	return s.EstimatedTotal
+}
+
+func (s *SessionContextUsageInfo) GetWindow() *SessionContextUsageWindow {
+	if s == nil {
+		return nil
+	}
+	return s.Window
+}
+
+func (s *SessionContextUsageInfo) GetCache() *SessionContextUsageCache {
+	if s == nil {
+		return nil
+	}
+	return s.Cache
+}
+
+func (s *SessionContextUsageInfo) GetMedia() *SessionContextUsageMedia {
+	if s == nil {
+		return nil
+	}
+	return s.Media
+}
+
+func (s *SessionContextUsageInfo) GetPrompt() *SessionContextUsagePrompt {
+	if s == nil {
+		return nil
+	}
+	return s.Prompt
+}
+
+func (s *SessionContextUsageInfo) GetBuckets() []*SessionContextUsageBucket {
+	if s == nil {
+		return nil
+	}
+	return s.Buckets
+}
+
+func (s *SessionContextUsageInfo) GetSteps() []*SessionContextUsageStep {
+	if s == nil {
+		return nil
+	}
+	return s.Steps
+}
+
+func (s *SessionContextUsageInfo) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsageInfo) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetSessionID sets the SessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageInfo) SetSessionID(sessionID SessionID) {
+	s.SessionID = sessionID
+	s.require(sessionContextUsageInfoFieldSessionID)
+}
+
+// SetThroughSeq sets the ThroughSeq field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageInfo) SetThroughSeq(throughSeq int) {
+	s.ThroughSeq = throughSeq
+	s.require(sessionContextUsageInfoFieldThroughSeq)
+}
+
+// SetCompacted sets the Compacted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageInfo) SetCompacted(compacted bool) {
+	s.Compacted = compacted
+	s.require(sessionContextUsageInfoFieldCompacted)
+}
+
+// SetCompactionCount sets the CompactionCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageInfo) SetCompactionCount(compactionCount int) {
+	s.CompactionCount = compactionCount
+	s.require(sessionContextUsageInfoFieldCompactionCount)
+}
+
+// SetEstimatedTotal sets the EstimatedTotal field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageInfo) SetEstimatedTotal(estimatedTotal int) {
+	s.EstimatedTotal = estimatedTotal
+	s.require(sessionContextUsageInfoFieldEstimatedTotal)
+}
+
+// SetWindow sets the Window field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageInfo) SetWindow(window *SessionContextUsageWindow) {
+	s.Window = window
+	s.require(sessionContextUsageInfoFieldWindow)
+}
+
+// SetCache sets the Cache field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageInfo) SetCache(cache *SessionContextUsageCache) {
+	s.Cache = cache
+	s.require(sessionContextUsageInfoFieldCache)
+}
+
+// SetMedia sets the Media field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageInfo) SetMedia(media *SessionContextUsageMedia) {
+	s.Media = media
+	s.require(sessionContextUsageInfoFieldMedia)
+}
+
+// SetPrompt sets the Prompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageInfo) SetPrompt(prompt *SessionContextUsagePrompt) {
+	s.Prompt = prompt
+	s.require(sessionContextUsageInfoFieldPrompt)
+}
+
+// SetBuckets sets the Buckets field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageInfo) SetBuckets(buckets []*SessionContextUsageBucket) {
+	s.Buckets = buckets
+	s.require(sessionContextUsageInfoFieldBuckets)
+}
+
+// SetSteps sets the Steps field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageInfo) SetSteps(steps []*SessionContextUsageStep) {
+	s.Steps = steps
+	s.require(sessionContextUsageInfoFieldSteps)
+}
+
+func (s *SessionContextUsageInfo) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsageInfo
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsageInfo(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsageInfo) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsageInfo
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsageInfo) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionContextUsageItemRefFieldKind      = big.NewInt(1 << 0)
+	sessionContextUsageItemRefFieldSource    = big.NewInt(1 << 1)
+	sessionContextUsageItemRefFieldMessageID = big.NewInt(1 << 2)
+	sessionContextUsageItemRefFieldPartID    = big.NewInt(1 << 3)
+	sessionContextUsageItemRefFieldIndex     = big.NewInt(1 << 4)
+	sessionContextUsageItemRefFieldName      = big.NewInt(1 << 5)
+	sessionContextUsageItemRefFieldToolName  = big.NewInt(1 << 6)
+)
+
+type SessionContextUsageItemRef struct {
+	Kind      SessionContextUsageItemRefKind `json:"kind" url:"kind"`
+	Source    *string                        `json:"source,omitempty" url:"source,omitempty"`
+	MessageID *SessionMessageID              `json:"messageID,omitempty" url:"messageID,omitempty"`
+	PartID    *string                        `json:"partID,omitempty" url:"partID,omitempty"`
+	Index     *int                           `json:"index,omitempty" url:"index,omitempty"`
+	Name      *string                        `json:"name,omitempty" url:"name,omitempty"`
+	ToolName  *string                        `json:"toolName,omitempty" url:"toolName,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsageItemRef) GetKind() SessionContextUsageItemRefKind {
+	if s == nil {
+		return ""
+	}
+	return s.Kind
+}
+
+func (s *SessionContextUsageItemRef) GetSource() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Source
+}
+
+func (s *SessionContextUsageItemRef) GetMessageID() *SessionMessageID {
+	if s == nil {
+		return nil
+	}
+	return s.MessageID
+}
+
+func (s *SessionContextUsageItemRef) GetPartID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.PartID
+}
+
+func (s *SessionContextUsageItemRef) GetIndex() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Index
+}
+
+func (s *SessionContextUsageItemRef) GetName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Name
+}
+
+func (s *SessionContextUsageItemRef) GetToolName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ToolName
+}
+
+func (s *SessionContextUsageItemRef) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsageItemRef) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetKind sets the Kind field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageItemRef) SetKind(kind SessionContextUsageItemRefKind) {
+	s.Kind = kind
+	s.require(sessionContextUsageItemRefFieldKind)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageItemRef) SetSource(source *string) {
+	s.Source = source
+	s.require(sessionContextUsageItemRefFieldSource)
+}
+
+// SetMessageID sets the MessageID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageItemRef) SetMessageID(messageID *SessionMessageID) {
+	s.MessageID = messageID
+	s.require(sessionContextUsageItemRefFieldMessageID)
+}
+
+// SetPartID sets the PartID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageItemRef) SetPartID(partID *string) {
+	s.PartID = partID
+	s.require(sessionContextUsageItemRefFieldPartID)
+}
+
+// SetIndex sets the Index field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageItemRef) SetIndex(index *int) {
+	s.Index = index
+	s.require(sessionContextUsageItemRefFieldIndex)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageItemRef) SetName(name *string) {
+	s.Name = name
+	s.require(sessionContextUsageItemRefFieldName)
+}
+
+// SetToolName sets the ToolName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageItemRef) SetToolName(toolName *string) {
+	s.ToolName = toolName
+	s.require(sessionContextUsageItemRefFieldToolName)
+}
+
+func (s *SessionContextUsageItemRef) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsageItemRef
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsageItemRef(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsageItemRef) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsageItemRef
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsageItemRef) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SessionContextUsageItemRefKind string
+
+const (
+	SessionContextUsageItemRefKindSystem      SessionContextUsageItemRefKind = "system"
+	SessionContextUsageItemRefKindTools       SessionContextUsageItemRefKind = "tools"
+	SessionContextUsageItemRefKindInstruction SessionContextUsageItemRefKind = "instruction"
+	SessionContextUsageItemRefKindMessage     SessionContextUsageItemRefKind = "message"
+	SessionContextUsageItemRefKindPart        SessionContextUsageItemRefKind = "part"
+	SessionContextUsageItemRefKindCompaction  SessionContextUsageItemRefKind = "compaction"
+)
+
+func NewSessionContextUsageItemRefKindFromString(s string) (SessionContextUsageItemRefKind, error) {
+	switch s {
+	case "system":
+		return SessionContextUsageItemRefKindSystem, nil
+	case "tools":
+		return SessionContextUsageItemRefKindTools, nil
+	case "instruction":
+		return SessionContextUsageItemRefKindInstruction, nil
+	case "message":
+		return SessionContextUsageItemRefKindMessage, nil
+	case "part":
+		return SessionContextUsageItemRefKindPart, nil
+	case "compaction":
+		return SessionContextUsageItemRefKindCompaction, nil
+	}
+	var t SessionContextUsageItemRefKind
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SessionContextUsageItemRefKind) Ptr() *SessionContextUsageItemRefKind {
+	return &s
+}
+
+var (
+	sessionContextUsageMediaFieldCount = big.NewInt(1 << 0)
+	sessionContextUsageMediaFieldBytes = big.NewInt(1 << 1)
+	sessionContextUsageMediaFieldDims  = big.NewInt(1 << 2)
+)
+
+type SessionContextUsageMedia struct {
+	Count int                            `json:"count" url:"count"`
+	Bytes int                            `json:"bytes" url:"bytes"`
+	Dims  []*SessionContextUsageMediaDim `json:"dims,omitempty" url:"dims,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsageMedia) GetCount() int {
+	if s == nil {
+		return 0
+	}
+	return s.Count
+}
+
+func (s *SessionContextUsageMedia) GetBytes() int {
+	if s == nil {
+		return 0
+	}
+	return s.Bytes
+}
+
+func (s *SessionContextUsageMedia) GetDims() []*SessionContextUsageMediaDim {
+	if s == nil {
+		return nil
+	}
+	return s.Dims
+}
+
+func (s *SessionContextUsageMedia) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsageMedia) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetCount sets the Count field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageMedia) SetCount(count int) {
+	s.Count = count
+	s.require(sessionContextUsageMediaFieldCount)
+}
+
+// SetBytes sets the Bytes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageMedia) SetBytes(bytes int) {
+	s.Bytes = bytes
+	s.require(sessionContextUsageMediaFieldBytes)
+}
+
+// SetDims sets the Dims field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageMedia) SetDims(dims []*SessionContextUsageMediaDim) {
+	s.Dims = dims
+	s.require(sessionContextUsageMediaFieldDims)
+}
+
+func (s *SessionContextUsageMedia) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsageMedia
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsageMedia(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsageMedia) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsageMedia
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsageMedia) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionContextUsageMediaDimFieldWidth  = big.NewInt(1 << 0)
+	sessionContextUsageMediaDimFieldHeight = big.NewInt(1 << 1)
+	sessionContextUsageMediaDimFieldMime   = big.NewInt(1 << 2)
+)
+
+type SessionContextUsageMediaDim struct {
+	Width  int    `json:"width" url:"width"`
+	Height int    `json:"height" url:"height"`
+	Mime   string `json:"mime" url:"mime"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsageMediaDim) GetWidth() int {
+	if s == nil {
+		return 0
+	}
+	return s.Width
+}
+
+func (s *SessionContextUsageMediaDim) GetHeight() int {
+	if s == nil {
+		return 0
+	}
+	return s.Height
+}
+
+func (s *SessionContextUsageMediaDim) GetMime() string {
+	if s == nil {
+		return ""
+	}
+	return s.Mime
+}
+
+func (s *SessionContextUsageMediaDim) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsageMediaDim) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetWidth sets the Width field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageMediaDim) SetWidth(width int) {
+	s.Width = width
+	s.require(sessionContextUsageMediaDimFieldWidth)
+}
+
+// SetHeight sets the Height field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageMediaDim) SetHeight(height int) {
+	s.Height = height
+	s.require(sessionContextUsageMediaDimFieldHeight)
+}
+
+// SetMime sets the Mime field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageMediaDim) SetMime(mime string) {
+	s.Mime = mime
+	s.require(sessionContextUsageMediaDimFieldMime)
+}
+
+func (s *SessionContextUsageMediaDim) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsageMediaDim
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsageMediaDim(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsageMediaDim) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsageMediaDim
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsageMediaDim) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionContextUsagePromptFieldSource = big.NewInt(1 << 0)
+	sessionContextUsagePromptFieldSystem = big.NewInt(1 << 1)
+	sessionContextUsagePromptFieldTools  = big.NewInt(1 << 2)
+)
+
+type SessionContextUsagePrompt struct {
+	Source SessionContextUsagePromptSource  `json:"source" url:"source"`
+	System []*SessionContextUsagePromptPart `json:"system" url:"system"`
+	Tools  []*SessionContextUsagePromptPart `json:"tools" url:"tools"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsagePrompt) GetSource() SessionContextUsagePromptSource {
+	if s == nil {
+		return ""
+	}
+	return s.Source
+}
+
+func (s *SessionContextUsagePrompt) GetSystem() []*SessionContextUsagePromptPart {
+	if s == nil {
+		return nil
+	}
+	return s.System
+}
+
+func (s *SessionContextUsagePrompt) GetTools() []*SessionContextUsagePromptPart {
+	if s == nil {
+		return nil
+	}
+	return s.Tools
+}
+
+func (s *SessionContextUsagePrompt) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsagePrompt) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsagePrompt) SetSource(source SessionContextUsagePromptSource) {
+	s.Source = source
+	s.require(sessionContextUsagePromptFieldSource)
+}
+
+// SetSystem sets the System field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsagePrompt) SetSystem(system []*SessionContextUsagePromptPart) {
+	s.System = system
+	s.require(sessionContextUsagePromptFieldSystem)
+}
+
+// SetTools sets the Tools field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsagePrompt) SetTools(tools []*SessionContextUsagePromptPart) {
+	s.Tools = tools
+	s.require(sessionContextUsagePromptFieldTools)
+}
+
+func (s *SessionContextUsagePrompt) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsagePrompt
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsagePrompt(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsagePrompt) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsagePrompt
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsagePrompt) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionContextUsagePromptPartFieldLabel  = big.NewInt(1 << 0)
+	sessionContextUsagePromptPartFieldSource = big.NewInt(1 << 1)
+	sessionContextUsagePromptPartFieldChars  = big.NewInt(1 << 2)
+	sessionContextUsagePromptPartFieldTokens = big.NewInt(1 << 3)
+	sessionContextUsagePromptPartFieldText   = big.NewInt(1 << 4)
+)
+
+type SessionContextUsagePromptPart struct {
+	Label  string  `json:"label" url:"label"`
+	Source string  `json:"source" url:"source"`
+	Chars  int     `json:"chars" url:"chars"`
+	Tokens int     `json:"tokens" url:"tokens"`
+	Text   *string `json:"text,omitempty" url:"text,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsagePromptPart) GetLabel() string {
+	if s == nil {
+		return ""
+	}
+	return s.Label
+}
+
+func (s *SessionContextUsagePromptPart) GetSource() string {
+	if s == nil {
+		return ""
+	}
+	return s.Source
+}
+
+func (s *SessionContextUsagePromptPart) GetChars() int {
+	if s == nil {
+		return 0
+	}
+	return s.Chars
+}
+
+func (s *SessionContextUsagePromptPart) GetTokens() int {
+	if s == nil {
+		return 0
+	}
+	return s.Tokens
+}
+
+func (s *SessionContextUsagePromptPart) GetText() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Text
+}
+
+func (s *SessionContextUsagePromptPart) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsagePromptPart) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsagePromptPart) SetLabel(label string) {
+	s.Label = label
+	s.require(sessionContextUsagePromptPartFieldLabel)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsagePromptPart) SetSource(source string) {
+	s.Source = source
+	s.require(sessionContextUsagePromptPartFieldSource)
+}
+
+// SetChars sets the Chars field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsagePromptPart) SetChars(chars int) {
+	s.Chars = chars
+	s.require(sessionContextUsagePromptPartFieldChars)
+}
+
+// SetTokens sets the Tokens field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsagePromptPart) SetTokens(tokens int) {
+	s.Tokens = tokens
+	s.require(sessionContextUsagePromptPartFieldTokens)
+}
+
+// SetText sets the Text field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsagePromptPart) SetText(text *string) {
+	s.Text = text
+	s.require(sessionContextUsagePromptPartFieldText)
+}
+
+func (s *SessionContextUsagePromptPart) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsagePromptPart
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsagePromptPart(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsagePromptPart) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsagePromptPart
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsagePromptPart) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SessionContextUsagePromptSource string
+
+const (
+	SessionContextUsagePromptSourceLive      SessionContextUsagePromptSource = "live"
+	SessionContextUsagePromptSourceEstimated SessionContextUsagePromptSource = "estimated"
+)
+
+func NewSessionContextUsagePromptSourceFromString(s string) (SessionContextUsagePromptSource, error) {
+	switch s {
+	case "live":
+		return SessionContextUsagePromptSourceLive, nil
+	case "estimated":
+		return SessionContextUsagePromptSourceEstimated, nil
+	}
+	var t SessionContextUsagePromptSource
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SessionContextUsagePromptSource) Ptr() *SessionContextUsagePromptSource {
+	return &s
+}
+
+var (
+	sessionContextUsageRawInfoFieldSessionID      = big.NewInt(1 << 0)
+	sessionContextUsageRawInfoFieldThroughSeq     = big.NewInt(1 << 1)
+	sessionContextUsageRawInfoFieldSource         = big.NewInt(1 << 2)
+	sessionContextUsageRawInfoFieldModel          = big.NewInt(1 << 3)
+	sessionContextUsageRawInfoFieldMeasuredPrompt = big.NewInt(1 << 4)
+	sessionContextUsageRawInfoFieldParts          = big.NewInt(1 << 5)
+)
+
+type SessionContextUsageRawInfo struct {
+	SessionID      SessionID                       `json:"sessionID" url:"sessionID"`
+	ThroughSeq     int                             `json:"throughSeq" url:"throughSeq"`
+	Source         SessionContextUsagePromptSource `json:"source" url:"source"`
+	Model          *ModelRef                       `json:"model,omitempty" url:"model,omitempty"`
+	MeasuredPrompt int                             `json:"measuredPrompt" url:"measuredPrompt"`
+	Parts          []*SessionContextUsageRawPart   `json:"parts" url:"parts"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsageRawInfo) GetSessionID() SessionID {
+	if s == nil {
+		return ""
+	}
+	return s.SessionID
+}
+
+func (s *SessionContextUsageRawInfo) GetThroughSeq() int {
+	if s == nil {
+		return 0
+	}
+	return s.ThroughSeq
+}
+
+func (s *SessionContextUsageRawInfo) GetSource() SessionContextUsagePromptSource {
+	if s == nil {
+		return ""
+	}
+	return s.Source
+}
+
+func (s *SessionContextUsageRawInfo) GetModel() *ModelRef {
+	if s == nil {
+		return nil
+	}
+	return s.Model
+}
+
+func (s *SessionContextUsageRawInfo) GetMeasuredPrompt() int {
+	if s == nil {
+		return 0
+	}
+	return s.MeasuredPrompt
+}
+
+func (s *SessionContextUsageRawInfo) GetParts() []*SessionContextUsageRawPart {
+	if s == nil {
+		return nil
+	}
+	return s.Parts
+}
+
+func (s *SessionContextUsageRawInfo) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsageRawInfo) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetSessionID sets the SessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawInfo) SetSessionID(sessionID SessionID) {
+	s.SessionID = sessionID
+	s.require(sessionContextUsageRawInfoFieldSessionID)
+}
+
+// SetThroughSeq sets the ThroughSeq field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawInfo) SetThroughSeq(throughSeq int) {
+	s.ThroughSeq = throughSeq
+	s.require(sessionContextUsageRawInfoFieldThroughSeq)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawInfo) SetSource(source SessionContextUsagePromptSource) {
+	s.Source = source
+	s.require(sessionContextUsageRawInfoFieldSource)
+}
+
+// SetModel sets the Model field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawInfo) SetModel(model *ModelRef) {
+	s.Model = model
+	s.require(sessionContextUsageRawInfoFieldModel)
+}
+
+// SetMeasuredPrompt sets the MeasuredPrompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawInfo) SetMeasuredPrompt(measuredPrompt int) {
+	s.MeasuredPrompt = measuredPrompt
+	s.require(sessionContextUsageRawInfoFieldMeasuredPrompt)
+}
+
+// SetParts sets the Parts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawInfo) SetParts(parts []*SessionContextUsageRawPart) {
+	s.Parts = parts
+	s.require(sessionContextUsageRawInfoFieldParts)
+}
+
+func (s *SessionContextUsageRawInfo) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsageRawInfo
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsageRawInfo(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsageRawInfo) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsageRawInfo
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsageRawInfo) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionContextUsageRawPartFieldIndex        = big.NewInt(1 << 0)
+	sessionContextUsageRawPartFieldSlot         = big.NewInt(1 << 1)
+	sessionContextUsageRawPartFieldWire         = big.NewInt(1 << 2)
+	sessionContextUsageRawPartFieldRole         = big.NewInt(1 << 3)
+	sessionContextUsageRawPartFieldCategory     = big.NewInt(1 << 4)
+	sessionContextUsageRawPartFieldTitle        = big.NewInt(1 << 5)
+	sessionContextUsageRawPartFieldChars        = big.NewInt(1 << 6)
+	sessionContextUsageRawPartFieldTokens       = big.NewInt(1 << 7)
+	sessionContextUsageRawPartFieldOffsetTokens = big.NewInt(1 << 8)
+	sessionContextUsageRawPartFieldMeta         = big.NewInt(1 << 9)
+	sessionContextUsageRawPartFieldRef          = big.NewInt(1 << 10)
+	sessionContextUsageRawPartFieldText         = big.NewInt(1 << 11)
+)
+
+type SessionContextUsageRawPart struct {
+	Index        int                         `json:"index" url:"index"`
+	Slot         SessionContextUsageRawSlot  `json:"slot" url:"slot"`
+	Wire         string                      `json:"wire" url:"wire"`
+	Role         SessionContextUsageRawRole  `json:"role" url:"role"`
+	Category     SessionContextUsageBucketID `json:"category" url:"category"`
+	Title        string                      `json:"title" url:"title"`
+	Chars        int                         `json:"chars" url:"chars"`
+	Tokens       int                         `json:"tokens" url:"tokens"`
+	OffsetTokens int                         `json:"offsetTokens" url:"offsetTokens"`
+	Meta         *string                     `json:"meta,omitempty" url:"meta,omitempty"`
+	Ref          *SessionContextUsageItemRef `json:"ref,omitempty" url:"ref,omitempty"`
+	Text         *string                     `json:"text,omitempty" url:"text,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsageRawPart) GetIndex() int {
+	if s == nil {
+		return 0
+	}
+	return s.Index
+}
+
+func (s *SessionContextUsageRawPart) GetSlot() SessionContextUsageRawSlot {
+	if s == nil {
+		return ""
+	}
+	return s.Slot
+}
+
+func (s *SessionContextUsageRawPart) GetWire() string {
+	if s == nil {
+		return ""
+	}
+	return s.Wire
+}
+
+func (s *SessionContextUsageRawPart) GetRole() SessionContextUsageRawRole {
+	if s == nil {
+		return ""
+	}
+	return s.Role
+}
+
+func (s *SessionContextUsageRawPart) GetCategory() SessionContextUsageBucketID {
+	if s == nil {
+		return ""
+	}
+	return s.Category
+}
+
+func (s *SessionContextUsageRawPart) GetTitle() string {
+	if s == nil {
+		return ""
+	}
+	return s.Title
+}
+
+func (s *SessionContextUsageRawPart) GetChars() int {
+	if s == nil {
+		return 0
+	}
+	return s.Chars
+}
+
+func (s *SessionContextUsageRawPart) GetTokens() int {
+	if s == nil {
+		return 0
+	}
+	return s.Tokens
+}
+
+func (s *SessionContextUsageRawPart) GetOffsetTokens() int {
+	if s == nil {
+		return 0
+	}
+	return s.OffsetTokens
+}
+
+func (s *SessionContextUsageRawPart) GetMeta() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Meta
+}
+
+func (s *SessionContextUsageRawPart) GetRef() *SessionContextUsageItemRef {
+	if s == nil {
+		return nil
+	}
+	return s.Ref
+}
+
+func (s *SessionContextUsageRawPart) GetText() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Text
+}
+
+func (s *SessionContextUsageRawPart) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsageRawPart) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetIndex sets the Index field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawPart) SetIndex(index int) {
+	s.Index = index
+	s.require(sessionContextUsageRawPartFieldIndex)
+}
+
+// SetSlot sets the Slot field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawPart) SetSlot(slot SessionContextUsageRawSlot) {
+	s.Slot = slot
+	s.require(sessionContextUsageRawPartFieldSlot)
+}
+
+// SetWire sets the Wire field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawPart) SetWire(wire string) {
+	s.Wire = wire
+	s.require(sessionContextUsageRawPartFieldWire)
+}
+
+// SetRole sets the Role field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawPart) SetRole(role SessionContextUsageRawRole) {
+	s.Role = role
+	s.require(sessionContextUsageRawPartFieldRole)
+}
+
+// SetCategory sets the Category field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawPart) SetCategory(category SessionContextUsageBucketID) {
+	s.Category = category
+	s.require(sessionContextUsageRawPartFieldCategory)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawPart) SetTitle(title string) {
+	s.Title = title
+	s.require(sessionContextUsageRawPartFieldTitle)
+}
+
+// SetChars sets the Chars field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawPart) SetChars(chars int) {
+	s.Chars = chars
+	s.require(sessionContextUsageRawPartFieldChars)
+}
+
+// SetTokens sets the Tokens field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawPart) SetTokens(tokens int) {
+	s.Tokens = tokens
+	s.require(sessionContextUsageRawPartFieldTokens)
+}
+
+// SetOffsetTokens sets the OffsetTokens field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawPart) SetOffsetTokens(offsetTokens int) {
+	s.OffsetTokens = offsetTokens
+	s.require(sessionContextUsageRawPartFieldOffsetTokens)
+}
+
+// SetMeta sets the Meta field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawPart) SetMeta(meta *string) {
+	s.Meta = meta
+	s.require(sessionContextUsageRawPartFieldMeta)
+}
+
+// SetRef sets the Ref field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawPart) SetRef(ref *SessionContextUsageItemRef) {
+	s.Ref = ref
+	s.require(sessionContextUsageRawPartFieldRef)
+}
+
+// SetText sets the Text field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageRawPart) SetText(text *string) {
+	s.Text = text
+	s.require(sessionContextUsageRawPartFieldText)
+}
+
+func (s *SessionContextUsageRawPart) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsageRawPart
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsageRawPart(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsageRawPart) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsageRawPart
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsageRawPart) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SessionContextUsageRawRole string
+
+const (
+	SessionContextUsageRawRoleSystem    SessionContextUsageRawRole = "system"
+	SessionContextUsageRawRoleTools     SessionContextUsageRawRole = "tools"
+	SessionContextUsageRawRoleUser      SessionContextUsageRawRole = "user"
+	SessionContextUsageRawRoleAssistant SessionContextUsageRawRole = "assistant"
+	SessionContextUsageRawRoleTool      SessionContextUsageRawRole = "tool"
+)
+
+func NewSessionContextUsageRawRoleFromString(s string) (SessionContextUsageRawRole, error) {
+	switch s {
+	case "system":
+		return SessionContextUsageRawRoleSystem, nil
+	case "tools":
+		return SessionContextUsageRawRoleTools, nil
+	case "user":
+		return SessionContextUsageRawRoleUser, nil
+	case "assistant":
+		return SessionContextUsageRawRoleAssistant, nil
+	case "tool":
+		return SessionContextUsageRawRoleTool, nil
+	}
+	var t SessionContextUsageRawRole
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SessionContextUsageRawRole) Ptr() *SessionContextUsageRawRole {
+	return &s
+}
+
+type SessionContextUsageRawSlot string
+
+const (
+	SessionContextUsageRawSlotSystem   SessionContextUsageRawSlot = "system"
+	SessionContextUsageRawSlotTools    SessionContextUsageRawSlot = "tools"
+	SessionContextUsageRawSlotMessages SessionContextUsageRawSlot = "messages"
+)
+
+func NewSessionContextUsageRawSlotFromString(s string) (SessionContextUsageRawSlot, error) {
+	switch s {
+	case "system":
+		return SessionContextUsageRawSlotSystem, nil
+	case "tools":
+		return SessionContextUsageRawSlotTools, nil
+	case "messages":
+		return SessionContextUsageRawSlotMessages, nil
+	}
+	var t SessionContextUsageRawSlot
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SessionContextUsageRawSlot) Ptr() *SessionContextUsageRawSlot {
+	return &s
+}
+
+var (
+	sessionContextUsageStepFieldSeq        = big.NewInt(1 << 0)
+	sessionContextUsageStepFieldMessageID  = big.NewInt(1 << 1)
+	sessionContextUsageStepFieldPrompt     = big.NewInt(1 << 2)
+	sessionContextUsageStepFieldInput      = big.NewInt(1 << 3)
+	sessionContextUsageStepFieldOutput     = big.NewInt(1 << 4)
+	sessionContextUsageStepFieldReasoning  = big.NewInt(1 << 5)
+	sessionContextUsageStepFieldCacheRead  = big.NewInt(1 << 6)
+	sessionContextUsageStepFieldCacheWrite = big.NewInt(1 << 7)
+	sessionContextUsageStepFieldDelta      = big.NewInt(1 << 8)
+	sessionContextUsageStepFieldPrimary    = big.NewInt(1 << 9)
+	sessionContextUsageStepFieldLabel      = big.NewInt(1 << 10)
+)
+
+type SessionContextUsageStep struct {
+	Seq        int                          `json:"seq" url:"seq"`
+	MessageID  SessionMessageID             `json:"messageID" url:"messageID"`
+	Prompt     int                          `json:"prompt" url:"prompt"`
+	Input      int                          `json:"input" url:"input"`
+	Output     int                          `json:"output" url:"output"`
+	Reasoning  int                          `json:"reasoning" url:"reasoning"`
+	CacheRead  int                          `json:"cacheRead" url:"cacheRead"`
+	CacheWrite int                          `json:"cacheWrite" url:"cacheWrite"`
+	Delta      int                          `json:"delta" url:"delta"`
+	Primary    *SessionContextUsageBucketID `json:"primary,omitempty" url:"primary,omitempty"`
+	Label      string                       `json:"label" url:"label"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsageStep) GetSeq() int {
+	if s == nil {
+		return 0
+	}
+	return s.Seq
+}
+
+func (s *SessionContextUsageStep) GetMessageID() SessionMessageID {
+	if s == nil {
+		return ""
+	}
+	return s.MessageID
+}
+
+func (s *SessionContextUsageStep) GetPrompt() int {
+	if s == nil {
+		return 0
+	}
+	return s.Prompt
+}
+
+func (s *SessionContextUsageStep) GetInput() int {
+	if s == nil {
+		return 0
+	}
+	return s.Input
+}
+
+func (s *SessionContextUsageStep) GetOutput() int {
+	if s == nil {
+		return 0
+	}
+	return s.Output
+}
+
+func (s *SessionContextUsageStep) GetReasoning() int {
+	if s == nil {
+		return 0
+	}
+	return s.Reasoning
+}
+
+func (s *SessionContextUsageStep) GetCacheRead() int {
+	if s == nil {
+		return 0
+	}
+	return s.CacheRead
+}
+
+func (s *SessionContextUsageStep) GetCacheWrite() int {
+	if s == nil {
+		return 0
+	}
+	return s.CacheWrite
+}
+
+func (s *SessionContextUsageStep) GetDelta() int {
+	if s == nil {
+		return 0
+	}
+	return s.Delta
+}
+
+func (s *SessionContextUsageStep) GetPrimary() *SessionContextUsageBucketID {
+	if s == nil {
+		return nil
+	}
+	return s.Primary
+}
+
+func (s *SessionContextUsageStep) GetLabel() string {
+	if s == nil {
+		return ""
+	}
+	return s.Label
+}
+
+func (s *SessionContextUsageStep) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsageStep) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetSeq sets the Seq field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageStep) SetSeq(seq int) {
+	s.Seq = seq
+	s.require(sessionContextUsageStepFieldSeq)
+}
+
+// SetMessageID sets the MessageID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageStep) SetMessageID(messageID SessionMessageID) {
+	s.MessageID = messageID
+	s.require(sessionContextUsageStepFieldMessageID)
+}
+
+// SetPrompt sets the Prompt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageStep) SetPrompt(prompt int) {
+	s.Prompt = prompt
+	s.require(sessionContextUsageStepFieldPrompt)
+}
+
+// SetInput sets the Input field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageStep) SetInput(input int) {
+	s.Input = input
+	s.require(sessionContextUsageStepFieldInput)
+}
+
+// SetOutput sets the Output field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageStep) SetOutput(output int) {
+	s.Output = output
+	s.require(sessionContextUsageStepFieldOutput)
+}
+
+// SetReasoning sets the Reasoning field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageStep) SetReasoning(reasoning int) {
+	s.Reasoning = reasoning
+	s.require(sessionContextUsageStepFieldReasoning)
+}
+
+// SetCacheRead sets the CacheRead field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageStep) SetCacheRead(cacheRead int) {
+	s.CacheRead = cacheRead
+	s.require(sessionContextUsageStepFieldCacheRead)
+}
+
+// SetCacheWrite sets the CacheWrite field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageStep) SetCacheWrite(cacheWrite int) {
+	s.CacheWrite = cacheWrite
+	s.require(sessionContextUsageStepFieldCacheWrite)
+}
+
+// SetDelta sets the Delta field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageStep) SetDelta(delta int) {
+	s.Delta = delta
+	s.require(sessionContextUsageStepFieldDelta)
+}
+
+// SetPrimary sets the Primary field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageStep) SetPrimary(primary *SessionContextUsageBucketID) {
+	s.Primary = primary
+	s.require(sessionContextUsageStepFieldPrimary)
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageStep) SetLabel(label string) {
+	s.Label = label
+	s.require(sessionContextUsageStepFieldLabel)
+}
+
+func (s *SessionContextUsageStep) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsageStep
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsageStep(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsageStep) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsageStep
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsageStep) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionContextUsageWindowFieldMeasured          = big.NewInt(1 << 0)
+	sessionContextUsageWindowFieldLimit             = big.NewInt(1 << 1)
+	sessionContextUsageWindowFieldCompactionTrigger = big.NewInt(1 << 2)
+	sessionContextUsageWindowFieldReserve           = big.NewInt(1 << 3)
+	sessionContextUsageWindowFieldLastOutput        = big.NewInt(1 << 4)
+	sessionContextUsageWindowFieldLastReasoning     = big.NewInt(1 << 5)
+	sessionContextUsageWindowFieldModel             = big.NewInt(1 << 6)
+)
+
+type SessionContextUsageWindow struct {
+	Measured          int       `json:"measured" url:"measured"`
+	Limit             int       `json:"limit" url:"limit"`
+	CompactionTrigger *int      `json:"compactionTrigger,omitempty" url:"compactionTrigger,omitempty"`
+	Reserve           *int      `json:"reserve,omitempty" url:"reserve,omitempty"`
+	LastOutput        int       `json:"lastOutput" url:"lastOutput"`
+	LastReasoning     int       `json:"lastReasoning" url:"lastReasoning"`
+	Model             *ModelRef `json:"model,omitempty" url:"model,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionContextUsageWindow) GetMeasured() int {
+	if s == nil {
+		return 0
+	}
+	return s.Measured
+}
+
+func (s *SessionContextUsageWindow) GetLimit() int {
+	if s == nil {
+		return 0
+	}
+	return s.Limit
+}
+
+func (s *SessionContextUsageWindow) GetCompactionTrigger() *int {
+	if s == nil {
+		return nil
+	}
+	return s.CompactionTrigger
+}
+
+func (s *SessionContextUsageWindow) GetReserve() *int {
+	if s == nil {
+		return nil
+	}
+	return s.Reserve
+}
+
+func (s *SessionContextUsageWindow) GetLastOutput() int {
+	if s == nil {
+		return 0
+	}
+	return s.LastOutput
+}
+
+func (s *SessionContextUsageWindow) GetLastReasoning() int {
+	if s == nil {
+		return 0
+	}
+	return s.LastReasoning
+}
+
+func (s *SessionContextUsageWindow) GetModel() *ModelRef {
+	if s == nil {
+		return nil
+	}
+	return s.Model
+}
+
+func (s *SessionContextUsageWindow) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionContextUsageWindow) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetMeasured sets the Measured field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageWindow) SetMeasured(measured int) {
+	s.Measured = measured
+	s.require(sessionContextUsageWindowFieldMeasured)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageWindow) SetLimit(limit int) {
+	s.Limit = limit
+	s.require(sessionContextUsageWindowFieldLimit)
+}
+
+// SetCompactionTrigger sets the CompactionTrigger field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageWindow) SetCompactionTrigger(compactionTrigger *int) {
+	s.CompactionTrigger = compactionTrigger
+	s.require(sessionContextUsageWindowFieldCompactionTrigger)
+}
+
+// SetReserve sets the Reserve field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageWindow) SetReserve(reserve *int) {
+	s.Reserve = reserve
+	s.require(sessionContextUsageWindowFieldReserve)
+}
+
+// SetLastOutput sets the LastOutput field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageWindow) SetLastOutput(lastOutput int) {
+	s.LastOutput = lastOutput
+	s.require(sessionContextUsageWindowFieldLastOutput)
+}
+
+// SetLastReasoning sets the LastReasoning field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageWindow) SetLastReasoning(lastReasoning int) {
+	s.LastReasoning = lastReasoning
+	s.require(sessionContextUsageWindowFieldLastReasoning)
+}
+
+// SetModel sets the Model field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionContextUsageWindow) SetModel(model *ModelRef) {
+	s.Model = model
+	s.require(sessionContextUsageWindowFieldModel)
+}
+
+func (s *SessionContextUsageWindow) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionContextUsageWindow
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionContextUsageWindow(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionContextUsageWindow) MarshalJSON() ([]byte, error) {
+	type embed SessionContextUsageWindow
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionContextUsageWindow) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
 }
 
 var (
@@ -14901,6 +17498,218 @@ func (s *SessionsResponseCursor) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", s)
+}
+
+type ExperimentalSessionContextRawRequestIncludePrompt string
+
+const (
+	ExperimentalSessionContextRawRequestIncludePromptTrue  ExperimentalSessionContextRawRequestIncludePrompt = "true"
+	ExperimentalSessionContextRawRequestIncludePromptFalse ExperimentalSessionContextRawRequestIncludePrompt = "false"
+)
+
+func NewExperimentalSessionContextRawRequestIncludePromptFromString(s string) (ExperimentalSessionContextRawRequestIncludePrompt, error) {
+	switch s {
+	case "true":
+		return ExperimentalSessionContextRawRequestIncludePromptTrue, nil
+	case "false":
+		return ExperimentalSessionContextRawRequestIncludePromptFalse, nil
+	}
+	var t ExperimentalSessionContextRawRequestIncludePrompt
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e ExperimentalSessionContextRawRequestIncludePrompt) Ptr() *ExperimentalSessionContextRawRequestIncludePrompt {
+	return &e
+}
+
+var (
+	experimentalSessionContextRawResponseFieldData = big.NewInt(1 << 0)
+)
+
+type ExperimentalSessionContextRawResponse struct {
+	Data *SessionContextUsageRawInfo `json:"data" url:"data"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ExperimentalSessionContextRawResponse) GetData() *SessionContextUsageRawInfo {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *ExperimentalSessionContextRawResponse) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ExperimentalSessionContextRawResponse) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionContextRawResponse) SetData(data *SessionContextUsageRawInfo) {
+	e.Data = data
+	e.require(experimentalSessionContextRawResponseFieldData)
+}
+
+func (e *ExperimentalSessionContextRawResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ExperimentalSessionContextRawResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ExperimentalSessionContextRawResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ExperimentalSessionContextRawResponse) MarshalJSON() ([]byte, error) {
+	type embed ExperimentalSessionContextRawResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ExperimentalSessionContextRawResponse) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+type ExperimentalSessionContextUsageRequestIncludeText string
+
+const (
+	ExperimentalSessionContextUsageRequestIncludeTextTrue  ExperimentalSessionContextUsageRequestIncludeText = "true"
+	ExperimentalSessionContextUsageRequestIncludeTextFalse ExperimentalSessionContextUsageRequestIncludeText = "false"
+)
+
+func NewExperimentalSessionContextUsageRequestIncludeTextFromString(s string) (ExperimentalSessionContextUsageRequestIncludeText, error) {
+	switch s {
+	case "true":
+		return ExperimentalSessionContextUsageRequestIncludeTextTrue, nil
+	case "false":
+		return ExperimentalSessionContextUsageRequestIncludeTextFalse, nil
+	}
+	var t ExperimentalSessionContextUsageRequestIncludeText
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e ExperimentalSessionContextUsageRequestIncludeText) Ptr() *ExperimentalSessionContextUsageRequestIncludeText {
+	return &e
+}
+
+var (
+	experimentalSessionContextUsageResponseFieldData = big.NewInt(1 << 0)
+)
+
+type ExperimentalSessionContextUsageResponse struct {
+	Data *SessionContextUsageInfo `json:"data" url:"data"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ExperimentalSessionContextUsageResponse) GetData() *SessionContextUsageInfo {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *ExperimentalSessionContextUsageResponse) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ExperimentalSessionContextUsageResponse) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionContextUsageResponse) SetData(data *SessionContextUsageInfo) {
+	e.Data = data
+	e.require(experimentalSessionContextUsageResponseFieldData)
+}
+
+func (e *ExperimentalSessionContextUsageResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ExperimentalSessionContextUsageResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ExperimentalSessionContextUsageResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ExperimentalSessionContextUsageResponse) MarshalJSON() ([]byte, error) {
+	type embed ExperimentalSessionContextUsageResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ExperimentalSessionContextUsageResponse) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
 }
 
 type ExperimentalSessionExportRequestSanitize string

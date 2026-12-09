@@ -2130,6 +2130,152 @@ client.Session.RevertCommit(
 </dl>
 </details>
 
+<details><summary><code>client.Session.ExperimentalSessionContextUsage(SessionID) -> *v2.ExperimentalSessionContextUsageResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Experimental: may change without compatibility guarantees. Compute per-step provider-delta context occupancy and bucket breakdown for a session's active epoch.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &v2.ExperimentalSessionContextUsageRequest{
+        SessionID: "sessionID",
+    }
+client.Session.ExperimentalSessionContextUsage(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sessionID:** `v2.SessionID` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**topItems:** `*string` — Maximum number of top items returned per bucket (1-50). Defaults to 12.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeText:** `*v2.ExperimentalSessionContextUsageRequestIncludeText` — When true, include verbatim text/JSON bodies on prompt.system[] and prompt.tools[] entries. Defaults to false.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Session.ExperimentalSessionContextRaw(SessionID) -> *v2.ExperimentalSessionContextRawResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Experimental: may change without compatibility guarantees. Return a lightweight wire-ordered index of system prompt slices, tool definitions, and active epoch messages.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &v2.ExperimentalSessionContextRawRequest{
+        SessionID: "sessionID",
+    }
+client.Session.ExperimentalSessionContextRaw(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sessionID:** `v2.SessionID` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includePrompt:** `*v2.ExperimentalSessionContextRawRequestIncludePrompt` — When true, embed verbatim text on system and tools parts only (message bodies stay lazy). Defaults to false.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Session.Context(SessionID) -> *v2.SessionContextResponse</code></summary>
 <dl>
 <dd>

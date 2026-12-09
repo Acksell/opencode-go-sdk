@@ -421,6 +421,40 @@ func (c *Client) RevertCommit(
 	return nil
 }
 
+// Experimental: may change without compatibility guarantees. Compute per-step provider-delta context occupancy and bucket breakdown for a session's active epoch.
+func (c *Client) ExperimentalSessionContextUsage(
+	ctx context.Context,
+	request *v2.ExperimentalSessionContextUsageRequest,
+	opts ...option.RequestOption,
+) (*v2.ExperimentalSessionContextUsageResponse, error) {
+	response, err := c.WithRawResponse.ExperimentalSessionContextUsage(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Experimental: may change without compatibility guarantees. Return a lightweight wire-ordered index of system prompt slices, tool definitions, and active epoch messages.
+func (c *Client) ExperimentalSessionContextRaw(
+	ctx context.Context,
+	request *v2.ExperimentalSessionContextRawRequest,
+	opts ...option.RequestOption,
+) (*v2.ExperimentalSessionContextRawResponse, error) {
+	response, err := c.WithRawResponse.ExperimentalSessionContextRaw(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Retrieve the active context messages for a session (all messages after the last compaction).
 func (c *Client) Context(
 	ctx context.Context,
