@@ -1430,6 +1430,330 @@ func (c *ConfigGetRequestLocation) String() string {
 }
 
 var (
+	configIdentityCommandEncodedFieldName    = big.NewInt(1 << 0)
+	configIdentityCommandEncodedFieldCommand = big.NewInt(1 << 1)
+)
+
+type ConfigIdentityCommandEncoded struct {
+	// Name shown in messages, such as Acme SSO.
+	Name string `json:"name" url:"name"`
+	// Program and arguments that print a token: either the bare token, or JSON with "token" and an optional "expires_at" (ISO 8601 or Unix seconds). Runs on the machine running the opencode server.
+	Command []string `json:"command" url:"command"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *ConfigIdentityCommandEncoded) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *ConfigIdentityCommandEncoded) GetCommand() []string {
+	if c == nil {
+		return nil
+	}
+	return c.Command
+}
+
+func (c *ConfigIdentityCommandEncoded) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *ConfigIdentityCommandEncoded) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigIdentityCommandEncoded) SetName(name string) {
+	c.Name = name
+	c.require(configIdentityCommandEncodedFieldName)
+}
+
+// SetCommand sets the Command field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigIdentityCommandEncoded) SetCommand(command []string) {
+	c.Command = command
+	c.require(configIdentityCommandEncodedFieldCommand)
+}
+
+func (c *ConfigIdentityCommandEncoded) UnmarshalJSON(data []byte) error {
+	type unmarshaler ConfigIdentityCommandEncoded
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = ConfigIdentityCommandEncoded(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *ConfigIdentityCommandEncoded) MarshalJSON() ([]byte, error) {
+	type embed ConfigIdentityCommandEncoded
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *ConfigIdentityCommandEncoded) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	configIdentityOidcEncodedFieldName         = big.NewInt(1 << 0)
+	configIdentityOidcEncodedFieldIssuer       = big.NewInt(1 << 1)
+	configIdentityOidcEncodedFieldClientID     = big.NewInt(1 << 2)
+	configIdentityOidcEncodedFieldClientSecret = big.NewInt(1 << 3)
+	configIdentityOidcEncodedFieldScope        = big.NewInt(1 << 4)
+	configIdentityOidcEncodedFieldToken        = big.NewInt(1 << 5)
+	configIdentityOidcEncodedFieldCallbackPort = big.NewInt(1 << 6)
+	configIdentityOidcEncodedFieldRedirectURI  = big.NewInt(1 << 7)
+)
+
+type ConfigIdentityOidcEncoded struct {
+	// Name of the sign-in, such as Acme SSO. Providers offer it as "Sign in with <name>" in /connect.
+	Name string `json:"name" url:"name"`
+	// OpenID Connect issuer URL. Its endpoints are discovered from /.well-known/openid-configuration.
+	Issuer string `json:"issuer" url:"issuer"`
+	// Client ID registered with the identity provider.
+	ClientID     string               `json:"client_id" url:"client_id"`
+	ClientSecret *string              `json:"client_secret,omitempty" url:"client_secret,omitempty"`
+	Scope        *string              `json:"scope,omitempty" url:"scope,omitempty"`
+	Token        *ConfigIdentityToken `json:"token,omitempty" url:"token,omitempty"`
+	CallbackPort *int                 `json:"callback_port,omitempty" url:"callback_port,omitempty"`
+	RedirectURI  *string              `json:"redirect_uri,omitempty" url:"redirect_uri,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *ConfigIdentityOidcEncoded) GetName() string {
+	if c == nil {
+		return ""
+	}
+	return c.Name
+}
+
+func (c *ConfigIdentityOidcEncoded) GetIssuer() string {
+	if c == nil {
+		return ""
+	}
+	return c.Issuer
+}
+
+func (c *ConfigIdentityOidcEncoded) GetClientID() string {
+	if c == nil {
+		return ""
+	}
+	return c.ClientID
+}
+
+func (c *ConfigIdentityOidcEncoded) GetClientSecret() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ClientSecret
+}
+
+func (c *ConfigIdentityOidcEncoded) GetScope() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Scope
+}
+
+func (c *ConfigIdentityOidcEncoded) GetToken() *ConfigIdentityToken {
+	if c == nil {
+		return nil
+	}
+	return c.Token
+}
+
+func (c *ConfigIdentityOidcEncoded) GetCallbackPort() *int {
+	if c == nil {
+		return nil
+	}
+	return c.CallbackPort
+}
+
+func (c *ConfigIdentityOidcEncoded) GetRedirectURI() *string {
+	if c == nil {
+		return nil
+	}
+	return c.RedirectURI
+}
+
+func (c *ConfigIdentityOidcEncoded) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *ConfigIdentityOidcEncoded) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigIdentityOidcEncoded) SetName(name string) {
+	c.Name = name
+	c.require(configIdentityOidcEncodedFieldName)
+}
+
+// SetIssuer sets the Issuer field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigIdentityOidcEncoded) SetIssuer(issuer string) {
+	c.Issuer = issuer
+	c.require(configIdentityOidcEncodedFieldIssuer)
+}
+
+// SetClientID sets the ClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigIdentityOidcEncoded) SetClientID(clientID string) {
+	c.ClientID = clientID
+	c.require(configIdentityOidcEncodedFieldClientID)
+}
+
+// SetClientSecret sets the ClientSecret field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigIdentityOidcEncoded) SetClientSecret(clientSecret *string) {
+	c.ClientSecret = clientSecret
+	c.require(configIdentityOidcEncodedFieldClientSecret)
+}
+
+// SetScope sets the Scope field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigIdentityOidcEncoded) SetScope(scope *string) {
+	c.Scope = scope
+	c.require(configIdentityOidcEncodedFieldScope)
+}
+
+// SetToken sets the Token field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigIdentityOidcEncoded) SetToken(token *ConfigIdentityToken) {
+	c.Token = token
+	c.require(configIdentityOidcEncodedFieldToken)
+}
+
+// SetCallbackPort sets the CallbackPort field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigIdentityOidcEncoded) SetCallbackPort(callbackPort *int) {
+	c.CallbackPort = callbackPort
+	c.require(configIdentityOidcEncodedFieldCallbackPort)
+}
+
+// SetRedirectURI sets the RedirectURI field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigIdentityOidcEncoded) SetRedirectURI(redirectURI *string) {
+	c.RedirectURI = redirectURI
+	c.require(configIdentityOidcEncodedFieldRedirectURI)
+}
+
+func (c *ConfigIdentityOidcEncoded) UnmarshalJSON(data []byte) error {
+	type unmarshaler ConfigIdentityOidcEncoded
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = ConfigIdentityOidcEncoded(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *ConfigIdentityOidcEncoded) MarshalJSON() ([]byte, error) {
+	type embed ConfigIdentityOidcEncoded
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *ConfigIdentityOidcEncoded) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+// Which token to send: "access" (default), the access token, or "id", the OpenID Connect ID token, for gateways that validate ID tokens.
+type ConfigIdentityToken string
+
+const (
+	ConfigIdentityTokenAccess ConfigIdentityToken = "access"
+	ConfigIdentityTokenID     ConfigIdentityToken = "id"
+)
+
+func NewConfigIdentityTokenFromString(s string) (ConfigIdentityToken, error) {
+	switch s {
+	case "access":
+		return ConfigIdentityTokenAccess, nil
+	case "id":
+		return ConfigIdentityTokenID, nil
+	}
+	var t ConfigIdentityToken
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c ConfigIdentityToken) Ptr() *ConfigIdentityToken {
+	return &c
+}
+
+var (
 	configInfoEncodedFieldSchema       = big.NewInt(1 << 0)
 	configInfoEncodedFieldShell        = big.NewInt(1 << 1)
 	configInfoEncodedFieldModel        = big.NewInt(1 << 2)
@@ -1460,7 +1784,8 @@ var (
 	configInfoEncodedFieldWorktree     = big.NewInt(1 << 27)
 	configInfoEncodedFieldWarming      = big.NewInt(1 << 28)
 	configInfoEncodedFieldProviders    = big.NewInt(1 << 29)
-	configInfoEncodedFieldExperimental = big.NewInt(1 << 30)
+	configInfoEncodedFieldIdentities   = big.NewInt(1 << 30)
+	configInfoEncodedFieldExperimental = big.NewInt(1 << 31)
 )
 
 type ConfigInfoEncoded struct {
@@ -1494,6 +1819,7 @@ type ConfigInfoEncoded struct {
 	Worktree     *ConfigWorktree                              `json:"worktree,omitempty" url:"worktree,omitempty"`
 	Warming      *ConfigInfoEncodedWarming                    `json:"warming,omitempty" url:"warming,omitempty"`
 	Providers    map[string]*ConfigProviderEncoded            `json:"providers,omitempty" url:"providers,omitempty"`
+	Identities   map[string]*ConfigInfoEncodedIdentitiesValue `json:"identities,omitempty" url:"identities,omitempty"`
 	Experimental *ConfigInfoEncodedExperimental               `json:"experimental,omitempty" url:"experimental,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -1711,6 +2037,13 @@ func (c *ConfigInfoEncoded) GetProviders() map[string]*ConfigProviderEncoded {
 		return nil
 	}
 	return c.Providers
+}
+
+func (c *ConfigInfoEncoded) GetIdentities() map[string]*ConfigInfoEncodedIdentitiesValue {
+	if c == nil {
+		return nil
+	}
+	return c.Identities
 }
 
 func (c *ConfigInfoEncoded) GetExperimental() *ConfigInfoEncodedExperimental {
@@ -1942,6 +2275,13 @@ func (c *ConfigInfoEncoded) SetWarming(warming *ConfigInfoEncodedWarming) {
 func (c *ConfigInfoEncoded) SetProviders(providers map[string]*ConfigProviderEncoded) {
 	c.Providers = providers
 	c.require(configInfoEncodedFieldProviders)
+}
+
+// SetIdentities sets the Identities field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncoded) SetIdentities(identities map[string]*ConfigInfoEncodedIdentitiesValue) {
+	c.Identities = identities
+	c.require(configInfoEncodedFieldIdentities)
 }
 
 // SetExperimental sets the Experimental field and marks it as non-optional;
@@ -2363,26 +2703,31 @@ var (
 	configInfoEncodedExperimentalFieldMediaBlob            = big.NewInt(1 << 4)
 	configInfoEncodedExperimentalFieldArtifacts            = big.NewInt(1 << 5)
 	configInfoEncodedExperimentalFieldConsoleWatches       = big.NewInt(1 << 6)
-	configInfoEncodedExperimentalFieldFullCodemode         = big.NewInt(1 << 7)
-	configInfoEncodedExperimentalFieldCodemodeRepl         = big.NewInt(1 << 8)
-	configInfoEncodedExperimentalFieldCodemodeAgents       = big.NewInt(1 << 9)
-	configInfoEncodedExperimentalFieldMachines             = big.NewInt(1 << 10)
-	configInfoEncodedExperimentalFieldHomeMemory           = big.NewInt(1 << 11)
-	configInfoEncodedExperimentalFieldProjectOverlay       = big.NewInt(1 << 12)
-	configInfoEncodedExperimentalFieldOpencodeAPI          = big.NewInt(1 << 13)
-	configInfoEncodedExperimentalFieldMcpSkills            = big.NewInt(1 << 14)
-	configInfoEncodedExperimentalFieldCompactionJobs       = big.NewInt(1 << 15)
-	configInfoEncodedExperimentalFieldSqliteFts            = big.NewInt(1 << 16)
-	configInfoEncodedExperimentalFieldGoogleAiPlan         = big.NewInt(1 << 17)
-	configInfoEncodedExperimentalFieldBrowserStreamTunnel  = big.NewInt(1 << 18)
-	configInfoEncodedExperimentalFieldRichMedia            = big.NewInt(1 << 19)
-	configInfoEncodedExperimentalFieldVideoGenerate        = big.NewInt(1 << 20)
-	configInfoEncodedExperimentalFieldPartRows             = big.NewInt(1 << 21)
-	configInfoEncodedExperimentalFieldImageGenerate        = big.NewInt(1 << 22)
-	configInfoEncodedExperimentalFieldSubagentDepth        = big.NewInt(1 << 23)
-	configInfoEncodedExperimentalFieldLocationIdleTimeout  = big.NewInt(1 << 24)
-	configInfoEncodedExperimentalFieldMachineRelays        = big.NewInt(1 << 25)
-	configInfoEncodedExperimentalFieldPolicies             = big.NewInt(1 << 26)
+	configInfoEncodedExperimentalFieldModelPromotions      = big.NewInt(1 << 7)
+	configInfoEncodedExperimentalFieldModelSpeeds          = big.NewInt(1 << 8)
+	configInfoEncodedExperimentalFieldFullCodemode         = big.NewInt(1 << 9)
+	configInfoEncodedExperimentalFieldCodemodeRepl         = big.NewInt(1 << 10)
+	configInfoEncodedExperimentalFieldCodemodeAgents       = big.NewInt(1 << 11)
+	configInfoEncodedExperimentalFieldMachines             = big.NewInt(1 << 12)
+	configInfoEncodedExperimentalFieldHomeMemory           = big.NewInt(1 << 13)
+	configInfoEncodedExperimentalFieldProjectOverlay       = big.NewInt(1 << 14)
+	configInfoEncodedExperimentalFieldOpencodeAPI          = big.NewInt(1 << 15)
+	configInfoEncodedExperimentalFieldMcpSkills            = big.NewInt(1 << 16)
+	configInfoEncodedExperimentalFieldCompactionJobs       = big.NewInt(1 << 17)
+	configInfoEncodedExperimentalFieldSqliteFts            = big.NewInt(1 << 18)
+	configInfoEncodedExperimentalFieldLitellm              = big.NewInt(1 << 19)
+	configInfoEncodedExperimentalFieldBrowserStreamTunnel  = big.NewInt(1 << 20)
+	configInfoEncodedExperimentalFieldIdentities           = big.NewInt(1 << 21)
+	configInfoEncodedExperimentalFieldRichMedia            = big.NewInt(1 << 22)
+	configInfoEncodedExperimentalFieldMcpApps              = big.NewInt(1 << 23)
+	configInfoEncodedExperimentalFieldEnvSecrets           = big.NewInt(1 << 24)
+	configInfoEncodedExperimentalFieldVideoGenerate        = big.NewInt(1 << 25)
+	configInfoEncodedExperimentalFieldPartRows             = big.NewInt(1 << 26)
+	configInfoEncodedExperimentalFieldImageGenerate        = big.NewInt(1 << 27)
+	configInfoEncodedExperimentalFieldSubagentDepth        = big.NewInt(1 << 28)
+	configInfoEncodedExperimentalFieldLocationIdleTimeout  = big.NewInt(1 << 29)
+	configInfoEncodedExperimentalFieldMachineRelays        = big.NewInt(1 << 30)
+	configInfoEncodedExperimentalFieldPolicies             = big.NewInt(1 << 31)
 )
 
 type ConfigInfoEncodedExperimental struct {
@@ -2393,6 +2738,8 @@ type ConfigInfoEncodedExperimental struct {
 	MediaBlob            *bool                                             `json:"media_blob,omitempty" url:"media_blob,omitempty"`
 	Artifacts            *bool                                             `json:"artifacts,omitempty" url:"artifacts,omitempty"`
 	ConsoleWatches       *bool                                             `json:"console_watches,omitempty" url:"console_watches,omitempty"`
+	ModelPromotions      *bool                                             `json:"model_promotions,omitempty" url:"model_promotions,omitempty"`
+	ModelSpeeds          *bool                                             `json:"model_speeds,omitempty" url:"model_speeds,omitempty"`
 	FullCodemode         *bool                                             `json:"full_codemode,omitempty" url:"full_codemode,omitempty"`
 	CodemodeRepl         *bool                                             `json:"codemode_repl,omitempty" url:"codemode_repl,omitempty"`
 	CodemodeAgents       *bool                                             `json:"codemode_agents,omitempty" url:"codemode_agents,omitempty"`
@@ -2403,9 +2750,12 @@ type ConfigInfoEncodedExperimental struct {
 	McpSkills            *bool                                             `json:"mcp_skills,omitempty" url:"mcp_skills,omitempty"`
 	CompactionJobs       *bool                                             `json:"compaction_jobs,omitempty" url:"compaction_jobs,omitempty"`
 	SqliteFts            *bool                                             `json:"sqlite_fts,omitempty" url:"sqlite_fts,omitempty"`
-	GoogleAiPlan         *bool                                             `json:"google_ai_plan,omitempty" url:"google_ai_plan,omitempty"`
+	Litellm              *bool                                             `json:"litellm,omitempty" url:"litellm,omitempty"`
 	BrowserStreamTunnel  *bool                                             `json:"browser_stream_tunnel,omitempty" url:"browser_stream_tunnel,omitempty"`
+	Identities           *bool                                             `json:"identities,omitempty" url:"identities,omitempty"`
 	RichMedia            *bool                                             `json:"rich_media,omitempty" url:"rich_media,omitempty"`
+	McpApps              *bool                                             `json:"mcp_apps,omitempty" url:"mcp_apps,omitempty"`
+	EnvSecrets           *bool                                             `json:"env_secrets,omitempty" url:"env_secrets,omitempty"`
 	VideoGenerate        *ConfigInfoEncodedExperimentalVideoGenerate       `json:"video_generate,omitempty" url:"video_generate,omitempty"`
 	PartRows             *bool                                             `json:"part_rows,omitempty" url:"part_rows,omitempty"`
 	ImageGenerate        *ConfigInfoEncodedExperimentalImageGenerate       `json:"image_generate,omitempty" url:"image_generate,omitempty"`
@@ -2468,6 +2818,20 @@ func (c *ConfigInfoEncodedExperimental) GetConsoleWatches() *bool {
 		return nil
 	}
 	return c.ConsoleWatches
+}
+
+func (c *ConfigInfoEncodedExperimental) GetModelPromotions() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ModelPromotions
+}
+
+func (c *ConfigInfoEncodedExperimental) GetModelSpeeds() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ModelSpeeds
 }
 
 func (c *ConfigInfoEncodedExperimental) GetFullCodemode() *bool {
@@ -2540,11 +2904,11 @@ func (c *ConfigInfoEncodedExperimental) GetSqliteFts() *bool {
 	return c.SqliteFts
 }
 
-func (c *ConfigInfoEncodedExperimental) GetGoogleAiPlan() *bool {
+func (c *ConfigInfoEncodedExperimental) GetLitellm() *bool {
 	if c == nil {
 		return nil
 	}
-	return c.GoogleAiPlan
+	return c.Litellm
 }
 
 func (c *ConfigInfoEncodedExperimental) GetBrowserStreamTunnel() *bool {
@@ -2554,11 +2918,32 @@ func (c *ConfigInfoEncodedExperimental) GetBrowserStreamTunnel() *bool {
 	return c.BrowserStreamTunnel
 }
 
+func (c *ConfigInfoEncodedExperimental) GetIdentities() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.Identities
+}
+
 func (c *ConfigInfoEncodedExperimental) GetRichMedia() *bool {
 	if c == nil {
 		return nil
 	}
 	return c.RichMedia
+}
+
+func (c *ConfigInfoEncodedExperimental) GetMcpApps() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.McpApps
+}
+
+func (c *ConfigInfoEncodedExperimental) GetEnvSecrets() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.EnvSecrets
 }
 
 func (c *ConfigInfoEncodedExperimental) GetVideoGenerate() *ConfigInfoEncodedExperimentalVideoGenerate {
@@ -2673,6 +3058,20 @@ func (c *ConfigInfoEncodedExperimental) SetConsoleWatches(consoleWatches *bool) 
 	c.require(configInfoEncodedExperimentalFieldConsoleWatches)
 }
 
+// SetModelPromotions sets the ModelPromotions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetModelPromotions(modelPromotions *bool) {
+	c.ModelPromotions = modelPromotions
+	c.require(configInfoEncodedExperimentalFieldModelPromotions)
+}
+
+// SetModelSpeeds sets the ModelSpeeds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetModelSpeeds(modelSpeeds *bool) {
+	c.ModelSpeeds = modelSpeeds
+	c.require(configInfoEncodedExperimentalFieldModelSpeeds)
+}
+
 // SetFullCodemode sets the FullCodemode field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigInfoEncodedExperimental) SetFullCodemode(fullCodemode *bool) {
@@ -2743,11 +3142,11 @@ func (c *ConfigInfoEncodedExperimental) SetSqliteFts(sqliteFts *bool) {
 	c.require(configInfoEncodedExperimentalFieldSqliteFts)
 }
 
-// SetGoogleAiPlan sets the GoogleAiPlan field and marks it as non-optional;
+// SetLitellm sets the Litellm field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetGoogleAiPlan(googleAiPlan *bool) {
-	c.GoogleAiPlan = googleAiPlan
-	c.require(configInfoEncodedExperimentalFieldGoogleAiPlan)
+func (c *ConfigInfoEncodedExperimental) SetLitellm(litellm *bool) {
+	c.Litellm = litellm
+	c.require(configInfoEncodedExperimentalFieldLitellm)
 }
 
 // SetBrowserStreamTunnel sets the BrowserStreamTunnel field and marks it as non-optional;
@@ -2757,11 +3156,32 @@ func (c *ConfigInfoEncodedExperimental) SetBrowserStreamTunnel(browserStreamTunn
 	c.require(configInfoEncodedExperimentalFieldBrowserStreamTunnel)
 }
 
+// SetIdentities sets the Identities field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetIdentities(identities *bool) {
+	c.Identities = identities
+	c.require(configInfoEncodedExperimentalFieldIdentities)
+}
+
 // SetRichMedia sets the RichMedia field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigInfoEncodedExperimental) SetRichMedia(richMedia *bool) {
 	c.RichMedia = richMedia
 	c.require(configInfoEncodedExperimentalFieldRichMedia)
+}
+
+// SetMcpApps sets the McpApps field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetMcpApps(mcpApps *bool) {
+	c.McpApps = mcpApps
+	c.require(configInfoEncodedExperimentalFieldMcpApps)
+}
+
+// SetEnvSecrets sets the EnvSecrets field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetEnvSecrets(envSecrets *bool) {
+	c.EnvSecrets = envSecrets
+	c.require(configInfoEncodedExperimentalFieldEnvSecrets)
 }
 
 // SetVideoGenerate sets the VideoGenerate field and marks it as non-optional;
@@ -3874,6 +4294,123 @@ func (c *ConfigInfoEncodedFormatter) Accept(visitor ConfigInfoEncodedFormatterVi
 		return visitor.VisitStringConfigFormatterEntryEncodedMap(c.StringConfigFormatterEntryEncodedMap)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
+}
+
+type ConfigInfoEncodedIdentitiesValue struct {
+	Type    string
+	Oidc    *ConfigIdentityOidcEncoded
+	Command *ConfigIdentityCommandEncoded
+}
+
+func (c *ConfigInfoEncodedIdentitiesValue) GetType() string {
+	if c == nil {
+		return ""
+	}
+	return c.Type
+}
+
+func (c *ConfigInfoEncodedIdentitiesValue) GetOidc() *ConfigIdentityOidcEncoded {
+	if c == nil {
+		return nil
+	}
+	return c.Oidc
+}
+
+func (c *ConfigInfoEncodedIdentitiesValue) GetCommand() *ConfigIdentityCommandEncoded {
+	if c == nil {
+		return nil
+	}
+	return c.Command
+}
+
+func (c *ConfigInfoEncodedIdentitiesValue) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	c.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", c)
+	}
+	switch unmarshaler.Type {
+	case "oidc":
+		value := new(ConfigIdentityOidcEncoded)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Oidc = value
+	case "command":
+		value := new(ConfigIdentityCommandEncoded)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		c.Command = value
+	}
+	return nil
+}
+
+func (c ConfigInfoEncodedIdentitiesValue) MarshalJSON() ([]byte, error) {
+	if err := c.validate(); err != nil {
+		return nil, err
+	}
+	if c.Oidc != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Oidc, "type", "oidc")
+	}
+	if c.Command != nil {
+		return internal.MarshalJSONWithExtraProperty(c.Command, "type", "command")
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+type ConfigInfoEncodedIdentitiesValueVisitor interface {
+	VisitOidc(*ConfigIdentityOidcEncoded) error
+	VisitCommand(*ConfigIdentityCommandEncoded) error
+}
+
+func (c *ConfigInfoEncodedIdentitiesValue) Accept(visitor ConfigInfoEncodedIdentitiesValueVisitor) error {
+	if c.Oidc != nil {
+		return visitor.VisitOidc(c.Oidc)
+	}
+	if c.Command != nil {
+		return visitor.VisitCommand(c.Command)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", c)
+}
+
+func (c *ConfigInfoEncodedIdentitiesValue) validate() error {
+	if c == nil {
+		return fmt.Errorf("type %T is nil", c)
+	}
+	var fields []string
+	if c.Oidc != nil {
+		fields = append(fields, "oidc")
+	}
+	if c.Command != nil {
+		fields = append(fields, "command")
+	}
+	if len(fields) == 0 {
+		if c.Type != "" {
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", c, c.Type)
+		}
+		return fmt.Errorf("type %T is empty", c)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", c, fields)
+	}
+	if c.Type != "" {
+		field := fields[0]
+		if c.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				c,
+				c.Type,
+				c,
+			)
+		}
+	}
+	return nil
 }
 
 type ConfigInfoEncodedLsp struct {
@@ -7175,7 +7712,8 @@ var (
 	configProviderEncodedFieldSettings      = big.NewInt(1 << 5)
 	configProviderEncodedFieldHeaders       = big.NewInt(1 << 6)
 	configProviderEncodedFieldBody          = big.NewInt(1 << 7)
-	configProviderEncodedFieldModels        = big.NewInt(1 << 8)
+	configProviderEncodedFieldIdentity      = big.NewInt(1 << 8)
+	configProviderEncodedFieldModels        = big.NewInt(1 << 9)
 )
 
 type ConfigProviderEncoded struct {
@@ -7187,6 +7725,7 @@ type ConfigProviderEncoded struct {
 	Settings      *ConfigProviderSettings        `json:"settings,omitempty" url:"settings,omitempty"`
 	Headers       map[string]string              `json:"headers,omitempty" url:"headers,omitempty"`
 	Body          map[string]any                 `json:"body,omitempty" url:"body,omitempty"`
+	Identity      *string                        `json:"identity,omitempty" url:"identity,omitempty"`
 	Models        map[string]*ConfigModelEncoded `json:"models,omitempty" url:"models,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -7250,6 +7789,13 @@ func (c *ConfigProviderEncoded) GetBody() map[string]any {
 		return nil
 	}
 	return c.Body
+}
+
+func (c *ConfigProviderEncoded) GetIdentity() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Identity
 }
 
 func (c *ConfigProviderEncoded) GetModels() map[string]*ConfigModelEncoded {
@@ -7327,6 +7873,13 @@ func (c *ConfigProviderEncoded) SetHeaders(headers map[string]string) {
 func (c *ConfigProviderEncoded) SetBody(body map[string]any) {
 	c.Body = body
 	c.require(configProviderEncodedFieldBody)
+}
+
+// SetIdentity sets the Identity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigProviderEncoded) SetIdentity(identity *string) {
+	c.Identity = identity
+	c.require(configProviderEncodedFieldIdentity)
 }
 
 // SetModels sets the Models field and marks it as non-optional;
@@ -8978,17 +9531,19 @@ var (
 	mcpRemoteConfigEncodedFieldURL      = big.NewInt(1 << 0)
 	mcpRemoteConfigEncodedFieldHeaders  = big.NewInt(1 << 1)
 	mcpRemoteConfigEncodedFieldOauth    = big.NewInt(1 << 2)
-	mcpRemoteConfigEncodedFieldDisabled = big.NewInt(1 << 3)
-	mcpRemoteConfigEncodedFieldCodemode = big.NewInt(1 << 4)
-	mcpRemoteConfigEncodedFieldTimeout  = big.NewInt(1 << 5)
-	mcpRemoteConfigEncodedFieldProtocol = big.NewInt(1 << 6)
-	mcpRemoteConfigEncodedFieldPool     = big.NewInt(1 << 7)
+	mcpRemoteConfigEncodedFieldIdentity = big.NewInt(1 << 3)
+	mcpRemoteConfigEncodedFieldDisabled = big.NewInt(1 << 4)
+	mcpRemoteConfigEncodedFieldCodemode = big.NewInt(1 << 5)
+	mcpRemoteConfigEncodedFieldTimeout  = big.NewInt(1 << 6)
+	mcpRemoteConfigEncodedFieldProtocol = big.NewInt(1 << 7)
+	mcpRemoteConfigEncodedFieldPool     = big.NewInt(1 << 8)
 )
 
 type McpRemoteConfigEncoded struct {
 	URL      string                         `json:"url" url:"url"`
 	Headers  map[string]string              `json:"headers,omitempty" url:"headers,omitempty"`
 	Oauth    *McpRemoteConfigEncodedOauth   `json:"oauth,omitempty" url:"oauth,omitempty"`
+	Identity *string                        `json:"identity,omitempty" url:"identity,omitempty"`
 	Disabled *bool                          `json:"disabled,omitempty" url:"disabled,omitempty"`
 	Codemode *bool                          `json:"codemode,omitempty" url:"codemode,omitempty"`
 	Timeout  *McpRemoteConfigEncodedTimeout `json:"timeout,omitempty" url:"timeout,omitempty"`
@@ -9021,6 +9576,13 @@ func (m *McpRemoteConfigEncoded) GetOauth() *McpRemoteConfigEncodedOauth {
 		return nil
 	}
 	return m.Oauth
+}
+
+func (m *McpRemoteConfigEncoded) GetIdentity() *string {
+	if m == nil {
+		return nil
+	}
+	return m.Identity
 }
 
 func (m *McpRemoteConfigEncoded) GetDisabled() *bool {
@@ -9091,6 +9653,13 @@ func (m *McpRemoteConfigEncoded) SetHeaders(headers map[string]string) {
 func (m *McpRemoteConfigEncoded) SetOauth(oauth *McpRemoteConfigEncodedOauth) {
 	m.Oauth = oauth
 	m.require(mcpRemoteConfigEncodedFieldOauth)
+}
+
+// SetIdentity sets the Identity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *McpRemoteConfigEncoded) SetIdentity(identity *string) {
+	m.Identity = identity
+	m.require(mcpRemoteConfigEncodedFieldIdentity)
 }
 
 // SetDisabled sets the Disabled field and marks it as non-optional;

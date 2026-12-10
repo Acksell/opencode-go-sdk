@@ -166,19 +166,21 @@ var (
 	providerInfoFieldSettings      = big.NewInt(1 << 7)
 	providerInfoFieldHeaders       = big.NewInt(1 << 8)
 	providerInfoFieldBody          = big.NewInt(1 << 9)
+	providerInfoFieldExperimental  = big.NewInt(1 << 10)
 )
 
 type ProviderInfo struct {
-	ID            ProviderID             `json:"id" url:"id"`
-	Canonical     *ProviderID            `json:"canonical,omitempty" url:"canonical,omitempty"`
-	IntegrationID *IntegrationID         `json:"integrationID,omitempty" url:"integrationID,omitempty"`
-	Name          string                 `json:"name" url:"name"`
-	Activation    ProviderInfoActivation `json:"activation" url:"activation"`
-	Package       string                 `json:"package" url:"package"`
-	Compatibility *ProviderCompatibility `json:"compatibility,omitempty" url:"compatibility,omitempty"`
-	Settings      *ProviderSettings      `json:"settings,omitempty" url:"settings,omitempty"`
-	Headers       map[string]string      `json:"headers,omitempty" url:"headers,omitempty"`
-	Body          map[string]any         `json:"body,omitempty" url:"body,omitempty"`
+	ID            ProviderID                `json:"id" url:"id"`
+	Canonical     *ProviderID               `json:"canonical,omitempty" url:"canonical,omitempty"`
+	IntegrationID *IntegrationID            `json:"integrationID,omitempty" url:"integrationID,omitempty"`
+	Name          string                    `json:"name" url:"name"`
+	Activation    ProviderInfoActivation    `json:"activation" url:"activation"`
+	Package       string                    `json:"package" url:"package"`
+	Compatibility *ProviderCompatibility    `json:"compatibility,omitempty" url:"compatibility,omitempty"`
+	Settings      *ProviderSettings         `json:"settings,omitempty" url:"settings,omitempty"`
+	Headers       map[string]string         `json:"headers,omitempty" url:"headers,omitempty"`
+	Body          map[string]any            `json:"body,omitempty" url:"body,omitempty"`
+	Experimental  *ProviderInfoExperimental `json:"experimental,omitempty" url:"experimental,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -255,6 +257,13 @@ func (p *ProviderInfo) GetBody() map[string]any {
 		return nil
 	}
 	return p.Body
+}
+
+func (p *ProviderInfo) GetExperimental() *ProviderInfoExperimental {
+	if p == nil {
+		return nil
+	}
+	return p.Experimental
 }
 
 func (p *ProviderInfo) GetExtraProperties() map[string]interface{} {
@@ -341,6 +350,13 @@ func (p *ProviderInfo) SetBody(body map[string]any) {
 	p.require(providerInfoFieldBody)
 }
 
+// SetExperimental sets the Experimental field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProviderInfo) SetExperimental(experimental *ProviderInfoExperimental) {
+	p.Experimental = experimental
+	p.require(providerInfoFieldExperimental)
+}
+
 func (p *ProviderInfo) UnmarshalJSON(data []byte) error {
 	type unmarshaler ProviderInfo
 	var value unmarshaler
@@ -406,6 +422,90 @@ func NewProviderInfoActivationFromString(s string) (ProviderInfoActivation, erro
 
 func (p ProviderInfoActivation) Ptr() *ProviderInfoActivation {
 	return &p
+}
+
+var (
+	providerInfoExperimentalFieldIdentity = big.NewInt(1 << 0)
+)
+
+type ProviderInfoExperimental struct {
+	Identity *string `json:"identity,omitempty" url:"identity,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *ProviderInfoExperimental) GetIdentity() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Identity
+}
+
+func (p *ProviderInfoExperimental) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *ProviderInfoExperimental) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetIdentity sets the Identity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *ProviderInfoExperimental) SetIdentity(identity *string) {
+	p.Identity = identity
+	p.require(providerInfoExperimentalFieldIdentity)
+}
+
+func (p *ProviderInfoExperimental) UnmarshalJSON(data []byte) error {
+	type unmarshaler ProviderInfoExperimental
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = ProviderInfoExperimental(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *ProviderInfoExperimental) MarshalJSON() ([]byte, error) {
+	type embed ProviderInfoExperimental
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *ProviderInfoExperimental) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
 }
 
 var (

@@ -8513,6 +8513,7 @@
                     "websearch.updated",
                     "experimental.push.updated",
                     "artifact.updated",
+                    "env_secret.updated",
                     "session.status",
                     "session.idle",
                     "tui.prompt.append",
@@ -8627,6 +8628,7 @@
                           "websearch.updated",
                           "experimental.push.updated",
                           "artifact.updated",
+                          "env_secret.updated",
                           "session.status",
                           "session.idle",
                           "tui.prompt.append",
@@ -11259,6 +11261,89 @@
         },
         "additionalProperties": false
       },
+      "Config.Identity.CommandEncoded": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "command"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Name shown in messages, such as Acme SSO."
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Program and arguments that print a token: either the bare token, or JSON with \"token\" and an optional \"expires_at\" (ISO 8601 or Unix seconds). Runs on the machine running the opencode server."
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "command"
+        ],
+        "additionalProperties": false
+      },
+      "Config.Identity.OidcEncoded": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "oidc"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "description": "Name of the sign-in, such as Acme SSO. Providers offer it as \"Sign in with <name>\" in /connect."
+          },
+          "issuer": {
+            "type": "string",
+            "description": "OpenID Connect issuer URL. Its endpoints are discovered from /.well-known/openid-configuration."
+          },
+          "client_id": {
+            "type": "string",
+            "description": "Client ID registered with the identity provider."
+          },
+          "client_secret": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          },
+          "token": {
+            "$ref": "#/components/schemas/Config.Identity.Token"
+          },
+          "callback_port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "redirect_uri": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "name",
+          "issuer",
+          "client_id"
+        ],
+        "additionalProperties": false
+      },
+      "Config.Identity.Token": {
+        "type": "string",
+        "enum": [
+          "access",
+          "id"
+        ],
+        "description": "Which token to send: \"access\" (default), the access token, or \"id\", the OpenID Connect ID token, for gateways that validate ID tokens."
+      },
       "Config.InfoEncoded": {
         "type": "object",
         "properties": {
@@ -11655,6 +11740,26 @@
               "$ref": "#/components/schemas/Config.ProviderEncoded"
             }
           },
+          "identities": {
+            "type": "object",
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/Config.Identity.OidcEncoded"
+                },
+                {
+                  "$ref": "#/components/schemas/Config.Identity.CommandEncoded"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "type",
+                "mapping": {
+                  "oidc": "#/components/schemas/Config.Identity.OidcEncoded",
+                  "command": "#/components/schemas/Config.Identity.CommandEncoded"
+                }
+              }
+            }
+          },
           "experimental": {
             "type": "object",
             "properties": {
@@ -11677,6 +11782,12 @@
                 "type": "boolean"
               },
               "console_watches": {
+                "type": "boolean"
+              },
+              "model_promotions": {
+                "type": "boolean"
+              },
+              "model_speeds": {
                 "type": "boolean"
               },
               "full_codemode": {
@@ -11709,13 +11820,22 @@
               "sqlite_fts": {
                 "type": "boolean"
               },
-              "google_ai_plan": {
+              "litellm": {
                 "type": "boolean"
               },
               "browser_stream_tunnel": {
                 "type": "boolean"
               },
+              "identities": {
+                "type": "boolean"
+              },
               "rich_media": {
+                "type": "boolean"
+              },
+              "mcp_apps": {
+                "type": "boolean"
+              },
+              "env_secrets": {
                 "type": "boolean"
               },
               "video_generate": {
@@ -12287,6 +12407,9 @@
           "body": {
             "type": "object"
           },
+          "identity": {
+            "type": "string"
+          },
           "models": {
             "type": "object",
             "additionalProperties": {
@@ -12401,6 +12524,15 @@
           },
           "status": {
             "$ref": "#/components/schemas/Connection.Status"
+          },
+          "experimental": {
+            "type": "object",
+            "properties": {
+              "identity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
@@ -12632,6 +12764,19 @@
             "external": "#/components/schemas/Credential.External"
           }
         }
+      },
+      "EnvSecret.Name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 128,
+        "description": "POSIX-style uppercase environment variable name (e.g. ELEVENLABS_API_KEY)."
+      },
+      "EnvSecret.Scope": {
+        "type": "string",
+        "enum": [
+          "global",
+          "project"
+        ]
       },
       "Event.ID": {
         "type": "string",
@@ -15174,6 +15319,9 @@
               }
             ]
           },
+          "identity": {
+            "type": "string"
+          },
           "disabled": {
             "type": "boolean"
           },
@@ -15611,6 +15759,18 @@
               "$ref": "#/components/schemas/Model.Variant"
             }
           },
+          "experimental": {
+            "type": "object",
+            "properties": {
+              "speed": {
+                "$ref": "#/components/schemas/Model.Speed"
+              },
+              "promotion": {
+                "$ref": "#/components/schemas/Model.Promotion"
+              }
+            },
+            "additionalProperties": false
+          },
           "time": {
             "type": "object",
             "properties": {
@@ -15697,6 +15857,22 @@
           "root"
         ]
       },
+      "Model.Promotion": {
+        "type": "object",
+        "properties": {
+          "factor": {
+            "type": "number"
+          },
+          "until": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "factor",
+          "until"
+        ],
+        "additionalProperties": false
+      },
       "Model.ReasoningField": {
         "anyOf": [
           {
@@ -15750,6 +15926,26 @@
             "additionalProperties": {}
           }
         ]
+      },
+      "Model.Speed": {
+        "type": "object",
+        "properties": {
+          "base": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "faster": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "base",
+          "id",
+          "faster"
+        ],
+        "additionalProperties": false
       },
       "Model.Type": {
         "anyOf": [
@@ -16660,6 +16856,15 @@
           },
           "body": {
             "type": "object"
+          },
+          "experimental": {
+            "type": "object",
+            "properties": {
+              "identity": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
           }
         },
         "required": [
@@ -20544,6 +20749,9 @@
             "$ref": "#/components/schemas/artifact.updated"
           },
           {
+            "$ref": "#/components/schemas/env_secret.updated"
+          },
+          {
             "$ref": "#/components/schemas/SessionStatusUpdated"
           },
           {
@@ -20684,6 +20892,7 @@
             "websearch.updated": "#/components/schemas/websearch.updated",
             "experimental.push.updated": "#/components/schemas/experimental.push.updated",
             "artifact.updated": "#/components/schemas/artifact.updated",
+            "env_secret.updated": "#/components/schemas/env_secret.updated",
             "session.status": "#/components/schemas/SessionStatusUpdated",
             "session.idle": "#/components/schemas/session.idle",
             "tui.prompt.append": "#/components/schemas/tui.prompt.append",
@@ -21239,6 +21448,55 @@
             "required": [
               "integrationID",
               "credentialID"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "created",
+          "type",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "env_secret.updated": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Event.ID"
+          },
+          "created": {
+            "type": "number"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "env_secret.updated"
+            ]
+          },
+          "location": {
+            "$ref": "#/components/schemas/Location.Ref"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/components/schemas/EnvSecret.Name"
+              },
+              "scope": {
+                "$ref": "#/components/schemas/EnvSecret.Scope"
+              },
+              "projectID": {
+                "$ref": "#/components/schemas/Project.ID"
+              }
+            },
+            "required": [
+              "name",
+              "scope"
             ],
             "additionalProperties": false
           }

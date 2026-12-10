@@ -644,17 +644,19 @@ func (i *IntegrationOauthStatusRequest) SetLocation(location *IntegrationOauthSt
 }
 
 var (
-	connectionCredentialInfoFieldID     = big.NewInt(1 << 0)
-	connectionCredentialInfoFieldLabel  = big.NewInt(1 << 1)
-	connectionCredentialInfoFieldMethod = big.NewInt(1 << 2)
-	connectionCredentialInfoFieldStatus = big.NewInt(1 << 3)
+	connectionCredentialInfoFieldID           = big.NewInt(1 << 0)
+	connectionCredentialInfoFieldLabel        = big.NewInt(1 << 1)
+	connectionCredentialInfoFieldMethod       = big.NewInt(1 << 2)
+	connectionCredentialInfoFieldStatus       = big.NewInt(1 << 3)
+	connectionCredentialInfoFieldExperimental = big.NewInt(1 << 4)
 )
 
 type ConnectionCredentialInfo struct {
-	ID     CredentialID                   `json:"id" url:"id"`
-	Label  string                         `json:"label" url:"label"`
-	Method ConnectionCredentialInfoMethod `json:"method" url:"method"`
-	Status *ConnectionStatus              `json:"status,omitempty" url:"status,omitempty"`
+	ID           CredentialID                          `json:"id" url:"id"`
+	Label        string                                `json:"label" url:"label"`
+	Method       ConnectionCredentialInfoMethod        `json:"method" url:"method"`
+	Status       *ConnectionStatus                     `json:"status,omitempty" url:"status,omitempty"`
+	Experimental *ConnectionCredentialInfoExperimental `json:"experimental,omitempty" url:"experimental,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -689,6 +691,13 @@ func (c *ConnectionCredentialInfo) GetStatus() *ConnectionStatus {
 		return nil
 	}
 	return c.Status
+}
+
+func (c *ConnectionCredentialInfo) GetExperimental() *ConnectionCredentialInfoExperimental {
+	if c == nil {
+		return nil
+	}
+	return c.Experimental
 }
 
 func (c *ConnectionCredentialInfo) GetExtraProperties() map[string]interface{} {
@@ -733,6 +742,13 @@ func (c *ConnectionCredentialInfo) SetStatus(status *ConnectionStatus) {
 	c.require(connectionCredentialInfoFieldStatus)
 }
 
+// SetExperimental sets the Experimental field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionCredentialInfo) SetExperimental(experimental *ConnectionCredentialInfoExperimental) {
+	c.Experimental = experimental
+	c.require(connectionCredentialInfoFieldExperimental)
+}
+
 func (c *ConnectionCredentialInfo) UnmarshalJSON(data []byte) error {
 	type unmarshaler ConnectionCredentialInfo
 	var value unmarshaler
@@ -761,6 +777,90 @@ func (c *ConnectionCredentialInfo) MarshalJSON() ([]byte, error) {
 }
 
 func (c *ConnectionCredentialInfo) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	connectionCredentialInfoExperimentalFieldIdentity = big.NewInt(1 << 0)
+)
+
+type ConnectionCredentialInfoExperimental struct {
+	Identity *string `json:"identity,omitempty" url:"identity,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *ConnectionCredentialInfoExperimental) GetIdentity() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Identity
+}
+
+func (c *ConnectionCredentialInfoExperimental) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *ConnectionCredentialInfoExperimental) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetIdentity sets the Identity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConnectionCredentialInfoExperimental) SetIdentity(identity *string) {
+	c.Identity = identity
+	c.require(connectionCredentialInfoExperimentalFieldIdentity)
+}
+
+func (c *ConnectionCredentialInfoExperimental) UnmarshalJSON(data []byte) error {
+	type unmarshaler ConnectionCredentialInfoExperimental
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = ConnectionCredentialInfoExperimental(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *ConnectionCredentialInfoExperimental) MarshalJSON() ([]byte, error) {
+	type embed ConnectionCredentialInfoExperimental
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *ConnectionCredentialInfoExperimental) String() string {
 	if c == nil {
 		return "<nil>"
 	}

@@ -671,33 +671,35 @@ var (
 	modelInfoFieldBody          = big.NewInt(1 << 11)
 	modelInfoFieldCapabilities  = big.NewInt(1 << 12)
 	modelInfoFieldVariants      = big.NewInt(1 << 13)
-	modelInfoFieldTime          = big.NewInt(1 << 14)
-	modelInfoFieldCost          = big.NewInt(1 << 15)
-	modelInfoFieldStatus        = big.NewInt(1 << 16)
-	modelInfoFieldEnabled       = big.NewInt(1 << 17)
-	modelInfoFieldLimit         = big.NewInt(1 << 18)
+	modelInfoFieldExperimental  = big.NewInt(1 << 14)
+	modelInfoFieldTime          = big.NewInt(1 << 15)
+	modelInfoFieldCost          = big.NewInt(1 << 16)
+	modelInfoFieldStatus        = big.NewInt(1 << 17)
+	modelInfoFieldEnabled       = big.NewInt(1 << 18)
+	modelInfoFieldLimit         = big.NewInt(1 << 19)
 )
 
 type ModelInfo struct {
-	ID            string              `json:"id" url:"id"`
-	ModelID       string              `json:"modelID" url:"modelID"`
-	ProviderID    ProviderID          `json:"providerID" url:"providerID"`
-	Canonical     *ProviderID         `json:"canonical,omitempty" url:"canonical,omitempty"`
-	Type          *ModelType          `json:"type,omitempty" url:"type,omitempty"`
-	Family        *string             `json:"family,omitempty" url:"family,omitempty"`
-	Name          string              `json:"name" url:"name"`
-	Compatibility *ModelCompatibility `json:"compatibility,omitempty" url:"compatibility,omitempty"`
-	Package       *string             `json:"package,omitempty" url:"package,omitempty"`
-	Settings      *ModelSettings      `json:"settings,omitempty" url:"settings,omitempty"`
-	Headers       map[string]string   `json:"headers,omitempty" url:"headers,omitempty"`
-	Body          map[string]any      `json:"body,omitempty" url:"body,omitempty"`
-	Capabilities  *ModelCapabilities  `json:"capabilities" url:"capabilities"`
-	Variants      []*ModelVariant     `json:"variants" url:"variants"`
-	Time          *ModelInfoTime      `json:"time" url:"time"`
-	Cost          []*ModelCost        `json:"cost" url:"cost"`
-	Status        ModelInfoStatus     `json:"status" url:"status"`
-	Enabled       bool                `json:"enabled" url:"enabled"`
-	Limit         *ModelInfoLimit     `json:"limit" url:"limit"`
+	ID            string                 `json:"id" url:"id"`
+	ModelID       string                 `json:"modelID" url:"modelID"`
+	ProviderID    ProviderID             `json:"providerID" url:"providerID"`
+	Canonical     *ProviderID            `json:"canonical,omitempty" url:"canonical,omitempty"`
+	Type          *ModelType             `json:"type,omitempty" url:"type,omitempty"`
+	Family        *string                `json:"family,omitempty" url:"family,omitempty"`
+	Name          string                 `json:"name" url:"name"`
+	Compatibility *ModelCompatibility    `json:"compatibility,omitempty" url:"compatibility,omitempty"`
+	Package       *string                `json:"package,omitempty" url:"package,omitempty"`
+	Settings      *ModelSettings         `json:"settings,omitempty" url:"settings,omitempty"`
+	Headers       map[string]string      `json:"headers,omitempty" url:"headers,omitempty"`
+	Body          map[string]any         `json:"body,omitempty" url:"body,omitempty"`
+	Capabilities  *ModelCapabilities     `json:"capabilities" url:"capabilities"`
+	Variants      []*ModelVariant        `json:"variants" url:"variants"`
+	Experimental  *ModelInfoExperimental `json:"experimental,omitempty" url:"experimental,omitempty"`
+	Time          *ModelInfoTime         `json:"time" url:"time"`
+	Cost          []*ModelCost           `json:"cost" url:"cost"`
+	Status        ModelInfoStatus        `json:"status" url:"status"`
+	Enabled       bool                   `json:"enabled" url:"enabled"`
+	Limit         *ModelInfoLimit        `json:"limit" url:"limit"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -802,6 +804,13 @@ func (m *ModelInfo) GetVariants() []*ModelVariant {
 		return nil
 	}
 	return m.Variants
+}
+
+func (m *ModelInfo) GetExperimental() *ModelInfoExperimental {
+	if m == nil {
+		return nil
+	}
+	return m.Experimental
 }
 
 func (m *ModelInfo) GetTime() *ModelInfoTime {
@@ -951,6 +960,13 @@ func (m *ModelInfo) SetVariants(variants []*ModelVariant) {
 	m.require(modelInfoFieldVariants)
 }
 
+// SetExperimental sets the Experimental field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelInfo) SetExperimental(experimental *ModelInfoExperimental) {
+	m.Experimental = experimental
+	m.require(modelInfoFieldExperimental)
+}
+
 // SetTime sets the Time field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (m *ModelInfo) SetTime(time *ModelInfoTime) {
@@ -1014,6 +1030,106 @@ func (m *ModelInfo) MarshalJSON() ([]byte, error) {
 }
 
 func (m *ModelInfo) String() string {
+	if m == nil {
+		return "<nil>"
+	}
+	if len(m.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(m); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", m)
+}
+
+var (
+	modelInfoExperimentalFieldSpeed     = big.NewInt(1 << 0)
+	modelInfoExperimentalFieldPromotion = big.NewInt(1 << 1)
+)
+
+type ModelInfoExperimental struct {
+	Speed     *ModelSpeed     `json:"speed,omitempty" url:"speed,omitempty"`
+	Promotion *ModelPromotion `json:"promotion,omitempty" url:"promotion,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (m *ModelInfoExperimental) GetSpeed() *ModelSpeed {
+	if m == nil {
+		return nil
+	}
+	return m.Speed
+}
+
+func (m *ModelInfoExperimental) GetPromotion() *ModelPromotion {
+	if m == nil {
+		return nil
+	}
+	return m.Promotion
+}
+
+func (m *ModelInfoExperimental) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
+	return m.extraProperties
+}
+
+func (m *ModelInfoExperimental) require(field *big.Int) {
+	if m.explicitFields == nil {
+		m.explicitFields = big.NewInt(0)
+	}
+	m.explicitFields.Or(m.explicitFields, field)
+}
+
+// SetSpeed sets the Speed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelInfoExperimental) SetSpeed(speed *ModelSpeed) {
+	m.Speed = speed
+	m.require(modelInfoExperimentalFieldSpeed)
+}
+
+// SetPromotion sets the Promotion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelInfoExperimental) SetPromotion(promotion *ModelPromotion) {
+	m.Promotion = promotion
+	m.require(modelInfoExperimentalFieldPromotion)
+}
+
+func (m *ModelInfoExperimental) UnmarshalJSON(data []byte) error {
+	type unmarshaler ModelInfoExperimental
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*m = ModelInfoExperimental(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *m)
+	if err != nil {
+		return err
+	}
+	m.extraProperties = extraProperties
+	m.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (m *ModelInfoExperimental) MarshalJSON() ([]byte, error) {
+	type embed ModelInfoExperimental
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*m),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (m *ModelInfoExperimental) String() string {
 	if m == nil {
 		return "<nil>"
 	}
@@ -1421,6 +1537,106 @@ func (m *ModelListRequestTypes) Accept(visitor ModelListRequestTypesVisitor) err
 }
 
 var (
+	modelPromotionFieldFactor = big.NewInt(1 << 0)
+	modelPromotionFieldUntil  = big.NewInt(1 << 1)
+)
+
+type ModelPromotion struct {
+	Factor float64 `json:"factor" url:"factor"`
+	Until  string  `json:"until" url:"until"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (m *ModelPromotion) GetFactor() float64 {
+	if m == nil {
+		return 0
+	}
+	return m.Factor
+}
+
+func (m *ModelPromotion) GetUntil() string {
+	if m == nil {
+		return ""
+	}
+	return m.Until
+}
+
+func (m *ModelPromotion) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
+	return m.extraProperties
+}
+
+func (m *ModelPromotion) require(field *big.Int) {
+	if m.explicitFields == nil {
+		m.explicitFields = big.NewInt(0)
+	}
+	m.explicitFields.Or(m.explicitFields, field)
+}
+
+// SetFactor sets the Factor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelPromotion) SetFactor(factor float64) {
+	m.Factor = factor
+	m.require(modelPromotionFieldFactor)
+}
+
+// SetUntil sets the Until field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelPromotion) SetUntil(until string) {
+	m.Until = until
+	m.require(modelPromotionFieldUntil)
+}
+
+func (m *ModelPromotion) UnmarshalJSON(data []byte) error {
+	type unmarshaler ModelPromotion
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*m = ModelPromotion(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *m)
+	if err != nil {
+		return err
+	}
+	m.extraProperties = extraProperties
+	m.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (m *ModelPromotion) MarshalJSON() ([]byte, error) {
+	type embed ModelPromotion
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*m),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (m *ModelPromotion) String() string {
+	if m == nil {
+		return "<nil>"
+	}
+	if len(m.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(m); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", m)
+}
+
+var (
 	modelSettingsFieldCompaction = big.NewInt(1 << 0)
 	modelSettingsFieldCache      = big.NewInt(1 << 1)
 	modelSettingsFieldEncoding   = big.NewInt(1 << 2)
@@ -1522,6 +1738,122 @@ func (m *ModelSettings) MarshalJSON() ([]byte, error) {
 }
 
 func (m *ModelSettings) String() string {
+	if m == nil {
+		return "<nil>"
+	}
+	if len(m.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(m); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", m)
+}
+
+var (
+	modelSpeedFieldBase   = big.NewInt(1 << 0)
+	modelSpeedFieldID     = big.NewInt(1 << 1)
+	modelSpeedFieldFaster = big.NewInt(1 << 2)
+)
+
+type ModelSpeed struct {
+	Base   string `json:"base" url:"base"`
+	ID     string `json:"id" url:"id"`
+	Faster bool   `json:"faster" url:"faster"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (m *ModelSpeed) GetBase() string {
+	if m == nil {
+		return ""
+	}
+	return m.Base
+}
+
+func (m *ModelSpeed) GetID() string {
+	if m == nil {
+		return ""
+	}
+	return m.ID
+}
+
+func (m *ModelSpeed) GetFaster() bool {
+	if m == nil {
+		return false
+	}
+	return m.Faster
+}
+
+func (m *ModelSpeed) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
+	return m.extraProperties
+}
+
+func (m *ModelSpeed) require(field *big.Int) {
+	if m.explicitFields == nil {
+		m.explicitFields = big.NewInt(0)
+	}
+	m.explicitFields.Or(m.explicitFields, field)
+}
+
+// SetBase sets the Base field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelSpeed) SetBase(base string) {
+	m.Base = base
+	m.require(modelSpeedFieldBase)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelSpeed) SetID(id string) {
+	m.ID = id
+	m.require(modelSpeedFieldID)
+}
+
+// SetFaster sets the Faster field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelSpeed) SetFaster(faster bool) {
+	m.Faster = faster
+	m.require(modelSpeedFieldFaster)
+}
+
+func (m *ModelSpeed) UnmarshalJSON(data []byte) error {
+	type unmarshaler ModelSpeed
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*m = ModelSpeed(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *m)
+	if err != nil {
+		return err
+	}
+	m.extraProperties = extraProperties
+	m.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (m *ModelSpeed) MarshalJSON() ([]byte, error) {
+	type embed ModelSpeed
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*m),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (m *ModelSpeed) String() string {
 	if m == nil {
 		return "<nil>"
 	}
