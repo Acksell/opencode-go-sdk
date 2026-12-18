@@ -13,6 +13,110 @@ type AbsolutePath = string
 
 type AgentID = string
 
+// A stored blob, such as a generated video or an uploaded image
+type BlobID = string
+
+// Display size in pixels, rotation applied, read from the bytes when stored
+var (
+	blobSizeFieldWidth  = big.NewInt(1 << 0)
+	blobSizeFieldHeight = big.NewInt(1 << 1)
+)
+
+type BlobSize struct {
+	Width  float64 `json:"width" url:"width"`
+	Height float64 `json:"height" url:"height"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BlobSize) GetWidth() float64 {
+	if b == nil {
+		return 0
+	}
+	return b.Width
+}
+
+func (b *BlobSize) GetHeight() float64 {
+	if b == nil {
+		return 0
+	}
+	return b.Height
+}
+
+func (b *BlobSize) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BlobSize) require(field *big.Int) {
+	if b.explicitFields == nil {
+		b.explicitFields = big.NewInt(0)
+	}
+	b.explicitFields.Or(b.explicitFields, field)
+}
+
+// SetWidth sets the Width field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BlobSize) SetWidth(width float64) {
+	b.Width = width
+	b.require(blobSizeFieldWidth)
+}
+
+// SetHeight sets the Height field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BlobSize) SetHeight(height float64) {
+	b.Height = height
+	b.require(blobSizeFieldHeight)
+}
+
+func (b *BlobSize) UnmarshalJSON(data []byte) error {
+	type unmarshaler BlobSize
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BlobSize(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BlobSize) MarshalJSON() ([]byte, error) {
+	type embed BlobSize
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BlobSize) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
 type CredentialID = string
 
 // Error returned by the opencode server. `_tag` names the error (e.g. SessionNotFoundError); error-specific fields such as sessionID are kept as extra properties.
@@ -3674,6 +3778,169 @@ func (m ModelMediaInput) Ptr() *ModelMediaInput {
 	return &m
 }
 
+var (
+	modelRealtimeFieldProtocol   = big.NewInt(1 << 0)
+	modelRealtimeFieldTransports = big.NewInt(1 << 1)
+	modelRealtimeFieldAuth       = big.NewInt(1 << 2)
+)
+
+type ModelRealtime struct {
+	Protocol   string                        `json:"protocol" url:"protocol"`
+	Transports []ModelRealtimeTransportsItem `json:"transports,omitempty" url:"transports,omitempty"`
+	Auth       *ModelRealtimeAuth            `json:"auth,omitempty" url:"auth,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (m *ModelRealtime) GetProtocol() string {
+	if m == nil {
+		return ""
+	}
+	return m.Protocol
+}
+
+func (m *ModelRealtime) GetTransports() []ModelRealtimeTransportsItem {
+	if m == nil {
+		return nil
+	}
+	return m.Transports
+}
+
+func (m *ModelRealtime) GetAuth() *ModelRealtimeAuth {
+	if m == nil {
+		return nil
+	}
+	return m.Auth
+}
+
+func (m *ModelRealtime) GetExtraProperties() map[string]interface{} {
+	if m == nil {
+		return nil
+	}
+	return m.extraProperties
+}
+
+func (m *ModelRealtime) require(field *big.Int) {
+	if m.explicitFields == nil {
+		m.explicitFields = big.NewInt(0)
+	}
+	m.explicitFields.Or(m.explicitFields, field)
+}
+
+// SetProtocol sets the Protocol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelRealtime) SetProtocol(protocol string) {
+	m.Protocol = protocol
+	m.require(modelRealtimeFieldProtocol)
+}
+
+// SetTransports sets the Transports field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelRealtime) SetTransports(transports []ModelRealtimeTransportsItem) {
+	m.Transports = transports
+	m.require(modelRealtimeFieldTransports)
+}
+
+// SetAuth sets the Auth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelRealtime) SetAuth(auth *ModelRealtimeAuth) {
+	m.Auth = auth
+	m.require(modelRealtimeFieldAuth)
+}
+
+func (m *ModelRealtime) UnmarshalJSON(data []byte) error {
+	type unmarshaler ModelRealtime
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*m = ModelRealtime(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *m)
+	if err != nil {
+		return err
+	}
+	m.extraProperties = extraProperties
+	m.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (m *ModelRealtime) MarshalJSON() ([]byte, error) {
+	type embed ModelRealtime
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*m),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, m.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (m *ModelRealtime) String() string {
+	if m == nil {
+		return "<nil>"
+	}
+	if len(m.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(m.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(m); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", m)
+}
+
+type ModelRealtimeAuth string
+
+const (
+	ModelRealtimeAuthEphemeral ModelRealtimeAuth = "ephemeral"
+	ModelRealtimeAuthNone      ModelRealtimeAuth = "none"
+	ModelRealtimeAuthDirect    ModelRealtimeAuth = "direct"
+)
+
+func NewModelRealtimeAuthFromString(s string) (ModelRealtimeAuth, error) {
+	switch s {
+	case "ephemeral":
+		return ModelRealtimeAuthEphemeral, nil
+	case "none":
+		return ModelRealtimeAuthNone, nil
+	case "direct":
+		return ModelRealtimeAuthDirect, nil
+	}
+	var t ModelRealtimeAuth
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (m ModelRealtimeAuth) Ptr() *ModelRealtimeAuth {
+	return &m
+}
+
+type ModelRealtimeTransportsItem string
+
+const (
+	ModelRealtimeTransportsItemWebrtc    ModelRealtimeTransportsItem = "webrtc"
+	ModelRealtimeTransportsItemWebsocket ModelRealtimeTransportsItem = "websocket"
+)
+
+func NewModelRealtimeTransportsItemFromString(s string) (ModelRealtimeTransportsItem, error) {
+	switch s {
+	case "webrtc":
+		return ModelRealtimeTransportsItemWebrtc, nil
+	case "websocket":
+		return ModelRealtimeTransportsItemWebsocket, nil
+	}
+	var t ModelRealtimeTransportsItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (m ModelRealtimeTransportsItem) Ptr() *ModelRealtimeTransportsItem {
+	return &m
+}
+
 type ModelReasoningField struct {
 	ModelReasoningFieldZero ModelReasoningFieldZero
 	String                  string
@@ -3949,6 +4216,7 @@ const (
 	ModelTypeZeroRealtime      ModelTypeZero = "realtime"
 	ModelTypeZeroEmbedding     ModelTypeZero = "embedding"
 	ModelTypeZeroTranscription ModelTypeZero = "transcription"
+	ModelTypeZeroSpeech        ModelTypeZero = "speech"
 )
 
 func NewModelTypeZeroFromString(s string) (ModelTypeZero, error) {
@@ -3967,6 +4235,8 @@ func NewModelTypeZeroFromString(s string) (ModelTypeZero, error) {
 		return ModelTypeZeroEmbedding, nil
 	case "transcription":
 		return ModelTypeZeroTranscription, nil
+	case "speech":
+		return ModelTypeZeroSpeech, nil
 	}
 	var t ModelTypeZero
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -8138,6 +8408,516 @@ func (s *SessionArchivedDurable) String() string {
 }
 
 var (
+	sessionAssetInfoFieldID            = big.NewInt(1 << 0)
+	sessionAssetInfoFieldSessionID     = big.NewInt(1 << 1)
+	sessionAssetInfoFieldMessageID     = big.NewInt(1 << 2)
+	sessionAssetInfoFieldCallID        = big.NewInt(1 << 3)
+	sessionAssetInfoFieldSource        = big.NewInt(1 << 4)
+	sessionAssetInfoFieldType          = big.NewInt(1 << 5)
+	sessionAssetInfoFieldMime          = big.NewInt(1 << 6)
+	sessionAssetInfoFieldName          = big.NewInt(1 << 7)
+	sessionAssetInfoFieldKey           = big.NewInt(1 << 8)
+	sessionAssetInfoFieldBlobID        = big.NewInt(1 << 9)
+	sessionAssetInfoFieldPath          = big.NewInt(1 << 10)
+	sessionAssetInfoFieldEnvironmentID = big.NewInt(1 << 11)
+	sessionAssetInfoFieldBytes         = big.NewInt(1 << 12)
+	sessionAssetInfoFieldSize          = big.NewInt(1 << 13)
+	sessionAssetInfoFieldDurationMs    = big.NewInt(1 << 14)
+	sessionAssetInfoFieldText          = big.NewInt(1 << 15)
+	sessionAssetInfoFieldTime          = big.NewInt(1 << 16)
+)
+
+type SessionAssetInfo struct {
+	// Stable for the same message and slot: <messageID>:file:<index>, <messageID>:attachment:<index>, <messageID>:tool:<callID>:<index>, <messageID>:read:<callID>, <messageID>:generated:<index>, <messageID>:text:<part>:<index> (counted from 0 among the reply's text parts and the files each names) or <messageID>:written:<callID>. Nested read and written slots append :<index> for the call within execute.
+	ID        string           `json:"id" url:"id"`
+	SessionID SessionID        `json:"sessionID" url:"sessionID"`
+	MessageID SessionMessageID `json:"messageID" url:"messageID"`
+	// The tool call that produced it.
+	CallID *string            `json:"callID,omitempty" url:"callID,omitempty"`
+	Source SessionAssetSource `json:"source" url:"source"`
+	Type   SessionAssetType   `json:"type" url:"type"`
+	Mime   string             `json:"mime" url:"mime"`
+	Name   *string            `json:"name,omitempty" url:"name,omitempty"`
+	// The same for every appearance of one file: file:<environmentID>:<path> for a file on disk, sha256:<hex> for bytes with no file behind them.
+	Key string `json:"key" url:"key"`
+	// The blob holding its bytes; read them from /api/experimental/blob/:blobID/content.
+	BlobID *string `json:"blobID,omitempty" url:"blobID,omitempty"`
+	// The file's absolute path in its environment. When both are set, the file is current and blobID holds the bytes as they were shown.
+	Path *string `json:"path,omitempty" url:"path,omitempty"`
+	// Where path is: local for the server's own disk, or a workspace or paired machine ID.
+	EnvironmentID *string   `json:"environmentID,omitempty" url:"environmentID,omitempty"`
+	Bytes         *float64  `json:"bytes,omitempty" url:"bytes,omitempty"`
+	Size          *BlobSize `json:"size,omitempty" url:"size,omitempty"`
+	DurationMs    *float64  `json:"durationMs,omitempty" url:"durationMs,omitempty"`
+	// How a reply named the file, as written, so a client can place it under the text that names it.
+	Text *string           `json:"text,omitempty" url:"text,omitempty"`
+	Time *SessionAssetTime `json:"time" url:"time"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionAssetInfo) GetID() string {
+	if s == nil {
+		return ""
+	}
+	return s.ID
+}
+
+func (s *SessionAssetInfo) GetSessionID() SessionID {
+	if s == nil {
+		return ""
+	}
+	return s.SessionID
+}
+
+func (s *SessionAssetInfo) GetMessageID() SessionMessageID {
+	if s == nil {
+		return ""
+	}
+	return s.MessageID
+}
+
+func (s *SessionAssetInfo) GetCallID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.CallID
+}
+
+func (s *SessionAssetInfo) GetSource() SessionAssetSource {
+	if s == nil {
+		return ""
+	}
+	return s.Source
+}
+
+func (s *SessionAssetInfo) GetType() SessionAssetType {
+	if s == nil {
+		return ""
+	}
+	return s.Type
+}
+
+func (s *SessionAssetInfo) GetMime() string {
+	if s == nil {
+		return ""
+	}
+	return s.Mime
+}
+
+func (s *SessionAssetInfo) GetName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Name
+}
+
+func (s *SessionAssetInfo) GetKey() string {
+	if s == nil {
+		return ""
+	}
+	return s.Key
+}
+
+func (s *SessionAssetInfo) GetBlobID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.BlobID
+}
+
+func (s *SessionAssetInfo) GetPath() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Path
+}
+
+func (s *SessionAssetInfo) GetEnvironmentID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.EnvironmentID
+}
+
+func (s *SessionAssetInfo) GetBytes() *float64 {
+	if s == nil {
+		return nil
+	}
+	return s.Bytes
+}
+
+func (s *SessionAssetInfo) GetSize() *BlobSize {
+	if s == nil {
+		return nil
+	}
+	return s.Size
+}
+
+func (s *SessionAssetInfo) GetDurationMs() *float64 {
+	if s == nil {
+		return nil
+	}
+	return s.DurationMs
+}
+
+func (s *SessionAssetInfo) GetText() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Text
+}
+
+func (s *SessionAssetInfo) GetTime() *SessionAssetTime {
+	if s == nil {
+		return nil
+	}
+	return s.Time
+}
+
+func (s *SessionAssetInfo) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionAssetInfo) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetID(id string) {
+	s.ID = id
+	s.require(sessionAssetInfoFieldID)
+}
+
+// SetSessionID sets the SessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetSessionID(sessionID SessionID) {
+	s.SessionID = sessionID
+	s.require(sessionAssetInfoFieldSessionID)
+}
+
+// SetMessageID sets the MessageID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetMessageID(messageID SessionMessageID) {
+	s.MessageID = messageID
+	s.require(sessionAssetInfoFieldMessageID)
+}
+
+// SetCallID sets the CallID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetCallID(callID *string) {
+	s.CallID = callID
+	s.require(sessionAssetInfoFieldCallID)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetSource(source SessionAssetSource) {
+	s.Source = source
+	s.require(sessionAssetInfoFieldSource)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetType(type_ SessionAssetType) {
+	s.Type = type_
+	s.require(sessionAssetInfoFieldType)
+}
+
+// SetMime sets the Mime field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetMime(mime string) {
+	s.Mime = mime
+	s.require(sessionAssetInfoFieldMime)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetName(name *string) {
+	s.Name = name
+	s.require(sessionAssetInfoFieldName)
+}
+
+// SetKey sets the Key field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetKey(key string) {
+	s.Key = key
+	s.require(sessionAssetInfoFieldKey)
+}
+
+// SetBlobID sets the BlobID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetBlobID(blobID *string) {
+	s.BlobID = blobID
+	s.require(sessionAssetInfoFieldBlobID)
+}
+
+// SetPath sets the Path field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetPath(path *string) {
+	s.Path = path
+	s.require(sessionAssetInfoFieldPath)
+}
+
+// SetEnvironmentID sets the EnvironmentID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetEnvironmentID(environmentID *string) {
+	s.EnvironmentID = environmentID
+	s.require(sessionAssetInfoFieldEnvironmentID)
+}
+
+// SetBytes sets the Bytes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetBytes(bytes *float64) {
+	s.Bytes = bytes
+	s.require(sessionAssetInfoFieldBytes)
+}
+
+// SetSize sets the Size field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetSize(size *BlobSize) {
+	s.Size = size
+	s.require(sessionAssetInfoFieldSize)
+}
+
+// SetDurationMs sets the DurationMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetDurationMs(durationMs *float64) {
+	s.DurationMs = durationMs
+	s.require(sessionAssetInfoFieldDurationMs)
+}
+
+// SetText sets the Text field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetText(text *string) {
+	s.Text = text
+	s.require(sessionAssetInfoFieldText)
+}
+
+// SetTime sets the Time field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetInfo) SetTime(time *SessionAssetTime) {
+	s.Time = time
+	s.require(sessionAssetInfoFieldTime)
+}
+
+func (s *SessionAssetInfo) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionAssetInfo
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionAssetInfo(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionAssetInfo) MarshalJSON() ([]byte, error) {
+	type embed SessionAssetInfo
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionAssetInfo) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// Where it came from: a user attachment (inline, or sent as a path), a tool's output (a file it returned, or a document the read tool read), an image or video generation, a file a finished reply names, or a file the write tool wrote.
+type SessionAssetSource string
+
+const (
+	SessionAssetSourceUser      SessionAssetSource = "user"
+	SessionAssetSourceTool      SessionAssetSource = "tool"
+	SessionAssetSourceGenerated SessionAssetSource = "generated"
+	SessionAssetSourceReply     SessionAssetSource = "reply"
+	SessionAssetSourceWritten   SessionAssetSource = "written"
+)
+
+func NewSessionAssetSourceFromString(s string) (SessionAssetSource, error) {
+	switch s {
+	case "user":
+		return SessionAssetSourceUser, nil
+	case "tool":
+		return SessionAssetSourceTool, nil
+	case "generated":
+		return SessionAssetSourceGenerated, nil
+	case "reply":
+		return SessionAssetSourceReply, nil
+	case "written":
+		return SessionAssetSourceWritten, nil
+	}
+	var t SessionAssetSource
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SessionAssetSource) Ptr() *SessionAssetSource {
+	return &s
+}
+
+var (
+	sessionAssetTimeFieldCreated = big.NewInt(1 << 0)
+	sessionAssetTimeFieldUpdated = big.NewInt(1 << 1)
+)
+
+type SessionAssetTime struct {
+	// When the message that shows it was created.
+	Created float64 `json:"created" url:"created"`
+	// When the index last changed this row.
+	Updated float64 `json:"updated" url:"updated"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionAssetTime) GetCreated() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Created
+}
+
+func (s *SessionAssetTime) GetUpdated() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Updated
+}
+
+func (s *SessionAssetTime) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionAssetTime) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetCreated sets the Created field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetTime) SetCreated(created float64) {
+	s.Created = created
+	s.require(sessionAssetTimeFieldCreated)
+}
+
+// SetUpdated sets the Updated field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetTime) SetUpdated(updated float64) {
+	s.Updated = updated
+	s.require(sessionAssetTimeFieldUpdated)
+}
+
+func (s *SessionAssetTime) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionAssetTime
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionAssetTime(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionAssetTime) MarshalJSON() ([]byte, error) {
+	type embed SessionAssetTime
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionAssetTime) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// document is a PDF, office, iWork, OpenDocument, EPUB, RTF or ZIP file. Text files, as Markdown, plain text and code, are not assets.
+type SessionAssetType string
+
+const (
+	SessionAssetTypeImage    SessionAssetType = "image"
+	SessionAssetTypeVideo    SessionAssetType = "video"
+	SessionAssetTypeAudio    SessionAssetType = "audio"
+	SessionAssetTypeDocument SessionAssetType = "document"
+)
+
+func NewSessionAssetTypeFromString(s string) (SessionAssetType, error) {
+	switch s {
+	case "image":
+		return SessionAssetTypeImage, nil
+	case "video":
+		return SessionAssetTypeVideo, nil
+	case "audio":
+		return SessionAssetTypeAudio, nil
+	case "document":
+		return SessionAssetTypeDocument, nil
+	}
+	var t SessionAssetType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SessionAssetType) Ptr() *SessionAssetType {
+	return &s
+}
+
+var (
 	sessionCompactionEndedFieldID       = big.NewInt(1 << 0)
 	sessionCompactionEndedFieldCreated  = big.NewInt(1 << 1)
 	sessionCompactionEndedFieldMetadata = big.NewInt(1 << 2)
@@ -8302,23 +9082,25 @@ func (s *SessionCompactionEnded) String() string {
 }
 
 var (
-	sessionCompactionEndedDataFieldSessionID = big.NewInt(1 << 0)
-	sessionCompactionEndedDataFieldReason    = big.NewInt(1 << 1)
-	sessionCompactionEndedDataFieldModel     = big.NewInt(1 << 2)
-	sessionCompactionEndedDataFieldNative    = big.NewInt(1 << 3)
-	sessionCompactionEndedDataFieldText      = big.NewInt(1 << 4)
-	sessionCompactionEndedDataFieldCost      = big.NewInt(1 << 5)
-	sessionCompactionEndedDataFieldTokens    = big.NewInt(1 << 6)
+	sessionCompactionEndedDataFieldSessionID    = big.NewInt(1 << 0)
+	sessionCompactionEndedDataFieldReason       = big.NewInt(1 << 1)
+	sessionCompactionEndedDataFieldModel        = big.NewInt(1 << 2)
+	sessionCompactionEndedDataFieldCredentialID = big.NewInt(1 << 3)
+	sessionCompactionEndedDataFieldNative       = big.NewInt(1 << 4)
+	sessionCompactionEndedDataFieldText         = big.NewInt(1 << 5)
+	sessionCompactionEndedDataFieldCost         = big.NewInt(1 << 6)
+	sessionCompactionEndedDataFieldTokens       = big.NewInt(1 << 7)
 )
 
 type SessionCompactionEndedData struct {
-	SessionID SessionID                        `json:"sessionID" url:"sessionID"`
-	Reason    SessionCompactionEndedDataReason `json:"reason" url:"reason"`
-	Model     *ModelRef                        `json:"model,omitempty" url:"model,omitempty"`
-	Native    *SessionMessageNative            `json:"native,omitempty" url:"native,omitempty"`
-	Text      string                           `json:"text" url:"text"`
-	Cost      *MoneyUsd                        `json:"cost,omitempty" url:"cost,omitempty"`
-	Tokens    *TokenUsageInfo                  `json:"tokens,omitempty" url:"tokens,omitempty"`
+	SessionID    SessionID                        `json:"sessionID" url:"sessionID"`
+	Reason       SessionCompactionEndedDataReason `json:"reason" url:"reason"`
+	Model        *ModelRef                        `json:"model,omitempty" url:"model,omitempty"`
+	CredentialID *CredentialID                    `json:"credentialID,omitempty" url:"credentialID,omitempty"`
+	Native       *SessionMessageNative            `json:"native,omitempty" url:"native,omitempty"`
+	Text         string                           `json:"text" url:"text"`
+	Cost         *MoneyUsd                        `json:"cost,omitempty" url:"cost,omitempty"`
+	Tokens       *TokenUsageInfo                  `json:"tokens,omitempty" url:"tokens,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -8346,6 +9128,13 @@ func (s *SessionCompactionEndedData) GetModel() *ModelRef {
 		return nil
 	}
 	return s.Model
+}
+
+func (s *SessionCompactionEndedData) GetCredentialID() *CredentialID {
+	if s == nil {
+		return nil
+	}
+	return s.CredentialID
 }
 
 func (s *SessionCompactionEndedData) GetNative() *SessionMessageNative {
@@ -8409,6 +9198,13 @@ func (s *SessionCompactionEndedData) SetReason(reason SessionCompactionEndedData
 func (s *SessionCompactionEndedData) SetModel(model *ModelRef) {
 	s.Model = model
 	s.require(sessionCompactionEndedDataFieldModel)
+}
+
+// SetCredentialID sets the CredentialID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionCompactionEndedData) SetCredentialID(credentialID *CredentialID) {
+	s.CredentialID = credentialID
+	s.require(sessionCompactionEndedDataFieldCredentialID)
 }
 
 // SetNative sets the Native field and marks it as non-optional;
@@ -23037,8 +23833,9 @@ var (
 	sessionStepStartedDataFieldAssistantMessageID = big.NewInt(1 << 1)
 	sessionStepStartedDataFieldAgent              = big.NewInt(1 << 2)
 	sessionStepStartedDataFieldModel              = big.NewInt(1 << 3)
-	sessionStepStartedDataFieldSnapshot           = big.NewInt(1 << 4)
-	sessionStepStartedDataFieldStarted            = big.NewInt(1 << 5)
+	sessionStepStartedDataFieldCredentialID       = big.NewInt(1 << 4)
+	sessionStepStartedDataFieldSnapshot           = big.NewInt(1 << 5)
+	sessionStepStartedDataFieldStarted            = big.NewInt(1 << 6)
 )
 
 type SessionStepStartedData struct {
@@ -23046,6 +23843,7 @@ type SessionStepStartedData struct {
 	AssistantMessageID SessionMessageID `json:"assistantMessageID" url:"assistantMessageID"`
 	Agent              AgentID          `json:"agent" url:"agent"`
 	Model              *ModelRef        `json:"model" url:"model"`
+	CredentialID       *CredentialID    `json:"credentialID,omitempty" url:"credentialID,omitempty"`
 	Snapshot           *SnapshotID      `json:"snapshot,omitempty" url:"snapshot,omitempty"`
 	Started            int              `json:"started" url:"started"`
 
@@ -23082,6 +23880,13 @@ func (s *SessionStepStartedData) GetModel() *ModelRef {
 		return nil
 	}
 	return s.Model
+}
+
+func (s *SessionStepStartedData) GetCredentialID() *CredentialID {
+	if s == nil {
+		return nil
+	}
+	return s.CredentialID
 }
 
 func (s *SessionStepStartedData) GetSnapshot() *SnapshotID {
@@ -23138,6 +23943,13 @@ func (s *SessionStepStartedData) SetAgent(agent AgentID) {
 func (s *SessionStepStartedData) SetModel(model *ModelRef) {
 	s.Model = model
 	s.require(sessionStepStartedDataFieldModel)
+}
+
+// SetCredentialID sets the CredentialID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionStepStartedData) SetCredentialID(credentialID *CredentialID) {
+	s.CredentialID = credentialID
+	s.require(sessionStepStartedDataFieldCredentialID)
 }
 
 // SetSnapshot sets the Snapshot field and marks it as non-optional;

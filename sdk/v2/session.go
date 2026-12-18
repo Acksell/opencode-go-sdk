@@ -450,6 +450,110 @@ func (s *SessionEnvironmentRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	experimentalSessionAssetRequestFieldSessionID = big.NewInt(1 << 0)
+	experimentalSessionAssetRequestFieldType      = big.NewInt(1 << 1)
+	experimentalSessionAssetRequestFieldOrder     = big.NewInt(1 << 2)
+	experimentalSessionAssetRequestFieldCounts    = big.NewInt(1 << 3)
+	experimentalSessionAssetRequestFieldSource    = big.NewInt(1 << 4)
+	experimentalSessionAssetRequestFieldMessageID = big.NewInt(1 << 5)
+	experimentalSessionAssetRequestFieldDistinct  = big.NewInt(1 << 6)
+	experimentalSessionAssetRequestFieldLimit     = big.NewInt(1 << 7)
+	experimentalSessionAssetRequestFieldCursor    = big.NewInt(1 << 8)
+)
+
+type ExperimentalSessionAssetRequest struct {
+	SessionID SessionID `json:"-" url:"-"`
+	// Only these types. Repeat it for several, as in type=image&type=video.
+	Type *ExperimentalSessionAssetRequestType `json:"-" url:"type,omitempty"`
+	// asc, oldest first (the default), or desc, newest first.
+	Order *SessionAssetOrder `json:"-" url:"order,omitempty"`
+	// When true, also return how many images, videos, audio files and documents match the other filters, for tab badges.
+	Counts *ExperimentalSessionAssetRequestCounts `json:"-" url:"counts,omitempty"`
+	Source *SessionAssetSource                    `json:"-" url:"source,omitempty"`
+	// Only the assets this message shows.
+	MessageID *SessionMessageID `json:"-" url:"messageID,omitempty"`
+	// Only the first appearance of each file, by key, whatever the order. Defaults to false.
+	Distinct *ExperimentalSessionAssetRequestDistinct `json:"-" url:"distinct,omitempty"`
+	// Maximum number of assets to return. Defaults to 100.
+	Limit *string `json:"-" url:"limit,omitempty"`
+	// Opaque cursor from a previous page's cursor.next, with the same filters.
+	Cursor *SessionAssetListCursor `json:"-" url:"cursor,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (e *ExperimentalSessionAssetRequest) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetSessionID sets the SessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionAssetRequest) SetSessionID(sessionID SessionID) {
+	e.SessionID = sessionID
+	e.require(experimentalSessionAssetRequestFieldSessionID)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionAssetRequest) SetType(type_ *ExperimentalSessionAssetRequestType) {
+	e.Type = type_
+	e.require(experimentalSessionAssetRequestFieldType)
+}
+
+// SetOrder sets the Order field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionAssetRequest) SetOrder(order *SessionAssetOrder) {
+	e.Order = order
+	e.require(experimentalSessionAssetRequestFieldOrder)
+}
+
+// SetCounts sets the Counts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionAssetRequest) SetCounts(counts *ExperimentalSessionAssetRequestCounts) {
+	e.Counts = counts
+	e.require(experimentalSessionAssetRequestFieldCounts)
+}
+
+// SetSource sets the Source field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionAssetRequest) SetSource(source *SessionAssetSource) {
+	e.Source = source
+	e.require(experimentalSessionAssetRequestFieldSource)
+}
+
+// SetMessageID sets the MessageID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionAssetRequest) SetMessageID(messageID *SessionMessageID) {
+	e.MessageID = messageID
+	e.require(experimentalSessionAssetRequestFieldMessageID)
+}
+
+// SetDistinct sets the Distinct field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionAssetRequest) SetDistinct(distinct *ExperimentalSessionAssetRequestDistinct) {
+	e.Distinct = distinct
+	e.require(experimentalSessionAssetRequestFieldDistinct)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionAssetRequest) SetLimit(limit *string) {
+	e.Limit = limit
+	e.require(experimentalSessionAssetRequestFieldLimit)
+}
+
+// SetCursor sets the Cursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionAssetRequest) SetCursor(cursor *SessionAssetListCursor) {
+	e.Cursor = cursor
+	e.require(experimentalSessionAssetRequestFieldCursor)
+}
+
+var (
 	experimentalSessionContextRawRequestFieldSessionID     = big.NewInt(1 << 0)
 	experimentalSessionContextRawRequestFieldIncludePrompt = big.NewInt(1 << 1)
 )
@@ -1257,11 +1361,15 @@ func (f *FormReply) MarshalJSON() ([]byte, error) {
 var (
 	sessionGenerateRequestFieldSessionID = big.NewInt(1 << 0)
 	sessionGenerateRequestFieldPrompt    = big.NewInt(1 << 1)
+	sessionGenerateRequestFieldFiles     = big.NewInt(1 << 2)
+	sessionGenerateRequestFieldSkills    = big.NewInt(1 << 3)
 )
 
 type SessionGenerateRequest struct {
-	SessionID SessionID `json:"-" url:"-"`
-	Prompt    string    `json:"prompt" url:"-"`
+	SessionID SessionID                     `json:"-" url:"-"`
+	Prompt    string                        `json:"prompt" url:"-"`
+	Files     []*PromptInputFileAttachment  `json:"files,omitempty" url:"-"`
+	Skills    []*PromptInputSkillAttachment `json:"skills,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1286,6 +1394,20 @@ func (s *SessionGenerateRequest) SetSessionID(sessionID SessionID) {
 func (s *SessionGenerateRequest) SetPrompt(prompt string) {
 	s.Prompt = prompt
 	s.require(sessionGenerateRequestFieldPrompt)
+}
+
+// SetFiles sets the Files field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionGenerateRequest) SetFiles(files []*PromptInputFileAttachment) {
+	s.Files = files
+	s.require(sessionGenerateRequestFieldFiles)
+}
+
+// SetSkills sets the Skills field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionGenerateRequest) SetSkills(skills []*PromptInputSkillAttachment) {
+	s.Skills = skills
+	s.require(sessionGenerateRequestFieldSkills)
 }
 
 func (s *SessionGenerateRequest) UnmarshalJSON(data []byte) error {
@@ -2399,6 +2521,85 @@ func (e *EventLogSynced) String() string {
 	return fmt.Sprintf("%#v", e)
 }
 
+type ExperimentalSessionAssetRequestType struct {
+	SessionAssetType     SessionAssetType
+	SessionAssetTypeList []SessionAssetType
+
+	typ string
+}
+
+func (e *ExperimentalSessionAssetRequestType) GetSessionAssetType() SessionAssetType {
+	if e == nil {
+		return ""
+	}
+	return e.SessionAssetType
+}
+
+func (e *ExperimentalSessionAssetRequestType) GetSessionAssetTypeList() []SessionAssetType {
+	if e == nil {
+		return nil
+	}
+	return e.SessionAssetTypeList
+}
+
+func (e *ExperimentalSessionAssetRequestType) UnmarshalJSON(data []byte) error {
+	var valueSessionAssetType SessionAssetType
+	if err := json.Unmarshal(data, &valueSessionAssetType); err == nil {
+		e.typ = "SessionAssetType"
+		e.SessionAssetType = valueSessionAssetType
+		return nil
+	}
+	var valueSessionAssetTypeList []SessionAssetType
+	if err := json.Unmarshal(data, &valueSessionAssetTypeList); err == nil {
+		e.typ = "SessionAssetTypeList"
+		e.SessionAssetTypeList = valueSessionAssetTypeList
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, e)
+}
+
+func (e ExperimentalSessionAssetRequestType) MarshalJSON() ([]byte, error) {
+	if e.typ == "SessionAssetType" || e.SessionAssetType != "" {
+		return json.Marshal(e.SessionAssetType)
+	}
+	if e.typ == "SessionAssetTypeList" || e.SessionAssetTypeList != nil {
+		return json.Marshal(e.SessionAssetTypeList)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
+func (e *ExperimentalSessionAssetRequestType) EncodeQueryValues(key string, values *url.Values) error {
+	if e == nil {
+		return nil
+	}
+	if e.typ == "SessionAssetType" || e.SessionAssetType != "" {
+		values.Add(key, fmt.Sprintf("%v", e.SessionAssetType))
+		return nil
+	}
+	if e.typ == "SessionAssetTypeList" || e.SessionAssetTypeList != nil {
+		for _, item := range e.SessionAssetTypeList {
+			values.Add(key, fmt.Sprintf("%v", item))
+		}
+		return nil
+	}
+	return nil
+}
+
+type ExperimentalSessionAssetRequestTypeVisitor interface {
+	VisitSessionAssetType(SessionAssetType) error
+	VisitSessionAssetTypeList([]SessionAssetType) error
+}
+
+func (e *ExperimentalSessionAssetRequestType) Accept(visitor ExperimentalSessionAssetRequestTypeVisitor) error {
+	if e.typ == "SessionAssetType" || e.SessionAssetType != "" {
+		return visitor.VisitSessionAssetType(e.SessionAssetType)
+	}
+	if e.typ == "SessionAssetTypeList" || e.SessionAssetTypeList != nil {
+		return visitor.VisitSessionAssetTypeList(e.SessionAssetTypeList)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", e)
+}
+
 var (
 	formDetailFieldID        = big.NewInt(1 << 0)
 	formDetailFieldSessionID = big.NewInt(1 << 1)
@@ -3284,6 +3485,363 @@ func (p *PromptInputSkillAttachment) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	sessionAssetCountsFieldImage    = big.NewInt(1 << 0)
+	sessionAssetCountsFieldVideo    = big.NewInt(1 << 1)
+	sessionAssetCountsFieldAudio    = big.NewInt(1 << 2)
+	sessionAssetCountsFieldDocument = big.NewInt(1 << 3)
+)
+
+type SessionAssetCounts struct {
+	Image    float64 `json:"image" url:"image"`
+	Video    float64 `json:"video" url:"video"`
+	Audio    float64 `json:"audio" url:"audio"`
+	Document float64 `json:"document" url:"document"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionAssetCounts) GetImage() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Image
+}
+
+func (s *SessionAssetCounts) GetVideo() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Video
+}
+
+func (s *SessionAssetCounts) GetAudio() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Audio
+}
+
+func (s *SessionAssetCounts) GetDocument() float64 {
+	if s == nil {
+		return 0
+	}
+	return s.Document
+}
+
+func (s *SessionAssetCounts) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionAssetCounts) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetImage sets the Image field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetCounts) SetImage(image float64) {
+	s.Image = image
+	s.require(sessionAssetCountsFieldImage)
+}
+
+// SetVideo sets the Video field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetCounts) SetVideo(video float64) {
+	s.Video = video
+	s.require(sessionAssetCountsFieldVideo)
+}
+
+// SetAudio sets the Audio field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetCounts) SetAudio(audio float64) {
+	s.Audio = audio
+	s.require(sessionAssetCountsFieldAudio)
+}
+
+// SetDocument sets the Document field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetCounts) SetDocument(document float64) {
+	s.Document = document
+	s.require(sessionAssetCountsFieldDocument)
+}
+
+func (s *SessionAssetCounts) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionAssetCounts
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionAssetCounts(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionAssetCounts) MarshalJSON() ([]byte, error) {
+	type embed SessionAssetCounts
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionAssetCounts) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+// Opaque pagination cursor returned as cursor.next in the previous response.
+type SessionAssetListCursor = string
+
+var (
+	sessionAssetListResponseFieldData   = big.NewInt(1 << 0)
+	sessionAssetListResponseFieldCursor = big.NewInt(1 << 1)
+	sessionAssetListResponseFieldCounts = big.NewInt(1 << 2)
+)
+
+type SessionAssetListResponse struct {
+	Data   []*SessionAssetInfo             `json:"data" url:"data"`
+	Cursor *SessionAssetListResponseCursor `json:"cursor" url:"cursor"`
+	Counts *SessionAssetCounts             `json:"counts,omitempty" url:"counts,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionAssetListResponse) GetData() []*SessionAssetInfo {
+	if s == nil {
+		return nil
+	}
+	return s.Data
+}
+
+func (s *SessionAssetListResponse) GetCursor() *SessionAssetListResponseCursor {
+	if s == nil {
+		return nil
+	}
+	return s.Cursor
+}
+
+func (s *SessionAssetListResponse) GetCounts() *SessionAssetCounts {
+	if s == nil {
+		return nil
+	}
+	return s.Counts
+}
+
+func (s *SessionAssetListResponse) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionAssetListResponse) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetListResponse) SetData(data []*SessionAssetInfo) {
+	s.Data = data
+	s.require(sessionAssetListResponseFieldData)
+}
+
+// SetCursor sets the Cursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetListResponse) SetCursor(cursor *SessionAssetListResponseCursor) {
+	s.Cursor = cursor
+	s.require(sessionAssetListResponseFieldCursor)
+}
+
+// SetCounts sets the Counts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetListResponse) SetCounts(counts *SessionAssetCounts) {
+	s.Counts = counts
+	s.require(sessionAssetListResponseFieldCounts)
+}
+
+func (s *SessionAssetListResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionAssetListResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionAssetListResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionAssetListResponse) MarshalJSON() ([]byte, error) {
+	type embed SessionAssetListResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionAssetListResponse) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sessionAssetListResponseCursorFieldNext = big.NewInt(1 << 0)
+)
+
+type SessionAssetListResponseCursor struct {
+	Next *SessionAssetListCursor `json:"next,omitempty" url:"next,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SessionAssetListResponseCursor) GetNext() *SessionAssetListCursor {
+	if s == nil {
+		return nil
+	}
+	return s.Next
+}
+
+func (s *SessionAssetListResponseCursor) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SessionAssetListResponseCursor) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetNext sets the Next field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionAssetListResponseCursor) SetNext(next *SessionAssetListCursor) {
+	s.Next = next
+	s.require(sessionAssetListResponseCursorFieldNext)
+}
+
+func (s *SessionAssetListResponseCursor) UnmarshalJSON(data []byte) error {
+	type unmarshaler SessionAssetListResponseCursor
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SessionAssetListResponseCursor(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SessionAssetListResponseCursor) MarshalJSON() ([]byte, error) {
+	type embed SessionAssetListResponseCursor
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SessionAssetListResponseCursor) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SessionAssetOrder string
+
+const (
+	SessionAssetOrderAsc  SessionAssetOrder = "asc"
+	SessionAssetOrderDesc SessionAssetOrder = "desc"
+)
+
+func NewSessionAssetOrderFromString(s string) (SessionAssetOrder, error) {
+	switch s {
+	case "asc":
+		return SessionAssetOrderAsc, nil
+	case "desc":
+		return SessionAssetOrderDesc, nil
+	}
+	var t SessionAssetOrder
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SessionAssetOrder) Ptr() *SessionAssetOrder {
+	return &s
 }
 
 var (
@@ -9613,37 +10171,39 @@ func (s *SessionMessageAgentSelectedTime) String() string {
 }
 
 var (
-	sessionMessageAssistantFieldID        = big.NewInt(1 << 0)
-	sessionMessageAssistantFieldMetadata  = big.NewInt(1 << 1)
-	sessionMessageAssistantFieldTime      = big.NewInt(1 << 2)
-	sessionMessageAssistantFieldAgent     = big.NewInt(1 << 3)
-	sessionMessageAssistantFieldModel     = big.NewInt(1 << 4)
-	sessionMessageAssistantFieldContent   = big.NewInt(1 << 5)
-	sessionMessageAssistantFieldSnapshot  = big.NewInt(1 << 6)
-	sessionMessageAssistantFieldFinish    = big.NewInt(1 << 7)
-	sessionMessageAssistantFieldRawFinish = big.NewInt(1 << 8)
-	sessionMessageAssistantFieldNative    = big.NewInt(1 << 9)
-	sessionMessageAssistantFieldCost      = big.NewInt(1 << 10)
-	sessionMessageAssistantFieldTokens    = big.NewInt(1 << 11)
-	sessionMessageAssistantFieldError     = big.NewInt(1 << 12)
-	sessionMessageAssistantFieldRetry     = big.NewInt(1 << 13)
+	sessionMessageAssistantFieldID           = big.NewInt(1 << 0)
+	sessionMessageAssistantFieldMetadata     = big.NewInt(1 << 1)
+	sessionMessageAssistantFieldTime         = big.NewInt(1 << 2)
+	sessionMessageAssistantFieldAgent        = big.NewInt(1 << 3)
+	sessionMessageAssistantFieldModel        = big.NewInt(1 << 4)
+	sessionMessageAssistantFieldCredentialID = big.NewInt(1 << 5)
+	sessionMessageAssistantFieldContent      = big.NewInt(1 << 6)
+	sessionMessageAssistantFieldSnapshot     = big.NewInt(1 << 7)
+	sessionMessageAssistantFieldFinish       = big.NewInt(1 << 8)
+	sessionMessageAssistantFieldRawFinish    = big.NewInt(1 << 9)
+	sessionMessageAssistantFieldNative       = big.NewInt(1 << 10)
+	sessionMessageAssistantFieldCost         = big.NewInt(1 << 11)
+	sessionMessageAssistantFieldTokens       = big.NewInt(1 << 12)
+	sessionMessageAssistantFieldError        = big.NewInt(1 << 13)
+	sessionMessageAssistantFieldRetry        = big.NewInt(1 << 14)
 )
 
 type SessionMessageAssistant struct {
-	ID        SessionMessageID                      `json:"id" url:"id"`
-	Metadata  map[string]any                        `json:"metadata,omitempty" url:"metadata,omitempty"`
-	Time      *SessionMessageAssistantTime          `json:"time" url:"time"`
-	Agent     AgentID                               `json:"agent" url:"agent"`
-	Model     *ModelRef                             `json:"model" url:"model"`
-	Content   []*SessionMessageAssistantContentItem `json:"content" url:"content"`
-	Snapshot  *SessionMessageAssistantSnapshot      `json:"snapshot,omitempty" url:"snapshot,omitempty"`
-	Finish    *SessionMessageAssistantFinish        `json:"finish,omitempty" url:"finish,omitempty"`
-	RawFinish *string                               `json:"rawFinish,omitempty" url:"rawFinish,omitempty"`
-	Native    *SessionMessageNative                 `json:"native,omitempty" url:"native,omitempty"`
-	Cost      *MoneyUsd                             `json:"cost,omitempty" url:"cost,omitempty"`
-	Tokens    *TokenUsageInfo                       `json:"tokens,omitempty" url:"tokens,omitempty"`
-	Error     *SessionStructuredError               `json:"error,omitempty" url:"error,omitempty"`
-	Retry     *SessionMessageAssistantRetry         `json:"retry,omitempty" url:"retry,omitempty"`
+	ID           SessionMessageID                      `json:"id" url:"id"`
+	Metadata     map[string]any                        `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Time         *SessionMessageAssistantTime          `json:"time" url:"time"`
+	Agent        AgentID                               `json:"agent" url:"agent"`
+	Model        *ModelRef                             `json:"model" url:"model"`
+	CredentialID *CredentialID                         `json:"credentialID,omitempty" url:"credentialID,omitempty"`
+	Content      []*SessionMessageAssistantContentItem `json:"content" url:"content"`
+	Snapshot     *SessionMessageAssistantSnapshot      `json:"snapshot,omitempty" url:"snapshot,omitempty"`
+	Finish       *SessionMessageAssistantFinish        `json:"finish,omitempty" url:"finish,omitempty"`
+	RawFinish    *string                               `json:"rawFinish,omitempty" url:"rawFinish,omitempty"`
+	Native       *SessionMessageNative                 `json:"native,omitempty" url:"native,omitempty"`
+	Cost         *MoneyUsd                             `json:"cost,omitempty" url:"cost,omitempty"`
+	Tokens       *TokenUsageInfo                       `json:"tokens,omitempty" url:"tokens,omitempty"`
+	Error        *SessionStructuredError               `json:"error,omitempty" url:"error,omitempty"`
+	Retry        *SessionMessageAssistantRetry         `json:"retry,omitempty" url:"retry,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -9685,6 +10245,13 @@ func (s *SessionMessageAssistant) GetModel() *ModelRef {
 		return nil
 	}
 	return s.Model
+}
+
+func (s *SessionMessageAssistant) GetCredentialID() *CredentialID {
+	if s == nil {
+		return nil
+	}
+	return s.CredentialID
 }
 
 func (s *SessionMessageAssistant) GetContent() []*SessionMessageAssistantContentItem {
@@ -9797,6 +10364,13 @@ func (s *SessionMessageAssistant) SetAgent(agent AgentID) {
 func (s *SessionMessageAssistant) SetModel(model *ModelRef) {
 	s.Model = model
 	s.require(sessionMessageAssistantFieldModel)
+}
+
+// SetCredentialID sets the CredentialID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionMessageAssistant) SetCredentialID(credentialID *CredentialID) {
+	s.CredentialID = credentialID
+	s.require(sessionMessageAssistantFieldCredentialID)
 }
 
 // SetContent sets the Content field and marks it as non-optional;
@@ -11346,31 +11920,33 @@ func (s *SessionMessageAssistantToolTime) String() string {
 }
 
 var (
-	sessionMessageCompactionFieldID       = big.NewInt(1 << 0)
-	sessionMessageCompactionFieldMetadata = big.NewInt(1 << 1)
-	sessionMessageCompactionFieldTime     = big.NewInt(1 << 2)
-	sessionMessageCompactionFieldStatus   = big.NewInt(1 << 3)
-	sessionMessageCompactionFieldReason   = big.NewInt(1 << 4)
-	sessionMessageCompactionFieldSummary  = big.NewInt(1 << 5)
-	sessionMessageCompactionFieldModel    = big.NewInt(1 << 6)
-	sessionMessageCompactionFieldNative   = big.NewInt(1 << 7)
-	sessionMessageCompactionFieldCost     = big.NewInt(1 << 8)
-	sessionMessageCompactionFieldTokens   = big.NewInt(1 << 9)
-	sessionMessageCompactionFieldError    = big.NewInt(1 << 10)
+	sessionMessageCompactionFieldID           = big.NewInt(1 << 0)
+	sessionMessageCompactionFieldMetadata     = big.NewInt(1 << 1)
+	sessionMessageCompactionFieldTime         = big.NewInt(1 << 2)
+	sessionMessageCompactionFieldStatus       = big.NewInt(1 << 3)
+	sessionMessageCompactionFieldReason       = big.NewInt(1 << 4)
+	sessionMessageCompactionFieldSummary      = big.NewInt(1 << 5)
+	sessionMessageCompactionFieldModel        = big.NewInt(1 << 6)
+	sessionMessageCompactionFieldCredentialID = big.NewInt(1 << 7)
+	sessionMessageCompactionFieldNative       = big.NewInt(1 << 8)
+	sessionMessageCompactionFieldCost         = big.NewInt(1 << 9)
+	sessionMessageCompactionFieldTokens       = big.NewInt(1 << 10)
+	sessionMessageCompactionFieldError        = big.NewInt(1 << 11)
 )
 
 type SessionMessageCompaction struct {
-	ID       SessionMessageID               `json:"id" url:"id"`
-	Metadata map[string]any                 `json:"metadata,omitempty" url:"metadata,omitempty"`
-	Time     *SessionMessageCompactionTime  `json:"time" url:"time"`
-	Status   SessionMessageCompactionStatus `json:"status" url:"status"`
-	Reason   SessionMessageCompactionReason `json:"reason" url:"reason"`
-	Summary  *string                        `json:"summary,omitempty" url:"summary,omitempty"`
-	Model    *ModelRef                      `json:"model,omitempty" url:"model,omitempty"`
-	Native   *SessionMessageNative          `json:"native,omitempty" url:"native,omitempty"`
-	Cost     *MoneyUsd                      `json:"cost,omitempty" url:"cost,omitempty"`
-	Tokens   *TokenUsageInfo                `json:"tokens,omitempty" url:"tokens,omitempty"`
-	Error    *SessionStructuredError        `json:"error,omitempty" url:"error,omitempty"`
+	ID           SessionMessageID               `json:"id" url:"id"`
+	Metadata     map[string]any                 `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Time         *SessionMessageCompactionTime  `json:"time" url:"time"`
+	Status       SessionMessageCompactionStatus `json:"status" url:"status"`
+	Reason       SessionMessageCompactionReason `json:"reason" url:"reason"`
+	Summary      *string                        `json:"summary,omitempty" url:"summary,omitempty"`
+	Model        *ModelRef                      `json:"model,omitempty" url:"model,omitempty"`
+	CredentialID *CredentialID                  `json:"credentialID,omitempty" url:"credentialID,omitempty"`
+	Native       *SessionMessageNative          `json:"native,omitempty" url:"native,omitempty"`
+	Cost         *MoneyUsd                      `json:"cost,omitempty" url:"cost,omitempty"`
+	Tokens       *TokenUsageInfo                `json:"tokens,omitempty" url:"tokens,omitempty"`
+	Error        *SessionStructuredError        `json:"error,omitempty" url:"error,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -11426,6 +12002,13 @@ func (s *SessionMessageCompaction) GetModel() *ModelRef {
 		return nil
 	}
 	return s.Model
+}
+
+func (s *SessionMessageCompaction) GetCredentialID() *CredentialID {
+	if s == nil {
+		return nil
+	}
+	return s.CredentialID
 }
 
 func (s *SessionMessageCompaction) GetNative() *SessionMessageNative {
@@ -11517,6 +12100,13 @@ func (s *SessionMessageCompaction) SetSummary(summary *string) {
 func (s *SessionMessageCompaction) SetModel(model *ModelRef) {
 	s.Model = model
 	s.require(sessionMessageCompactionFieldModel)
+}
+
+// SetCredentialID sets the CredentialID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SessionMessageCompaction) SetCredentialID(credentialID *CredentialID) {
+	s.CredentialID = credentialID
+	s.require(sessionMessageCompactionFieldCredentialID)
 }
 
 // SetNative sets the Native field and marks it as non-optional;
@@ -17498,6 +18088,50 @@ func (s *SessionsResponseCursor) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", s)
+}
+
+type ExperimentalSessionAssetRequestCounts string
+
+const (
+	ExperimentalSessionAssetRequestCountsTrue  ExperimentalSessionAssetRequestCounts = "true"
+	ExperimentalSessionAssetRequestCountsFalse ExperimentalSessionAssetRequestCounts = "false"
+)
+
+func NewExperimentalSessionAssetRequestCountsFromString(s string) (ExperimentalSessionAssetRequestCounts, error) {
+	switch s {
+	case "true":
+		return ExperimentalSessionAssetRequestCountsTrue, nil
+	case "false":
+		return ExperimentalSessionAssetRequestCountsFalse, nil
+	}
+	var t ExperimentalSessionAssetRequestCounts
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e ExperimentalSessionAssetRequestCounts) Ptr() *ExperimentalSessionAssetRequestCounts {
+	return &e
+}
+
+type ExperimentalSessionAssetRequestDistinct string
+
+const (
+	ExperimentalSessionAssetRequestDistinctTrue  ExperimentalSessionAssetRequestDistinct = "true"
+	ExperimentalSessionAssetRequestDistinctFalse ExperimentalSessionAssetRequestDistinct = "false"
+)
+
+func NewExperimentalSessionAssetRequestDistinctFromString(s string) (ExperimentalSessionAssetRequestDistinct, error) {
+	switch s {
+	case "true":
+		return ExperimentalSessionAssetRequestDistinctTrue, nil
+	case "false":
+		return ExperimentalSessionAssetRequestDistinctFalse, nil
+	}
+	var t ExperimentalSessionAssetRequestDistinct
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e ExperimentalSessionAssetRequestDistinct) Ptr() *ExperimentalSessionAssetRequestDistinct {
+	return &e
 }
 
 type ExperimentalSessionContextRawRequestIncludePrompt string

@@ -666,17 +666,18 @@ var (
 	modelInfoFieldName          = big.NewInt(1 << 6)
 	modelInfoFieldCompatibility = big.NewInt(1 << 7)
 	modelInfoFieldPackage       = big.NewInt(1 << 8)
-	modelInfoFieldSettings      = big.NewInt(1 << 9)
-	modelInfoFieldHeaders       = big.NewInt(1 << 10)
-	modelInfoFieldBody          = big.NewInt(1 << 11)
-	modelInfoFieldCapabilities  = big.NewInt(1 << 12)
-	modelInfoFieldVariants      = big.NewInt(1 << 13)
-	modelInfoFieldExperimental  = big.NewInt(1 << 14)
-	modelInfoFieldTime          = big.NewInt(1 << 15)
-	modelInfoFieldCost          = big.NewInt(1 << 16)
-	modelInfoFieldStatus        = big.NewInt(1 << 17)
-	modelInfoFieldEnabled       = big.NewInt(1 << 18)
-	modelInfoFieldLimit         = big.NewInt(1 << 19)
+	modelInfoFieldRealtime      = big.NewInt(1 << 9)
+	modelInfoFieldSettings      = big.NewInt(1 << 10)
+	modelInfoFieldHeaders       = big.NewInt(1 << 11)
+	modelInfoFieldBody          = big.NewInt(1 << 12)
+	modelInfoFieldCapabilities  = big.NewInt(1 << 13)
+	modelInfoFieldVariants      = big.NewInt(1 << 14)
+	modelInfoFieldExperimental  = big.NewInt(1 << 15)
+	modelInfoFieldTime          = big.NewInt(1 << 16)
+	modelInfoFieldCost          = big.NewInt(1 << 17)
+	modelInfoFieldStatus        = big.NewInt(1 << 18)
+	modelInfoFieldEnabled       = big.NewInt(1 << 19)
+	modelInfoFieldLimit         = big.NewInt(1 << 20)
 )
 
 type ModelInfo struct {
@@ -689,6 +690,7 @@ type ModelInfo struct {
 	Name          string                 `json:"name" url:"name"`
 	Compatibility *ModelCompatibility    `json:"compatibility,omitempty" url:"compatibility,omitempty"`
 	Package       *string                `json:"package,omitempty" url:"package,omitempty"`
+	Realtime      *ModelRealtime         `json:"realtime,omitempty" url:"realtime,omitempty"`
 	Settings      *ModelSettings         `json:"settings,omitempty" url:"settings,omitempty"`
 	Headers       map[string]string      `json:"headers,omitempty" url:"headers,omitempty"`
 	Body          map[string]any         `json:"body,omitempty" url:"body,omitempty"`
@@ -769,6 +771,13 @@ func (m *ModelInfo) GetPackage() *string {
 		return nil
 	}
 	return m.Package
+}
+
+func (m *ModelInfo) GetRealtime() *ModelRealtime {
+	if m == nil {
+		return nil
+	}
+	return m.Realtime
 }
 
 func (m *ModelInfo) GetSettings() *ModelSettings {
@@ -925,6 +934,13 @@ func (m *ModelInfo) SetPackage(package_ *string) {
 	m.require(modelInfoFieldPackage)
 }
 
+// SetRealtime sets the Realtime field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelInfo) SetRealtime(realtime *ModelRealtime) {
+	m.Realtime = realtime
+	m.require(modelInfoFieldRealtime)
+}
+
 // SetSettings sets the Settings field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (m *ModelInfo) SetSettings(settings *ModelSettings) {
@@ -1045,13 +1061,15 @@ func (m *ModelInfo) String() string {
 }
 
 var (
-	modelInfoExperimentalFieldSpeed     = big.NewInt(1 << 0)
-	modelInfoExperimentalFieldPromotion = big.NewInt(1 << 1)
+	modelInfoExperimentalFieldSpeed          = big.NewInt(1 << 0)
+	modelInfoExperimentalFieldPromotion      = big.NewInt(1 << 1)
+	modelInfoExperimentalFieldDefaultVariant = big.NewInt(1 << 2)
 )
 
 type ModelInfoExperimental struct {
-	Speed     *ModelSpeed     `json:"speed,omitempty" url:"speed,omitempty"`
-	Promotion *ModelPromotion `json:"promotion,omitempty" url:"promotion,omitempty"`
+	Speed          *ModelSpeed     `json:"speed,omitempty" url:"speed,omitempty"`
+	Promotion      *ModelPromotion `json:"promotion,omitempty" url:"promotion,omitempty"`
+	DefaultVariant *string         `json:"defaultVariant,omitempty" url:"defaultVariant,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1072,6 +1090,13 @@ func (m *ModelInfoExperimental) GetPromotion() *ModelPromotion {
 		return nil
 	}
 	return m.Promotion
+}
+
+func (m *ModelInfoExperimental) GetDefaultVariant() *string {
+	if m == nil {
+		return nil
+	}
+	return m.DefaultVariant
 }
 
 func (m *ModelInfoExperimental) GetExtraProperties() map[string]interface{} {
@@ -1100,6 +1125,13 @@ func (m *ModelInfoExperimental) SetSpeed(speed *ModelSpeed) {
 func (m *ModelInfoExperimental) SetPromotion(promotion *ModelPromotion) {
 	m.Promotion = promotion
 	m.require(modelInfoExperimentalFieldPromotion)
+}
+
+// SetDefaultVariant sets the DefaultVariant field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelInfoExperimental) SetDefaultVariant(defaultVariant *string) {
+	m.DefaultVariant = defaultVariant
+	m.require(modelInfoExperimentalFieldDefaultVariant)
 }
 
 func (m *ModelInfoExperimental) UnmarshalJSON(data []byte) error {

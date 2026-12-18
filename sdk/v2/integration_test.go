@@ -2458,6 +2458,14 @@ func TestSettersIntegrationAttemptEncoded(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetNotice", func(t *testing.T) {
+		obj := &IntegrationAttemptEncoded{}
+		var fernTestValueNotice *string
+		obj.SetNotice(fernTestValueNotice)
+		assert.Equal(t, fernTestValueNotice, obj.Notice)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetTime", func(t *testing.T) {
 		obj := &IntegrationAttemptEncoded{}
 		var fernTestValueTime *IntegrationAttemptEncodedTime
@@ -2592,6 +2600,39 @@ func TestGettersIntegrationAttemptEncoded(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPaste() // Should return zero value
+	})
+
+	t.Run("GetNotice", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IntegrationAttemptEncoded{}
+		var expected *string
+		obj.Notice = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNotice(), "getter should return the property value")
+	})
+
+	t.Run("GetNotice_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IntegrationAttemptEncoded{}
+		obj.Notice = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNotice(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNotice_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *IntegrationAttemptEncoded
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNotice() // Should return zero value
 	})
 
 	t.Run("GetTime", func(t *testing.T) {
@@ -2762,6 +2803,37 @@ func TestSettersMarkExplicitIntegrationAttemptEncoded(t *testing.T) {
 
 		// Act
 		obj.SetPaste(fernTestValuePaste)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetNotice_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IntegrationAttemptEncoded{}
+		var fernTestValueNotice *string
+
+		// Act
+		obj.SetNotice(fernTestValueNotice)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -7649,6 +7721,14 @@ func TestSettersIntegrationInfo(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetExperimental", func(t *testing.T) {
+		obj := &IntegrationInfo{}
+		var fernTestValueExperimental *IntegrationInfoExperimental
+		obj.SetExperimental(fernTestValueExperimental)
+		assert.Equal(t, fernTestValueExperimental, obj.Experimental)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersIntegrationInfo(t *testing.T) {
@@ -7797,6 +7877,39 @@ func TestGettersIntegrationInfo(t *testing.T) {
 		_ = obj.GetConnections() // Should return zero value
 	})
 
+	t.Run("GetExperimental", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IntegrationInfo{}
+		var expected *IntegrationInfoExperimental
+		obj.Experimental = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetExperimental(), "getter should return the property value")
+	})
+
+	t.Run("GetExperimental_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IntegrationInfo{}
+		obj.Experimental = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetExperimental(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetExperimental_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *IntegrationInfo
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetExperimental() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitIntegrationInfo(t *testing.T) {
@@ -7932,6 +8045,118 @@ func TestSettersMarkExplicitIntegrationInfo(t *testing.T) {
 
 		// Act
 		obj.SetConnections(fernTestValueConnections)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetExperimental_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IntegrationInfo{}
+		var fernTestValueExperimental *IntegrationInfoExperimental
+
+		// Act
+		obj.SetExperimental(fernTestValueExperimental)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersIntegrationInfoExperimental(t *testing.T) {
+	t.Run("SetStatus", func(t *testing.T) {
+		obj := &IntegrationInfoExperimental{}
+		var fernTestValueStatus *ConnectionStatus
+		obj.SetStatus(fernTestValueStatus)
+		assert.Equal(t, fernTestValueStatus, obj.Status)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersIntegrationInfoExperimental(t *testing.T) {
+	t.Run("GetStatus", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IntegrationInfoExperimental{}
+		var expected *ConnectionStatus
+		obj.Status = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStatus(), "getter should return the property value")
+	})
+
+	t.Run("GetStatus_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IntegrationInfoExperimental{}
+		obj.Status = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStatus(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStatus_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *IntegrationInfoExperimental
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStatus() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitIntegrationInfoExperimental(t *testing.T) {
+	t.Run("SetStatus_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IntegrationInfoExperimental{}
+		var fernTestValueStatus *ConnectionStatus
+
+		// Act
+		obj.SetStatus(fernTestValueStatus)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -11050,6 +11275,39 @@ func TestJSONMarshalingIntegrationInfo(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingIntegrationInfoExperimental(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &IntegrationInfoExperimental{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled IntegrationInfoExperimental
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj IntegrationInfoExperimental
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj IntegrationInfoExperimental
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingIntegrationKeyMethod(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -11967,6 +12225,22 @@ func TestStringIntegrationInfo(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *IntegrationInfo
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringIntegrationInfoExperimental(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &IntegrationInfoExperimental{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *IntegrationInfoExperimental
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -13645,6 +13919,29 @@ func TestExtraPropertiesIntegrationInfo(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *IntegrationInfo
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesIntegrationInfoExperimental(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &IntegrationInfoExperimental{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *IntegrationInfoExperimental
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

@@ -892,6 +892,37 @@
       }
     },
     {
+      "id": "fdcea7f4-31e7-4581-a299-cbf0157bbb1a",
+      "name": "List session assets - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/asset",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"sessionID\": \"sessionID\",\n      \"messageID\": \"messageID\",\n      \"callID\": \"callID\",\n      \"source\": \"user\",\n      \"type\": \"image\",\n      \"mime\": \"mime\",\n      \"name\": \"name\",\n      \"key\": \"key\",\n      \"blobID\": \"blobID\",\n      \"path\": \"path\",\n      \"environmentID\": \"environmentID\",\n      \"bytes\": 1.1,\n      \"size\": {\n        \"width\": 1.1,\n        \"height\": 1.1\n      },\n      \"durationMs\": 1.1,\n      \"text\": \"text\",\n      \"time\": {\n        \"created\": 1.1,\n        \"updated\": 1.1\n      }\n    }\n  ],\n  \"cursor\": {\n    \"next\": \"next\"\n  },\n  \"counts\": {\n    \"image\": 1.1,\n    \"video\": 1.1,\n    \"audio\": 1.1,\n    \"document\": 1.1\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "fdcea7f4-31e7-4581-a299-cbf0157bbb1a",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "ea19eac6-db6f-4031-9bd4-2e77163d8d3f",
       "name": "Get session context - default",
       "request": {
@@ -1575,7 +1606,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"modelID\": \"modelID\",\n      \"providerID\": \"providerID\",\n      \"canonical\": \"canonical\",\n      \"type\": \"chat\",\n      \"family\": \"family\",\n      \"name\": \"name\",\n      \"package\": \"package\",\n      \"headers\": {\n        \"key\": \"value\"\n      },\n      \"body\": {\n        \"key\": \"value\"\n      },\n      \"capabilities\": {\n        \"tools\": true,\n        \"input\": [\n          \"input\"\n        ],\n        \"output\": [\n          \"output\"\n        ]\n      },\n      \"variants\": [\n        {\n          \"id\": \"id\"\n        }\n      ],\n      \"time\": {\n        \"released\": 1.1\n      },\n      \"cost\": [\n        {\n          \"input\": 1.1,\n          \"output\": 1.1,\n          \"cache\": {\n            \"read\": 1.1,\n            \"write\": 1.1\n          }\n        }\n      ],\n      \"status\": \"alpha\",\n      \"enabled\": true,\n      \"limit\": {\n        \"context\": 1,\n        \"output\": 1\n      }\n    }\n  ]\n}",
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"modelID\": \"modelID\",\n      \"providerID\": \"providerID\",\n      \"canonical\": \"canonical\",\n      \"type\": \"chat\",\n      \"family\": \"family\",\n      \"name\": \"name\",\n      \"package\": \"package\",\n      \"realtime\": {\n        \"protocol\": \"protocol\"\n      },\n      \"headers\": {\n        \"key\": \"value\"\n      },\n      \"body\": {\n        \"key\": \"value\"\n      },\n      \"capabilities\": {\n        \"tools\": true,\n        \"input\": [\n          \"input\"\n        ],\n        \"output\": [\n          \"output\"\n        ]\n      },\n      \"variants\": [\n        {\n          \"id\": \"id\"\n        }\n      ],\n      \"time\": {\n        \"released\": 1.1\n      },\n      \"cost\": [\n        {\n          \"input\": 1.1,\n          \"output\": 1.1,\n          \"cache\": {\n            \"read\": 1.1,\n            \"write\": 1.1\n          }\n        }\n      ],\n      \"status\": \"alpha\",\n      \"enabled\": true,\n      \"limit\": {\n        \"context\": 1,\n        \"output\": 1\n      }\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1602,7 +1633,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"modelID\": \"modelID\",\n    \"providerID\": \"providerID\",\n    \"canonical\": \"canonical\",\n    \"type\": \"chat\",\n    \"family\": \"family\",\n    \"name\": \"name\",\n    \"compatibility\": {\n      \"reasoningField\": \"reasoning\",\n      \"requireReasoning\": true,\n      \"maxTokensField\": \"max_completion_tokens\",\n      \"requireFinishReason\": true,\n      \"requireAssistantAfterTool\": true,\n      \"supportsPromptCacheKey\": true,\n      \"streamUsage\": true,\n      \"cacheFormat\": \"anthropic\",\n      \"requireSignature\": true,\n      \"supportsThinkingBlockBinding\": true,\n      \"supportsEffortUpdates\": true,\n      \"supportsSystemUpdates\": true,\n      \"mediaInput\": \"assets\"\n    },\n    \"package\": \"package\",\n    \"settings\": {\n      \"compaction\": {\n        \"type\": \"summary\"\n      },\n      \"encoding\": \"zstd\"\n    },\n    \"headers\": {\n      \"key\": \"value\"\n    },\n    \"body\": {\n      \"key\": \"value\"\n    },\n    \"capabilities\": {\n      \"tools\": true,\n      \"freeform\": [\n        \"text\"\n      ],\n      \"input\": [\n        \"input\"\n      ],\n      \"output\": [\n        \"output\"\n      ],\n      \"temperature\": true\n    },\n    \"variants\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"experimental\": {\n      \"speed\": {\n        \"base\": \"base\",\n        \"id\": \"id\",\n        \"faster\": true\n      },\n      \"promotion\": {\n        \"factor\": 1.1,\n        \"until\": \"until\"\n      }\n    },\n    \"time\": {\n      \"released\": 1.1\n    },\n    \"cost\": [\n      {\n        \"input\": 1.1,\n        \"output\": 1.1,\n        \"cache\": {\n          \"read\": 1.1,\n          \"write\": 1.1\n        }\n      }\n    ],\n    \"status\": \"alpha\",\n    \"enabled\": true,\n    \"limit\": {\n      \"context\": 1,\n      \"input\": 1,\n      \"output\": 1\n    }\n  }\n}",
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"modelID\": \"modelID\",\n    \"providerID\": \"providerID\",\n    \"canonical\": \"canonical\",\n    \"type\": \"chat\",\n    \"family\": \"family\",\n    \"name\": \"name\",\n    \"compatibility\": {\n      \"reasoningField\": \"reasoning\",\n      \"requireReasoning\": true,\n      \"maxTokensField\": \"max_completion_tokens\",\n      \"requireFinishReason\": true,\n      \"requireAssistantAfterTool\": true,\n      \"supportsPromptCacheKey\": true,\n      \"streamUsage\": true,\n      \"cacheFormat\": \"anthropic\",\n      \"requireSignature\": true,\n      \"supportsThinkingBlockBinding\": true,\n      \"supportsEffortUpdates\": true,\n      \"supportsSystemUpdates\": true,\n      \"mediaInput\": \"assets\"\n    },\n    \"package\": \"package\",\n    \"realtime\": {\n      \"protocol\": \"protocol\",\n      \"transports\": [\n        \"webrtc\"\n      ],\n      \"auth\": \"ephemeral\"\n    },\n    \"settings\": {\n      \"compaction\": {\n        \"type\": \"summary\"\n      },\n      \"encoding\": \"zstd\"\n    },\n    \"headers\": {\n      \"key\": \"value\"\n    },\n    \"body\": {\n      \"key\": \"value\"\n    },\n    \"capabilities\": {\n      \"tools\": true,\n      \"freeform\": [\n        \"text\"\n      ],\n      \"input\": [\n        \"input\"\n      ],\n      \"output\": [\n        \"output\"\n      ],\n      \"temperature\": true\n    },\n    \"variants\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"experimental\": {\n      \"speed\": {\n        \"base\": \"base\",\n        \"id\": \"id\",\n        \"faster\": true\n      },\n      \"promotion\": {\n        \"factor\": 1.1,\n        \"until\": \"until\"\n      },\n      \"defaultVariant\": \"defaultVariant\"\n    },\n    \"time\": {\n      \"released\": 1.1\n    },\n    \"cost\": [\n      {\n        \"input\": 1.1,\n        \"output\": 1.1,\n        \"cache\": {\n          \"read\": 1.1,\n          \"write\": 1.1\n        }\n      }\n    ],\n    \"status\": \"alpha\",\n    \"enabled\": true,\n    \"limit\": {\n      \"context\": 1,\n      \"input\": 1,\n      \"output\": 1\n    }\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1719,7 +1750,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"name\": \"name\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"methods\": [\n      {\n        \"id\": \"id\",\n        \"label\": \"label\",\n        \"type\": \"oauth\"\n      }\n    ],\n    \"connections\": [\n      {\n        \"id\": \"id\",\n        \"label\": \"label\",\n        \"method\": \"key\",\n        \"type\": \"credential\"\n      }\n    ]\n  }\n}",
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"name\": \"name\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"methods\": [\n      {\n        \"id\": \"id\",\n        \"label\": \"label\",\n        \"type\": \"oauth\"\n      }\n    ],\n    \"connections\": [\n      {\n        \"id\": \"id\",\n        \"label\": \"label\",\n        \"method\": \"key\",\n        \"type\": \"credential\"\n      }\n    ],\n    \"experimental\": {\n      \"status\": {\n        \"status\": \"needs_auth\",\n        \"message\": \"message\"\n      }\n    }\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1812,7 +1843,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"attemptID\": \"attemptID\",\n    \"url\": \"url\",\n    \"instructions\": \"instructions\",\n    \"mode\": \"auto\",\n    \"paste\": true,\n    \"time\": {\n      \"created\": \"Infinity\",\n      \"expires\": \"Infinity\"\n    }\n  }\n}",
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"attemptID\": \"attemptID\",\n    \"url\": \"url\",\n    \"instructions\": \"instructions\",\n    \"mode\": \"auto\",\n    \"paste\": true,\n    \"notice\": \"notice\",\n    \"time\": {\n      \"created\": \"Infinity\",\n      \"expires\": \"Infinity\"\n    }\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3352,6 +3383,6 @@
     }
   ],
   "meta": {
-    "total": 112
+    "total": 113
   }
 }

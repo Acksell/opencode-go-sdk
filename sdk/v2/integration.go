@@ -1258,7 +1258,8 @@ var (
 	integrationAttemptEncodedFieldInstructions = big.NewInt(1 << 2)
 	integrationAttemptEncodedFieldMode         = big.NewInt(1 << 3)
 	integrationAttemptEncodedFieldPaste        = big.NewInt(1 << 4)
-	integrationAttemptEncodedFieldTime         = big.NewInt(1 << 5)
+	integrationAttemptEncodedFieldNotice       = big.NewInt(1 << 5)
+	integrationAttemptEncodedFieldTime         = big.NewInt(1 << 6)
 )
 
 type IntegrationAttemptEncoded struct {
@@ -1267,6 +1268,7 @@ type IntegrationAttemptEncoded struct {
 	Instructions string                         `json:"instructions" url:"instructions"`
 	Mode         IntegrationAttemptEncodedMode  `json:"mode" url:"mode"`
 	Paste        *bool                          `json:"paste,omitempty" url:"paste,omitempty"`
+	Notice       *string                        `json:"notice,omitempty" url:"notice,omitempty"`
 	Time         *IntegrationAttemptEncodedTime `json:"time" url:"time"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -1309,6 +1311,13 @@ func (i *IntegrationAttemptEncoded) GetPaste() *bool {
 		return nil
 	}
 	return i.Paste
+}
+
+func (i *IntegrationAttemptEncoded) GetNotice() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Notice
 }
 
 func (i *IntegrationAttemptEncoded) GetTime() *IntegrationAttemptEncodedTime {
@@ -1365,6 +1374,13 @@ func (i *IntegrationAttemptEncoded) SetMode(mode IntegrationAttemptEncodedMode) 
 func (i *IntegrationAttemptEncoded) SetPaste(paste *bool) {
 	i.Paste = paste
 	i.require(integrationAttemptEncodedFieldPaste)
+}
+
+// SetNotice sets the Notice field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IntegrationAttemptEncoded) SetNotice(notice *string) {
+	i.Notice = notice
+	i.require(integrationAttemptEncodedFieldNotice)
 }
 
 // SetTime sets the Time field and marks it as non-optional;
@@ -6097,19 +6113,21 @@ func (i *IntegrationGetRequestLocation) String() string {
 }
 
 var (
-	integrationInfoFieldID          = big.NewInt(1 << 0)
-	integrationInfoFieldName        = big.NewInt(1 << 1)
-	integrationInfoFieldMetadata    = big.NewInt(1 << 2)
-	integrationInfoFieldMethods     = big.NewInt(1 << 3)
-	integrationInfoFieldConnections = big.NewInt(1 << 4)
+	integrationInfoFieldID           = big.NewInt(1 << 0)
+	integrationInfoFieldName         = big.NewInt(1 << 1)
+	integrationInfoFieldMetadata     = big.NewInt(1 << 2)
+	integrationInfoFieldMethods      = big.NewInt(1 << 3)
+	integrationInfoFieldConnections  = big.NewInt(1 << 4)
+	integrationInfoFieldExperimental = big.NewInt(1 << 5)
 )
 
 type IntegrationInfo struct {
-	ID          IntegrationID        `json:"id" url:"id"`
-	Name        string               `json:"name" url:"name"`
-	Metadata    map[string]any       `json:"metadata,omitempty" url:"metadata,omitempty"`
-	Methods     []*IntegrationMethod `json:"methods" url:"methods"`
-	Connections []*ConnectionInfo    `json:"connections" url:"connections"`
+	ID           IntegrationID                `json:"id" url:"id"`
+	Name         string                       `json:"name" url:"name"`
+	Metadata     map[string]any               `json:"metadata,omitempty" url:"metadata,omitempty"`
+	Methods      []*IntegrationMethod         `json:"methods" url:"methods"`
+	Connections  []*ConnectionInfo            `json:"connections" url:"connections"`
+	Experimental *IntegrationInfoExperimental `json:"experimental,omitempty" url:"experimental,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -6151,6 +6169,13 @@ func (i *IntegrationInfo) GetConnections() []*ConnectionInfo {
 		return nil
 	}
 	return i.Connections
+}
+
+func (i *IntegrationInfo) GetExperimental() *IntegrationInfoExperimental {
+	if i == nil {
+		return nil
+	}
+	return i.Experimental
 }
 
 func (i *IntegrationInfo) GetExtraProperties() map[string]interface{} {
@@ -6202,6 +6227,13 @@ func (i *IntegrationInfo) SetConnections(connections []*ConnectionInfo) {
 	i.require(integrationInfoFieldConnections)
 }
 
+// SetExperimental sets the Experimental field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IntegrationInfo) SetExperimental(experimental *IntegrationInfoExperimental) {
+	i.Experimental = experimental
+	i.require(integrationInfoFieldExperimental)
+}
+
 func (i *IntegrationInfo) UnmarshalJSON(data []byte) error {
 	type unmarshaler IntegrationInfo
 	var value unmarshaler
@@ -6230,6 +6262,90 @@ func (i *IntegrationInfo) MarshalJSON() ([]byte, error) {
 }
 
 func (i *IntegrationInfo) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	integrationInfoExperimentalFieldStatus = big.NewInt(1 << 0)
+)
+
+type IntegrationInfoExperimental struct {
+	Status *ConnectionStatus `json:"status,omitempty" url:"status,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *IntegrationInfoExperimental) GetStatus() *ConnectionStatus {
+	if i == nil {
+		return nil
+	}
+	return i.Status
+}
+
+func (i *IntegrationInfoExperimental) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *IntegrationInfoExperimental) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *IntegrationInfoExperimental) SetStatus(status *ConnectionStatus) {
+	i.Status = status
+	i.require(integrationInfoExperimentalFieldStatus)
+}
+
+func (i *IntegrationInfoExperimental) UnmarshalJSON(data []byte) error {
+	type unmarshaler IntegrationInfoExperimental
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = IntegrationInfoExperimental(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *IntegrationInfoExperimental) MarshalJSON() ([]byte, error) {
+	type embed IntegrationInfoExperimental
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *IntegrationInfoExperimental) String() string {
 	if i == nil {
 		return "<nil>"
 	}

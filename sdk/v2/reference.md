@@ -2276,6 +2276,131 @@ client.Session.ExperimentalSessionContextRaw(
 </dl>
 </details>
 
+<details><summary><code>client.Session.ExperimentalSessionAsset(SessionID) -> *v2.SessionAssetListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Experimental: may change without compatibility guarantees. Behind the session_asset flag; 503 while it is off. List the images, videos, audio files and documents a session's transcript shows, oldest first: user attachments, tool files, documents the read tool read, generated media, files finished replies name that exist, and media files and documents the write tool wrote. Text files, as Markdown, plain text and code, are not listed. Leaves out messages at or after a staged revert. session.asset.added, session.asset.updated and session.asset.removed events keep a listed session current; staging or clearing a revert changes what this returns without them, so list again on session.revert.staged and session.revert.cleared.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &v2.ExperimentalSessionAssetRequest{
+        SessionID: "sessionID",
+    }
+client.Session.ExperimentalSessionAsset(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sessionID:** `v2.SessionID` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**type_:** `*v2.ExperimentalSessionAssetRequestType` — Only these types. Repeat it for several, as in type=image&type=video.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**order:** `*v2.SessionAssetOrder` — asc, oldest first (the default), or desc, newest first.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**counts:** `*v2.ExperimentalSessionAssetRequestCounts` — When true, also return how many images, videos, audio files and documents match the other filters, for tab badges.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**source:** `*v2.SessionAssetSource` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**messageID:** `*v2.SessionMessageID` — Only the assets this message shows.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**distinct:** `*v2.ExperimentalSessionAssetRequestDistinct` — Only the first appearance of each file, by key, whatever the order. Defaults to false.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `*string` — Maximum number of assets to return. Defaults to 100.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `*v2.SessionAssetListCursor` — Opaque cursor from a previous page's cursor.next, with the same filters.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Session.Context(SessionID) -> *v2.SessionContextResponse</code></summary>
 <dl>
 <dd>
@@ -2903,6 +3028,22 @@ client.Session.Generate(
 <dd>
 
 **prompt:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**files:** `[]*v2.PromptInputFileAttachment` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**skills:** `[]*v2.PromptInputSkillAttachment` 
     
 </dd>
 </dl>

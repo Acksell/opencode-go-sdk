@@ -455,6 +455,23 @@ func (c *Client) ExperimentalSessionContextRaw(
 	return response.Body, nil
 }
 
+// Experimental: may change without compatibility guarantees. Behind the session_asset flag; 503 while it is off. List the images, videos, audio files and documents a session's transcript shows, oldest first: user attachments, tool files, documents the read tool read, generated media, files finished replies name that exist, and media files and documents the write tool wrote. Text files, as Markdown, plain text and code, are not listed. Leaves out messages at or after a staged revert. session.asset.added, session.asset.updated and session.asset.removed events keep a listed session current; staging or clearing a revert changes what this returns without them, so list again on session.revert.staged and session.revert.cleared.
+func (c *Client) ExperimentalSessionAsset(
+	ctx context.Context,
+	request *v2.ExperimentalSessionAssetRequest,
+	opts ...option.RequestOption,
+) (*v2.SessionAssetListResponse, error) {
+	response, err := c.WithRawResponse.ExperimentalSessionAsset(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Retrieve the active context messages for a session (all messages after the last compaction).
 func (c *Client) Context(
 	ctx context.Context,

@@ -726,6 +726,31 @@ func TestSessionExperimentalSessionContextRawWithWireMock(
 	VerifyRequestCount(t, "TestSessionExperimentalSessionContextRawWithWireMock", "GET", "/api/experimental/session/sessionID/context/raw", nil, 1)
 }
 
+func TestSessionExperimentalSessionAssetWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &v2.ExperimentalSessionAssetRequest{
+		SessionID: "sessionID",
+	}
+	_, invocationErr := client.Session.ExperimentalSessionAsset(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSessionExperimentalSessionAssetWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSessionExperimentalSessionAssetWithWireMock", "GET", "/api/experimental/session/sessionID/asset", nil, 1)
+}
+
 func TestSessionContextWithWireMock(
 	t *testing.T,
 ) {

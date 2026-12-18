@@ -2698,63 +2698,79 @@ func (c *ConfigInfoEncodedEnterprise) String() string {
 var (
 	configInfoEncodedExperimentalFieldPortableShellScanner = big.NewInt(1 << 0)
 	configInfoEncodedExperimentalFieldCodemodeVM           = big.NewInt(1 << 1)
-	configInfoEncodedExperimentalFieldAllFlags             = big.NewInt(1 << 2)
-	configInfoEncodedExperimentalFieldTodo                 = big.NewInt(1 << 3)
-	configInfoEncodedExperimentalFieldMediaBlob            = big.NewInt(1 << 4)
-	configInfoEncodedExperimentalFieldArtifacts            = big.NewInt(1 << 5)
-	configInfoEncodedExperimentalFieldConsoleWatches       = big.NewInt(1 << 6)
-	configInfoEncodedExperimentalFieldModelPromotions      = big.NewInt(1 << 7)
-	configInfoEncodedExperimentalFieldModelSpeeds          = big.NewInt(1 << 8)
-	configInfoEncodedExperimentalFieldFullCodemode         = big.NewInt(1 << 9)
-	configInfoEncodedExperimentalFieldCodemodeRepl         = big.NewInt(1 << 10)
-	configInfoEncodedExperimentalFieldCodemodeAgents       = big.NewInt(1 << 11)
-	configInfoEncodedExperimentalFieldMachines             = big.NewInt(1 << 12)
-	configInfoEncodedExperimentalFieldHomeMemory           = big.NewInt(1 << 13)
-	configInfoEncodedExperimentalFieldProjectOverlay       = big.NewInt(1 << 14)
-	configInfoEncodedExperimentalFieldOpencodeAPI          = big.NewInt(1 << 15)
-	configInfoEncodedExperimentalFieldMcpSkills            = big.NewInt(1 << 16)
-	configInfoEncodedExperimentalFieldCompactionJobs       = big.NewInt(1 << 17)
-	configInfoEncodedExperimentalFieldSqliteFts            = big.NewInt(1 << 18)
-	configInfoEncodedExperimentalFieldLitellm              = big.NewInt(1 << 19)
-	configInfoEncodedExperimentalFieldBrowserStreamTunnel  = big.NewInt(1 << 20)
-	configInfoEncodedExperimentalFieldIdentities           = big.NewInt(1 << 21)
-	configInfoEncodedExperimentalFieldRichMedia            = big.NewInt(1 << 22)
-	configInfoEncodedExperimentalFieldMcpApps              = big.NewInt(1 << 23)
-	configInfoEncodedExperimentalFieldEnvSecrets           = big.NewInt(1 << 24)
-	configInfoEncodedExperimentalFieldVideoGenerate        = big.NewInt(1 << 25)
-	configInfoEncodedExperimentalFieldPartRows             = big.NewInt(1 << 26)
-	configInfoEncodedExperimentalFieldImageGenerate        = big.NewInt(1 << 27)
-	configInfoEncodedExperimentalFieldSubagentDepth        = big.NewInt(1 << 28)
-	configInfoEncodedExperimentalFieldLocationIdleTimeout  = big.NewInt(1 << 29)
-	configInfoEncodedExperimentalFieldMachineRelays        = big.NewInt(1 << 30)
-	configInfoEncodedExperimentalFieldPolicies             = big.NewInt(1 << 31)
+	configInfoEncodedExperimentalFieldSessionTools         = big.NewInt(1 << 2)
+	configInfoEncodedExperimentalFieldAllFlags             = big.NewInt(1 << 3)
+	configInfoEncodedExperimentalFieldTodo                 = big.NewInt(1 << 4)
+	configInfoEncodedExperimentalFieldMediaBlob            = big.NewInt(1 << 5)
+	configInfoEncodedExperimentalFieldSessionAsset         = big.NewInt(1 << 6)
+	configInfoEncodedExperimentalFieldArtifacts            = big.NewInt(1 << 7)
+	configInfoEncodedExperimentalFieldConsoleWatches       = big.NewInt(1 << 8)
+	configInfoEncodedExperimentalFieldModelPromotions      = big.NewInt(1 << 9)
+	configInfoEncodedExperimentalFieldModelSpeeds          = big.NewInt(1 << 10)
+	configInfoEncodedExperimentalFieldFullCodemode         = big.NewInt(1 << 11)
+	configInfoEncodedExperimentalFieldCodemodeWait         = big.NewInt(1 << 12)
+	configInfoEncodedExperimentalFieldSubagentJoin         = big.NewInt(1 << 13)
+	configInfoEncodedExperimentalFieldCodemodeRepl         = big.NewInt(1 << 14)
+	configInfoEncodedExperimentalFieldCodemodeShellTimeout = big.NewInt(1 << 15)
+	configInfoEncodedExperimentalFieldCodemodeAgents       = big.NewInt(1 << 16)
+	configInfoEncodedExperimentalFieldMachines             = big.NewInt(1 << 17)
+	configInfoEncodedExperimentalFieldHomeMemory           = big.NewInt(1 << 18)
+	configInfoEncodedExperimentalFieldProjectOverlay       = big.NewInt(1 << 19)
+	configInfoEncodedExperimentalFieldOpencodeAPI          = big.NewInt(1 << 20)
+	configInfoEncodedExperimentalFieldIdleCompaction       = big.NewInt(1 << 21)
+	configInfoEncodedExperimentalFieldCompactionJobs       = big.NewInt(1 << 22)
+	configInfoEncodedExperimentalFieldSqliteFts            = big.NewInt(1 << 23)
+	configInfoEncodedExperimentalFieldPortkey              = big.NewInt(1 << 24)
+	configInfoEncodedExperimentalFieldBifrost              = big.NewInt(1 << 25)
+	configInfoEncodedExperimentalFieldIdentityStatus       = big.NewInt(1 << 26)
+	configInfoEncodedExperimentalFieldBrowserStreamTunnel  = big.NewInt(1 << 27)
+	configInfoEncodedExperimentalFieldRichMedia            = big.NewInt(1 << 28)
+	configInfoEncodedExperimentalFieldMcpApps              = big.NewInt(1 << 29)
+	configInfoEncodedExperimentalFieldNoProject            = big.NewInt(1 << 30)
+	configInfoEncodedExperimentalFieldSidebarMultiSelect   = big.NewInt(1 << 31)
+	configInfoEncodedExperimentalFieldEnvSecrets           = big.NewInt(1 << 32)
+	configInfoEncodedExperimentalFieldVideoGenerate        = big.NewInt(1 << 33)
+	configInfoEncodedExperimentalFieldPartRows             = big.NewInt(1 << 34)
+	configInfoEncodedExperimentalFieldImageGenerate        = big.NewInt(1 << 35)
+	configInfoEncodedExperimentalFieldSubagentDepth        = big.NewInt(1 << 36)
+	configInfoEncodedExperimentalFieldLocationIdleTimeout  = big.NewInt(1 << 37)
+	configInfoEncodedExperimentalFieldMachineRelays        = big.NewInt(1 << 38)
+	configInfoEncodedExperimentalFieldPolicies             = big.NewInt(1 << 39)
 )
 
 type ConfigInfoEncodedExperimental struct {
 	PortableShellScanner *bool                                             `json:"portable_shell_scanner,omitempty" url:"portable_shell_scanner,omitempty"`
 	CodemodeVM           *bool                                             `json:"codemode_vm,omitempty" url:"codemode_vm,omitempty"`
+	SessionTools         *bool                                             `json:"session_tools,omitempty" url:"session_tools,omitempty"`
 	AllFlags             *bool                                             `json:"all_flags,omitempty" url:"all_flags,omitempty"`
 	Todo                 *bool                                             `json:"todo,omitempty" url:"todo,omitempty"`
 	MediaBlob            *bool                                             `json:"media_blob,omitempty" url:"media_blob,omitempty"`
+	SessionAsset         *bool                                             `json:"session_asset,omitempty" url:"session_asset,omitempty"`
 	Artifacts            *bool                                             `json:"artifacts,omitempty" url:"artifacts,omitempty"`
 	ConsoleWatches       *bool                                             `json:"console_watches,omitempty" url:"console_watches,omitempty"`
 	ModelPromotions      *bool                                             `json:"model_promotions,omitempty" url:"model_promotions,omitempty"`
 	ModelSpeeds          *bool                                             `json:"model_speeds,omitempty" url:"model_speeds,omitempty"`
 	FullCodemode         *bool                                             `json:"full_codemode,omitempty" url:"full_codemode,omitempty"`
+	CodemodeWait         *bool                                             `json:"codemode_wait,omitempty" url:"codemode_wait,omitempty"`
+	SubagentJoin         *bool                                             `json:"subagent_join,omitempty" url:"subagent_join,omitempty"`
 	CodemodeRepl         *bool                                             `json:"codemode_repl,omitempty" url:"codemode_repl,omitempty"`
+	CodemodeShellTimeout *bool                                             `json:"codemode_shell_timeout,omitempty" url:"codemode_shell_timeout,omitempty"`
 	CodemodeAgents       *bool                                             `json:"codemode_agents,omitempty" url:"codemode_agents,omitempty"`
 	Machines             *bool                                             `json:"machines,omitempty" url:"machines,omitempty"`
 	HomeMemory           *bool                                             `json:"home_memory,omitempty" url:"home_memory,omitempty"`
 	ProjectOverlay       *bool                                             `json:"project_overlay,omitempty" url:"project_overlay,omitempty"`
 	OpencodeAPI          *bool                                             `json:"opencode_api,omitempty" url:"opencode_api,omitempty"`
-	McpSkills            *bool                                             `json:"mcp_skills,omitempty" url:"mcp_skills,omitempty"`
+	IdleCompaction       *bool                                             `json:"idle_compaction,omitempty" url:"idle_compaction,omitempty"`
 	CompactionJobs       *bool                                             `json:"compaction_jobs,omitempty" url:"compaction_jobs,omitempty"`
 	SqliteFts            *bool                                             `json:"sqlite_fts,omitempty" url:"sqlite_fts,omitempty"`
-	Litellm              *bool                                             `json:"litellm,omitempty" url:"litellm,omitempty"`
+	Portkey              *bool                                             `json:"portkey,omitempty" url:"portkey,omitempty"`
+	Bifrost              *bool                                             `json:"bifrost,omitempty" url:"bifrost,omitempty"`
+	IdentityStatus       *bool                                             `json:"identity_status,omitempty" url:"identity_status,omitempty"`
 	BrowserStreamTunnel  *bool                                             `json:"browser_stream_tunnel,omitempty" url:"browser_stream_tunnel,omitempty"`
-	Identities           *bool                                             `json:"identities,omitempty" url:"identities,omitempty"`
 	RichMedia            *bool                                             `json:"rich_media,omitempty" url:"rich_media,omitempty"`
 	McpApps              *bool                                             `json:"mcp_apps,omitempty" url:"mcp_apps,omitempty"`
+	NoProject            *bool                                             `json:"no_project,omitempty" url:"no_project,omitempty"`
+	SidebarMultiSelect   *bool                                             `json:"sidebar_multi_select,omitempty" url:"sidebar_multi_select,omitempty"`
 	EnvSecrets           *bool                                             `json:"env_secrets,omitempty" url:"env_secrets,omitempty"`
 	VideoGenerate        *ConfigInfoEncodedExperimentalVideoGenerate       `json:"video_generate,omitempty" url:"video_generate,omitempty"`
 	PartRows             *bool                                             `json:"part_rows,omitempty" url:"part_rows,omitempty"`
@@ -2785,6 +2801,13 @@ func (c *ConfigInfoEncodedExperimental) GetCodemodeVM() *bool {
 	return c.CodemodeVM
 }
 
+func (c *ConfigInfoEncodedExperimental) GetSessionTools() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.SessionTools
+}
+
 func (c *ConfigInfoEncodedExperimental) GetAllFlags() *bool {
 	if c == nil {
 		return nil
@@ -2804,6 +2827,13 @@ func (c *ConfigInfoEncodedExperimental) GetMediaBlob() *bool {
 		return nil
 	}
 	return c.MediaBlob
+}
+
+func (c *ConfigInfoEncodedExperimental) GetSessionAsset() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.SessionAsset
 }
 
 func (c *ConfigInfoEncodedExperimental) GetArtifacts() *bool {
@@ -2841,11 +2871,32 @@ func (c *ConfigInfoEncodedExperimental) GetFullCodemode() *bool {
 	return c.FullCodemode
 }
 
+func (c *ConfigInfoEncodedExperimental) GetCodemodeWait() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.CodemodeWait
+}
+
+func (c *ConfigInfoEncodedExperimental) GetSubagentJoin() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.SubagentJoin
+}
+
 func (c *ConfigInfoEncodedExperimental) GetCodemodeRepl() *bool {
 	if c == nil {
 		return nil
 	}
 	return c.CodemodeRepl
+}
+
+func (c *ConfigInfoEncodedExperimental) GetCodemodeShellTimeout() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.CodemodeShellTimeout
 }
 
 func (c *ConfigInfoEncodedExperimental) GetCodemodeAgents() *bool {
@@ -2883,11 +2934,11 @@ func (c *ConfigInfoEncodedExperimental) GetOpencodeAPI() *bool {
 	return c.OpencodeAPI
 }
 
-func (c *ConfigInfoEncodedExperimental) GetMcpSkills() *bool {
+func (c *ConfigInfoEncodedExperimental) GetIdleCompaction() *bool {
 	if c == nil {
 		return nil
 	}
-	return c.McpSkills
+	return c.IdleCompaction
 }
 
 func (c *ConfigInfoEncodedExperimental) GetCompactionJobs() *bool {
@@ -2904,11 +2955,25 @@ func (c *ConfigInfoEncodedExperimental) GetSqliteFts() *bool {
 	return c.SqliteFts
 }
 
-func (c *ConfigInfoEncodedExperimental) GetLitellm() *bool {
+func (c *ConfigInfoEncodedExperimental) GetPortkey() *bool {
 	if c == nil {
 		return nil
 	}
-	return c.Litellm
+	return c.Portkey
+}
+
+func (c *ConfigInfoEncodedExperimental) GetBifrost() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.Bifrost
+}
+
+func (c *ConfigInfoEncodedExperimental) GetIdentityStatus() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.IdentityStatus
 }
 
 func (c *ConfigInfoEncodedExperimental) GetBrowserStreamTunnel() *bool {
@@ -2916,13 +2981,6 @@ func (c *ConfigInfoEncodedExperimental) GetBrowserStreamTunnel() *bool {
 		return nil
 	}
 	return c.BrowserStreamTunnel
-}
-
-func (c *ConfigInfoEncodedExperimental) GetIdentities() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.Identities
 }
 
 func (c *ConfigInfoEncodedExperimental) GetRichMedia() *bool {
@@ -2937,6 +2995,20 @@ func (c *ConfigInfoEncodedExperimental) GetMcpApps() *bool {
 		return nil
 	}
 	return c.McpApps
+}
+
+func (c *ConfigInfoEncodedExperimental) GetNoProject() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.NoProject
+}
+
+func (c *ConfigInfoEncodedExperimental) GetSidebarMultiSelect() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.SidebarMultiSelect
 }
 
 func (c *ConfigInfoEncodedExperimental) GetEnvSecrets() *bool {
@@ -3023,6 +3095,13 @@ func (c *ConfigInfoEncodedExperimental) SetCodemodeVM(codemodeVM *bool) {
 	c.require(configInfoEncodedExperimentalFieldCodemodeVM)
 }
 
+// SetSessionTools sets the SessionTools field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetSessionTools(sessionTools *bool) {
+	c.SessionTools = sessionTools
+	c.require(configInfoEncodedExperimentalFieldSessionTools)
+}
+
 // SetAllFlags sets the AllFlags field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigInfoEncodedExperimental) SetAllFlags(allFlags *bool) {
@@ -3042,6 +3121,13 @@ func (c *ConfigInfoEncodedExperimental) SetTodo(todo *bool) {
 func (c *ConfigInfoEncodedExperimental) SetMediaBlob(mediaBlob *bool) {
 	c.MediaBlob = mediaBlob
 	c.require(configInfoEncodedExperimentalFieldMediaBlob)
+}
+
+// SetSessionAsset sets the SessionAsset field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetSessionAsset(sessionAsset *bool) {
+	c.SessionAsset = sessionAsset
+	c.require(configInfoEncodedExperimentalFieldSessionAsset)
 }
 
 // SetArtifacts sets the Artifacts field and marks it as non-optional;
@@ -3079,11 +3165,32 @@ func (c *ConfigInfoEncodedExperimental) SetFullCodemode(fullCodemode *bool) {
 	c.require(configInfoEncodedExperimentalFieldFullCodemode)
 }
 
+// SetCodemodeWait sets the CodemodeWait field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetCodemodeWait(codemodeWait *bool) {
+	c.CodemodeWait = codemodeWait
+	c.require(configInfoEncodedExperimentalFieldCodemodeWait)
+}
+
+// SetSubagentJoin sets the SubagentJoin field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetSubagentJoin(subagentJoin *bool) {
+	c.SubagentJoin = subagentJoin
+	c.require(configInfoEncodedExperimentalFieldSubagentJoin)
+}
+
 // SetCodemodeRepl sets the CodemodeRepl field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigInfoEncodedExperimental) SetCodemodeRepl(codemodeRepl *bool) {
 	c.CodemodeRepl = codemodeRepl
 	c.require(configInfoEncodedExperimentalFieldCodemodeRepl)
+}
+
+// SetCodemodeShellTimeout sets the CodemodeShellTimeout field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetCodemodeShellTimeout(codemodeShellTimeout *bool) {
+	c.CodemodeShellTimeout = codemodeShellTimeout
+	c.require(configInfoEncodedExperimentalFieldCodemodeShellTimeout)
 }
 
 // SetCodemodeAgents sets the CodemodeAgents field and marks it as non-optional;
@@ -3121,11 +3228,11 @@ func (c *ConfigInfoEncodedExperimental) SetOpencodeAPI(opencodeAPI *bool) {
 	c.require(configInfoEncodedExperimentalFieldOpencodeAPI)
 }
 
-// SetMcpSkills sets the McpSkills field and marks it as non-optional;
+// SetIdleCompaction sets the IdleCompaction field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetMcpSkills(mcpSkills *bool) {
-	c.McpSkills = mcpSkills
-	c.require(configInfoEncodedExperimentalFieldMcpSkills)
+func (c *ConfigInfoEncodedExperimental) SetIdleCompaction(idleCompaction *bool) {
+	c.IdleCompaction = idleCompaction
+	c.require(configInfoEncodedExperimentalFieldIdleCompaction)
 }
 
 // SetCompactionJobs sets the CompactionJobs field and marks it as non-optional;
@@ -3142,11 +3249,25 @@ func (c *ConfigInfoEncodedExperimental) SetSqliteFts(sqliteFts *bool) {
 	c.require(configInfoEncodedExperimentalFieldSqliteFts)
 }
 
-// SetLitellm sets the Litellm field and marks it as non-optional;
+// SetPortkey sets the Portkey field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetLitellm(litellm *bool) {
-	c.Litellm = litellm
-	c.require(configInfoEncodedExperimentalFieldLitellm)
+func (c *ConfigInfoEncodedExperimental) SetPortkey(portkey *bool) {
+	c.Portkey = portkey
+	c.require(configInfoEncodedExperimentalFieldPortkey)
+}
+
+// SetBifrost sets the Bifrost field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetBifrost(bifrost *bool) {
+	c.Bifrost = bifrost
+	c.require(configInfoEncodedExperimentalFieldBifrost)
+}
+
+// SetIdentityStatus sets the IdentityStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetIdentityStatus(identityStatus *bool) {
+	c.IdentityStatus = identityStatus
+	c.require(configInfoEncodedExperimentalFieldIdentityStatus)
 }
 
 // SetBrowserStreamTunnel sets the BrowserStreamTunnel field and marks it as non-optional;
@@ -3154,13 +3275,6 @@ func (c *ConfigInfoEncodedExperimental) SetLitellm(litellm *bool) {
 func (c *ConfigInfoEncodedExperimental) SetBrowserStreamTunnel(browserStreamTunnel *bool) {
 	c.BrowserStreamTunnel = browserStreamTunnel
 	c.require(configInfoEncodedExperimentalFieldBrowserStreamTunnel)
-}
-
-// SetIdentities sets the Identities field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetIdentities(identities *bool) {
-	c.Identities = identities
-	c.require(configInfoEncodedExperimentalFieldIdentities)
 }
 
 // SetRichMedia sets the RichMedia field and marks it as non-optional;
@@ -3175,6 +3289,20 @@ func (c *ConfigInfoEncodedExperimental) SetRichMedia(richMedia *bool) {
 func (c *ConfigInfoEncodedExperimental) SetMcpApps(mcpApps *bool) {
 	c.McpApps = mcpApps
 	c.require(configInfoEncodedExperimentalFieldMcpApps)
+}
+
+// SetNoProject sets the NoProject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetNoProject(noProject *bool) {
+	c.NoProject = noProject
+	c.require(configInfoEncodedExperimentalFieldNoProject)
+}
+
+// SetSidebarMultiSelect sets the SidebarMultiSelect field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetSidebarMultiSelect(sidebarMultiSelect *bool) {
+	c.SidebarMultiSelect = sidebarMultiSelect
+	c.require(configInfoEncodedExperimentalFieldSidebarMultiSelect)
 }
 
 // SetEnvSecrets sets the EnvSecrets field and marks it as non-optional;
@@ -3911,8 +4039,8 @@ func (c ConfigInfoEncodedExperimentalPoliciesItemEffect) Ptr() *ConfigInfoEncode
 }
 
 type ConfigInfoEncodedExperimentalVideoGenerate struct {
-	Boolean                                         bool
-	ConfigInfoEncodedExperimentalVideoGenerateModel *ConfigInfoEncodedExperimentalVideoGenerateModel
+	Boolean                                            bool
+	ConfigInfoEncodedExperimentalVideoGenerateDuration *ConfigInfoEncodedExperimentalVideoGenerateDuration
 
 	typ string
 }
@@ -3924,11 +4052,11 @@ func (c *ConfigInfoEncodedExperimentalVideoGenerate) GetBoolean() bool {
 	return c.Boolean
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerate) GetConfigInfoEncodedExperimentalVideoGenerateModel() *ConfigInfoEncodedExperimentalVideoGenerateModel {
+func (c *ConfigInfoEncodedExperimentalVideoGenerate) GetConfigInfoEncodedExperimentalVideoGenerateDuration() *ConfigInfoEncodedExperimentalVideoGenerateDuration {
 	if c == nil {
 		return nil
 	}
-	return c.ConfigInfoEncodedExperimentalVideoGenerateModel
+	return c.ConfigInfoEncodedExperimentalVideoGenerateDuration
 }
 
 func (c *ConfigInfoEncodedExperimentalVideoGenerate) UnmarshalJSON(data []byte) error {
@@ -3938,10 +4066,10 @@ func (c *ConfigInfoEncodedExperimentalVideoGenerate) UnmarshalJSON(data []byte) 
 		c.Boolean = valueBoolean
 		return nil
 	}
-	valueConfigInfoEncodedExperimentalVideoGenerateModel := new(ConfigInfoEncodedExperimentalVideoGenerateModel)
-	if err := json.Unmarshal(data, &valueConfigInfoEncodedExperimentalVideoGenerateModel); err == nil {
-		c.typ = "ConfigInfoEncodedExperimentalVideoGenerateModel"
-		c.ConfigInfoEncodedExperimentalVideoGenerateModel = valueConfigInfoEncodedExperimentalVideoGenerateModel
+	valueConfigInfoEncodedExperimentalVideoGenerateDuration := new(ConfigInfoEncodedExperimentalVideoGenerateDuration)
+	if err := json.Unmarshal(data, &valueConfigInfoEncodedExperimentalVideoGenerateDuration); err == nil {
+		c.typ = "ConfigInfoEncodedExperimentalVideoGenerateDuration"
+		c.ConfigInfoEncodedExperimentalVideoGenerateDuration = valueConfigInfoEncodedExperimentalVideoGenerateDuration
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
@@ -3951,33 +4079,35 @@ func (c ConfigInfoEncodedExperimentalVideoGenerate) MarshalJSON() ([]byte, error
 	if c.typ == "Boolean" || c.Boolean != false {
 		return json.Marshal(c.Boolean)
 	}
-	if c.typ == "ConfigInfoEncodedExperimentalVideoGenerateModel" || c.ConfigInfoEncodedExperimentalVideoGenerateModel != nil {
-		return json.Marshal(c.ConfigInfoEncodedExperimentalVideoGenerateModel)
+	if c.typ == "ConfigInfoEncodedExperimentalVideoGenerateDuration" || c.ConfigInfoEncodedExperimentalVideoGenerateDuration != nil {
+		return json.Marshal(c.ConfigInfoEncodedExperimentalVideoGenerateDuration)
 	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
 type ConfigInfoEncodedExperimentalVideoGenerateVisitor interface {
 	VisitBoolean(bool) error
-	VisitConfigInfoEncodedExperimentalVideoGenerateModel(*ConfigInfoEncodedExperimentalVideoGenerateModel) error
+	VisitConfigInfoEncodedExperimentalVideoGenerateDuration(*ConfigInfoEncodedExperimentalVideoGenerateDuration) error
 }
 
 func (c *ConfigInfoEncodedExperimentalVideoGenerate) Accept(visitor ConfigInfoEncodedExperimentalVideoGenerateVisitor) error {
 	if c.typ == "Boolean" || c.Boolean != false {
 		return visitor.VisitBoolean(c.Boolean)
 	}
-	if c.typ == "ConfigInfoEncodedExperimentalVideoGenerateModel" || c.ConfigInfoEncodedExperimentalVideoGenerateModel != nil {
-		return visitor.VisitConfigInfoEncodedExperimentalVideoGenerateModel(c.ConfigInfoEncodedExperimentalVideoGenerateModel)
+	if c.typ == "ConfigInfoEncodedExperimentalVideoGenerateDuration" || c.ConfigInfoEncodedExperimentalVideoGenerateDuration != nil {
+		return visitor.VisitConfigInfoEncodedExperimentalVideoGenerateDuration(c.ConfigInfoEncodedExperimentalVideoGenerateDuration)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
 var (
-	configInfoEncodedExperimentalVideoGenerateModelFieldModel = big.NewInt(1 << 0)
+	configInfoEncodedExperimentalVideoGenerateDurationFieldModel    = big.NewInt(1 << 0)
+	configInfoEncodedExperimentalVideoGenerateDurationFieldDuration = big.NewInt(1 << 1)
 )
 
-type ConfigInfoEncodedExperimentalVideoGenerateModel struct {
-	Model *ConfigInfoEncodedExperimentalVideoGenerateModelModel `json:"model,omitempty" url:"model,omitempty"`
+type ConfigInfoEncodedExperimentalVideoGenerateDuration struct {
+	Model    *ConfigInfoEncodedExperimentalVideoGenerateDurationModel `json:"model,omitempty" url:"model,omitempty"`
+	Duration *int                                                     `json:"duration,omitempty" url:"duration,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -3986,21 +4116,28 @@ type ConfigInfoEncodedExperimentalVideoGenerateModel struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModel) GetModel() *ConfigInfoEncodedExperimentalVideoGenerateModelModel {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDuration) GetModel() *ConfigInfoEncodedExperimentalVideoGenerateDurationModel {
 	if c == nil {
 		return nil
 	}
 	return c.Model
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModel) GetExtraProperties() map[string]interface{} {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDuration) GetDuration() *int {
+	if c == nil {
+		return nil
+	}
+	return c.Duration
+}
+
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDuration) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
 	}
 	return c.extraProperties
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModel) require(field *big.Int) {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDuration) require(field *big.Int) {
 	if c.explicitFields == nil {
 		c.explicitFields = big.NewInt(0)
 	}
@@ -4009,18 +4146,25 @@ func (c *ConfigInfoEncodedExperimentalVideoGenerateModel) require(field *big.Int
 
 // SetModel sets the Model field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModel) SetModel(model *ConfigInfoEncodedExperimentalVideoGenerateModelModel) {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDuration) SetModel(model *ConfigInfoEncodedExperimentalVideoGenerateDurationModel) {
 	c.Model = model
-	c.require(configInfoEncodedExperimentalVideoGenerateModelFieldModel)
+	c.require(configInfoEncodedExperimentalVideoGenerateDurationFieldModel)
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModel) UnmarshalJSON(data []byte) error {
-	type unmarshaler ConfigInfoEncodedExperimentalVideoGenerateModel
+// SetDuration sets the Duration field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDuration) SetDuration(duration *int) {
+	c.Duration = duration
+	c.require(configInfoEncodedExperimentalVideoGenerateDurationFieldDuration)
+}
+
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDuration) UnmarshalJSON(data []byte) error {
+	type unmarshaler ConfigInfoEncodedExperimentalVideoGenerateDuration
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*c = ConfigInfoEncodedExperimentalVideoGenerateModel(value)
+	*c = ConfigInfoEncodedExperimentalVideoGenerateDuration(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
@@ -4030,8 +4174,8 @@ func (c *ConfigInfoEncodedExperimentalVideoGenerateModel) UnmarshalJSON(data []b
 	return nil
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModel) MarshalJSON() ([]byte, error) {
-	type embed ConfigInfoEncodedExperimentalVideoGenerateModel
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDuration) MarshalJSON() ([]byte, error) {
+	type embed ConfigInfoEncodedExperimentalVideoGenerateDuration
 	var marshaler = struct {
 		embed
 	}{
@@ -4041,7 +4185,7 @@ func (c *ConfigInfoEncodedExperimentalVideoGenerateModel) MarshalJSON() ([]byte,
 	return json.Marshal(explicitMarshaler)
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModel) String() string {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDuration) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -4056,75 +4200,75 @@ func (c *ConfigInfoEncodedExperimentalVideoGenerateModel) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-type ConfigInfoEncodedExperimentalVideoGenerateModelModel struct {
-	ConfigModelShort                                          ConfigModelShort
-	ConfigInfoEncodedExperimentalVideoGenerateModelModelModel *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel
+type ConfigInfoEncodedExperimentalVideoGenerateDurationModel struct {
+	ConfigModelShort                                             ConfigModelShort
+	ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel
 
 	typ string
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModel) GetConfigModelShort() ConfigModelShort {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModel) GetConfigModelShort() ConfigModelShort {
 	if c == nil {
 		return ""
 	}
 	return c.ConfigModelShort
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModel) GetConfigInfoEncodedExperimentalVideoGenerateModelModelModel() *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModel) GetConfigInfoEncodedExperimentalVideoGenerateDurationModelModel() *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel {
 	if c == nil {
 		return nil
 	}
-	return c.ConfigInfoEncodedExperimentalVideoGenerateModelModelModel
+	return c.ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModel) UnmarshalJSON(data []byte) error {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModel) UnmarshalJSON(data []byte) error {
 	var valueConfigModelShort ConfigModelShort
 	if err := json.Unmarshal(data, &valueConfigModelShort); err == nil {
 		c.typ = "ConfigModelShort"
 		c.ConfigModelShort = valueConfigModelShort
 		return nil
 	}
-	valueConfigInfoEncodedExperimentalVideoGenerateModelModelModel := new(ConfigInfoEncodedExperimentalVideoGenerateModelModelModel)
-	if err := json.Unmarshal(data, &valueConfigInfoEncodedExperimentalVideoGenerateModelModelModel); err == nil {
-		c.typ = "ConfigInfoEncodedExperimentalVideoGenerateModelModelModel"
-		c.ConfigInfoEncodedExperimentalVideoGenerateModelModelModel = valueConfigInfoEncodedExperimentalVideoGenerateModelModelModel
+	valueConfigInfoEncodedExperimentalVideoGenerateDurationModelModel := new(ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel)
+	if err := json.Unmarshal(data, &valueConfigInfoEncodedExperimentalVideoGenerateDurationModelModel); err == nil {
+		c.typ = "ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel"
+		c.ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel = valueConfigInfoEncodedExperimentalVideoGenerateDurationModelModel
 		return nil
 	}
 	return fmt.Errorf("%s cannot be deserialized as a %T", data, c)
 }
 
-func (c ConfigInfoEncodedExperimentalVideoGenerateModelModel) MarshalJSON() ([]byte, error) {
+func (c ConfigInfoEncodedExperimentalVideoGenerateDurationModel) MarshalJSON() ([]byte, error) {
 	if c.typ == "ConfigModelShort" || c.ConfigModelShort != "" {
 		return json.Marshal(c.ConfigModelShort)
 	}
-	if c.typ == "ConfigInfoEncodedExperimentalVideoGenerateModelModelModel" || c.ConfigInfoEncodedExperimentalVideoGenerateModelModelModel != nil {
-		return json.Marshal(c.ConfigInfoEncodedExperimentalVideoGenerateModelModelModel)
+	if c.typ == "ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel" || c.ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel != nil {
+		return json.Marshal(c.ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel)
 	}
 	return nil, fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
-type ConfigInfoEncodedExperimentalVideoGenerateModelModelVisitor interface {
+type ConfigInfoEncodedExperimentalVideoGenerateDurationModelVisitor interface {
 	VisitConfigModelShort(ConfigModelShort) error
-	VisitConfigInfoEncodedExperimentalVideoGenerateModelModelModel(*ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) error
+	VisitConfigInfoEncodedExperimentalVideoGenerateDurationModelModel(*ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel) error
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModel) Accept(visitor ConfigInfoEncodedExperimentalVideoGenerateModelModelVisitor) error {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModel) Accept(visitor ConfigInfoEncodedExperimentalVideoGenerateDurationModelVisitor) error {
 	if c.typ == "ConfigModelShort" || c.ConfigModelShort != "" {
 		return visitor.VisitConfigModelShort(c.ConfigModelShort)
 	}
-	if c.typ == "ConfigInfoEncodedExperimentalVideoGenerateModelModelModel" || c.ConfigInfoEncodedExperimentalVideoGenerateModelModelModel != nil {
-		return visitor.VisitConfigInfoEncodedExperimentalVideoGenerateModelModelModel(c.ConfigInfoEncodedExperimentalVideoGenerateModelModelModel)
+	if c.typ == "ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel" || c.ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel != nil {
+		return visitor.VisitConfigInfoEncodedExperimentalVideoGenerateDurationModelModel(c.ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel)
 	}
 	return fmt.Errorf("type %T does not include a non-empty union type", c)
 }
 
 var (
-	configInfoEncodedExperimentalVideoGenerateModelModelModelFieldProviderID = big.NewInt(1 << 0)
-	configInfoEncodedExperimentalVideoGenerateModelModelModelFieldModel      = big.NewInt(1 << 1)
-	configInfoEncodedExperimentalVideoGenerateModelModelModelFieldVariant    = big.NewInt(1 << 2)
+	configInfoEncodedExperimentalVideoGenerateDurationModelModelFieldProviderID = big.NewInt(1 << 0)
+	configInfoEncodedExperimentalVideoGenerateDurationModelModelFieldModel      = big.NewInt(1 << 1)
+	configInfoEncodedExperimentalVideoGenerateDurationModelModelFieldVariant    = big.NewInt(1 << 2)
 )
 
-type ConfigInfoEncodedExperimentalVideoGenerateModelModelModel struct {
+type ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel struct {
 	ProviderID string  `json:"providerID" url:"providerID"`
 	Model      string  `json:"model" url:"model"`
 	Variant    *string `json:"variant,omitempty" url:"variant,omitempty"`
@@ -4136,35 +4280,35 @@ type ConfigInfoEncodedExperimentalVideoGenerateModelModelModel struct {
 	rawJSON         json.RawMessage
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) GetProviderID() string {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel) GetProviderID() string {
 	if c == nil {
 		return ""
 	}
 	return c.ProviderID
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) GetModel() string {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel) GetModel() string {
 	if c == nil {
 		return ""
 	}
 	return c.Model
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) GetVariant() *string {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel) GetVariant() *string {
 	if c == nil {
 		return nil
 	}
 	return c.Variant
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) GetExtraProperties() map[string]interface{} {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel) GetExtraProperties() map[string]interface{} {
 	if c == nil {
 		return nil
 	}
 	return c.extraProperties
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) require(field *big.Int) {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel) require(field *big.Int) {
 	if c.explicitFields == nil {
 		c.explicitFields = big.NewInt(0)
 	}
@@ -4173,32 +4317,32 @@ func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) require(fiel
 
 // SetProviderID sets the ProviderID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) SetProviderID(providerID string) {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel) SetProviderID(providerID string) {
 	c.ProviderID = providerID
-	c.require(configInfoEncodedExperimentalVideoGenerateModelModelModelFieldProviderID)
+	c.require(configInfoEncodedExperimentalVideoGenerateDurationModelModelFieldProviderID)
 }
 
 // SetModel sets the Model field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) SetModel(model string) {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel) SetModel(model string) {
 	c.Model = model
-	c.require(configInfoEncodedExperimentalVideoGenerateModelModelModelFieldModel)
+	c.require(configInfoEncodedExperimentalVideoGenerateDurationModelModelFieldModel)
 }
 
 // SetVariant sets the Variant field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) SetVariant(variant *string) {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel) SetVariant(variant *string) {
 	c.Variant = variant
-	c.require(configInfoEncodedExperimentalVideoGenerateModelModelModelFieldVariant)
+	c.require(configInfoEncodedExperimentalVideoGenerateDurationModelModelFieldVariant)
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) UnmarshalJSON(data []byte) error {
-	type unmarshaler ConfigInfoEncodedExperimentalVideoGenerateModelModelModel
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel) UnmarshalJSON(data []byte) error {
+	type unmarshaler ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel
 	var value unmarshaler
 	if err := json.Unmarshal(data, &value); err != nil {
 		return err
 	}
-	*c = ConfigInfoEncodedExperimentalVideoGenerateModelModelModel(value)
+	*c = ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel(value)
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
 	if err != nil {
 		return err
@@ -4208,8 +4352,8 @@ func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) UnmarshalJSO
 	return nil
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) MarshalJSON() ([]byte, error) {
-	type embed ConfigInfoEncodedExperimentalVideoGenerateModelModelModel
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel) MarshalJSON() ([]byte, error) {
+	type embed ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel
 	var marshaler = struct {
 		embed
 	}{
@@ -4219,7 +4363,7 @@ func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) MarshalJSON(
 	return json.Marshal(explicitMarshaler)
 }
 
-func (c *ConfigInfoEncodedExperimentalVideoGenerateModelModelModel) String() string {
+func (c *ConfigInfoEncodedExperimentalVideoGenerateDurationModelModel) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -6542,14 +6686,15 @@ var (
 	configModelEncodedFieldReleaseDate   = big.NewInt(1 << 4)
 	configModelEncodedFieldCompatibility = big.NewInt(1 << 5)
 	configModelEncodedFieldPackage       = big.NewInt(1 << 6)
-	configModelEncodedFieldSettings      = big.NewInt(1 << 7)
-	configModelEncodedFieldHeaders       = big.NewInt(1 << 8)
-	configModelEncodedFieldBody          = big.NewInt(1 << 9)
-	configModelEncodedFieldCapabilities  = big.NewInt(1 << 10)
-	configModelEncodedFieldVariants      = big.NewInt(1 << 11)
-	configModelEncodedFieldCost          = big.NewInt(1 << 12)
-	configModelEncodedFieldDisabled      = big.NewInt(1 << 13)
-	configModelEncodedFieldLimit         = big.NewInt(1 << 14)
+	configModelEncodedFieldRealtime      = big.NewInt(1 << 7)
+	configModelEncodedFieldSettings      = big.NewInt(1 << 8)
+	configModelEncodedFieldHeaders       = big.NewInt(1 << 9)
+	configModelEncodedFieldBody          = big.NewInt(1 << 10)
+	configModelEncodedFieldCapabilities  = big.NewInt(1 << 11)
+	configModelEncodedFieldVariants      = big.NewInt(1 << 12)
+	configModelEncodedFieldCost          = big.NewInt(1 << 13)
+	configModelEncodedFieldDisabled      = big.NewInt(1 << 14)
+	configModelEncodedFieldLimit         = big.NewInt(1 << 15)
 )
 
 type ConfigModelEncoded struct {
@@ -6561,6 +6706,7 @@ type ConfigModelEncoded struct {
 	ReleaseDate   *string                           `json:"releaseDate,omitempty" url:"releaseDate,omitempty"`
 	Compatibility *ModelCompatibility               `json:"compatibility,omitempty" url:"compatibility,omitempty"`
 	Package       *string                           `json:"package,omitempty" url:"package,omitempty"`
+	Realtime      *ModelRealtime                    `json:"realtime,omitempty" url:"realtime,omitempty"`
 	Settings      *ConfigModelSettings              `json:"settings,omitempty" url:"settings,omitempty"`
 	Headers       map[string]string                 `json:"headers,omitempty" url:"headers,omitempty"`
 	Body          map[string]any                    `json:"body,omitempty" url:"body,omitempty"`
@@ -6624,6 +6770,13 @@ func (c *ConfigModelEncoded) GetPackage() *string {
 		return nil
 	}
 	return c.Package
+}
+
+func (c *ConfigModelEncoded) GetRealtime() *ModelRealtime {
+	if c == nil {
+		return nil
+	}
+	return c.Realtime
 }
 
 func (c *ConfigModelEncoded) GetSettings() *ConfigModelSettings {
@@ -6743,6 +6896,13 @@ func (c *ConfigModelEncoded) SetCompatibility(compatibility *ModelCompatibility)
 func (c *ConfigModelEncoded) SetPackage(package_ *string) {
 	c.Package = package_
 	c.require(configModelEncodedFieldPackage)
+}
+
+// SetRealtime sets the Realtime field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigModelEncoded) SetRealtime(realtime *ModelRealtime) {
+	c.Realtime = realtime
+	c.require(configModelEncodedFieldRealtime)
 }
 
 // SetSettings sets the Settings field and marks it as non-optional;
@@ -7703,6 +7863,32 @@ func (c *ConfigPluginEntryEncoded) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
+// How to read the gateway's model list: `openai` reads model IDs, `openrouter` also limits, modalities, tool and reasoning support and prices, `litellm` reads LiteLLM's `/v1/model/info`.
+type ConfigProviderDiscoveryFormat string
+
+const (
+	ConfigProviderDiscoveryFormatOpenai     ConfigProviderDiscoveryFormat = "openai"
+	ConfigProviderDiscoveryFormatOpenrouter ConfigProviderDiscoveryFormat = "openrouter"
+	ConfigProviderDiscoveryFormatLitellm    ConfigProviderDiscoveryFormat = "litellm"
+)
+
+func NewConfigProviderDiscoveryFormatFromString(s string) (ConfigProviderDiscoveryFormat, error) {
+	switch s {
+	case "openai":
+		return ConfigProviderDiscoveryFormatOpenai, nil
+	case "openrouter":
+		return ConfigProviderDiscoveryFormatOpenrouter, nil
+	case "litellm":
+		return ConfigProviderDiscoveryFormatLitellm, nil
+	}
+	var t ConfigProviderDiscoveryFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c ConfigProviderDiscoveryFormat) Ptr() *ConfigProviderDiscoveryFormat {
+	return &c
+}
+
 var (
 	configProviderEncodedFieldCanonical     = big.NewInt(1 << 0)
 	configProviderEncodedFieldName          = big.NewInt(1 << 1)
@@ -7713,20 +7899,22 @@ var (
 	configProviderEncodedFieldHeaders       = big.NewInt(1 << 6)
 	configProviderEncodedFieldBody          = big.NewInt(1 << 7)
 	configProviderEncodedFieldIdentity      = big.NewInt(1 << 8)
-	configProviderEncodedFieldModels        = big.NewInt(1 << 9)
+	configProviderEncodedFieldDiscovery     = big.NewInt(1 << 9)
+	configProviderEncodedFieldModels        = big.NewInt(1 << 10)
 )
 
 type ConfigProviderEncoded struct {
-	Canonical     *ProviderID                    `json:"canonical,omitempty" url:"canonical,omitempty"`
-	Name          *string                        `json:"name,omitempty" url:"name,omitempty"`
-	Env           []string                       `json:"env,omitempty" url:"env,omitempty"`
-	Package       *string                        `json:"package,omitempty" url:"package,omitempty"`
-	Compatibility *ProviderCompatibility         `json:"compatibility,omitempty" url:"compatibility,omitempty"`
-	Settings      *ConfigProviderSettings        `json:"settings,omitempty" url:"settings,omitempty"`
-	Headers       map[string]string              `json:"headers,omitempty" url:"headers,omitempty"`
-	Body          map[string]any                 `json:"body,omitempty" url:"body,omitempty"`
-	Identity      *string                        `json:"identity,omitempty" url:"identity,omitempty"`
-	Models        map[string]*ConfigModelEncoded `json:"models,omitempty" url:"models,omitempty"`
+	Canonical     *ProviderID                     `json:"canonical,omitempty" url:"canonical,omitempty"`
+	Name          *string                         `json:"name,omitempty" url:"name,omitempty"`
+	Env           []string                        `json:"env,omitempty" url:"env,omitempty"`
+	Package       *string                         `json:"package,omitempty" url:"package,omitempty"`
+	Compatibility *ProviderCompatibility          `json:"compatibility,omitempty" url:"compatibility,omitempty"`
+	Settings      *ConfigProviderSettings         `json:"settings,omitempty" url:"settings,omitempty"`
+	Headers       map[string]string               `json:"headers,omitempty" url:"headers,omitempty"`
+	Body          map[string]any                  `json:"body,omitempty" url:"body,omitempty"`
+	Identity      *string                         `json:"identity,omitempty" url:"identity,omitempty"`
+	Discovery     *ConfigProviderEncodedDiscovery `json:"discovery,omitempty" url:"discovery,omitempty"`
+	Models        map[string]*ConfigModelEncoded  `json:"models,omitempty" url:"models,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -7796,6 +7984,13 @@ func (c *ConfigProviderEncoded) GetIdentity() *string {
 		return nil
 	}
 	return c.Identity
+}
+
+func (c *ConfigProviderEncoded) GetDiscovery() *ConfigProviderEncodedDiscovery {
+	if c == nil {
+		return nil
+	}
+	return c.Discovery
 }
 
 func (c *ConfigProviderEncoded) GetModels() map[string]*ConfigModelEncoded {
@@ -7882,6 +8077,13 @@ func (c *ConfigProviderEncoded) SetIdentity(identity *string) {
 	c.require(configProviderEncodedFieldIdentity)
 }
 
+// SetDiscovery sets the Discovery field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigProviderEncoded) SetDiscovery(discovery *ConfigProviderEncodedDiscovery) {
+	c.Discovery = discovery
+	c.require(configProviderEncodedFieldDiscovery)
+}
+
 // SetModels sets the Models field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigProviderEncoded) SetModels(models map[string]*ConfigModelEncoded) {
@@ -7917,6 +8119,107 @@ func (c *ConfigProviderEncoded) MarshalJSON() ([]byte, error) {
 }
 
 func (c *ConfigProviderEncoded) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	configProviderEncodedDiscoveryFieldFormat = big.NewInt(1 << 0)
+	configProviderEncodedDiscoveryFieldPath   = big.NewInt(1 << 1)
+)
+
+type ConfigProviderEncodedDiscovery struct {
+	Format ConfigProviderDiscoveryFormat `json:"format" url:"format"`
+	// The model list's URL path on the host of `settings.baseURL`, such as `/v1/models`. It isn't appended to the base URL's path. Defaults to the base URL's path plus `/models`, or for `litellm` that path without a trailing `/v1` plus `/v1/model/info`.
+	Path *string `json:"path,omitempty" url:"path,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *ConfigProviderEncodedDiscovery) GetFormat() ConfigProviderDiscoveryFormat {
+	if c == nil {
+		return ""
+	}
+	return c.Format
+}
+
+func (c *ConfigProviderEncodedDiscovery) GetPath() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Path
+}
+
+func (c *ConfigProviderEncodedDiscovery) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *ConfigProviderEncodedDiscovery) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigProviderEncodedDiscovery) SetFormat(format ConfigProviderDiscoveryFormat) {
+	c.Format = format
+	c.require(configProviderEncodedDiscoveryFieldFormat)
+}
+
+// SetPath sets the Path field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigProviderEncodedDiscovery) SetPath(path *string) {
+	c.Path = path
+	c.require(configProviderEncodedDiscoveryFieldPath)
+}
+
+func (c *ConfigProviderEncodedDiscovery) UnmarshalJSON(data []byte) error {
+	type unmarshaler ConfigProviderEncodedDiscovery
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = ConfigProviderEncodedDiscovery(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *ConfigProviderEncodedDiscovery) MarshalJSON() ([]byte, error) {
+	type embed ConfigProviderEncodedDiscovery
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *ConfigProviderEncodedDiscovery) String() string {
 	if c == nil {
 		return "<nil>"
 	}
