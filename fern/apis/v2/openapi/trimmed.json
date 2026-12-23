@@ -8710,7 +8710,6 @@
                     "session.asset.added",
                     "session.asset.updated",
                     "session.asset.removed",
-                    "env_secret.updated",
                     "session.status",
                     "session.idle",
                     "tui.prompt.append",
@@ -8828,7 +8827,6 @@
                           "session.asset.added",
                           "session.asset.updated",
                           "session.asset.removed",
-                          "env_secret.updated",
                           "session.status",
                           "session.idle",
                           "tui.prompt.append",
@@ -12021,9 +12019,6 @@
               "full_codemode": {
                 "type": "boolean"
               },
-              "codemode_wait": {
-                "type": "boolean"
-              },
               "subagent_join": {
                 "type": "boolean"
               },
@@ -12048,22 +12043,19 @@
               "opencode_api": {
                 "type": "boolean"
               },
-              "idle_compaction": {
-                "type": "boolean"
-              },
               "compaction_jobs": {
                 "type": "boolean"
               },
               "sqlite_fts": {
                 "type": "boolean"
               },
+              "litellm_gateways": {
+                "type": "boolean"
+              },
               "portkey": {
                 "type": "boolean"
               },
               "bifrost": {
-                "type": "boolean"
-              },
-              "identity_status": {
                 "type": "boolean"
               },
               "browser_stream_tunnel": {
@@ -12079,9 +12071,6 @@
                 "type": "boolean"
               },
               "sidebar_multi_select": {
-                "type": "boolean"
-              },
-              "env_secrets": {
                 "type": "boolean"
               },
               "video_generate": {
@@ -13044,19 +13033,6 @@
             "external": "#/components/schemas/Credential.External"
           }
         }
-      },
-      "EnvSecret.Name": {
-        "type": "string",
-        "minLength": 1,
-        "maxLength": 128,
-        "description": "POSIX-style uppercase environment variable name (e.g. ELEVENLABS_API_KEY)."
-      },
-      "EnvSecret.Scope": {
-        "type": "string",
-        "enum": [
-          "global",
-          "project"
-        ]
       },
       "Event.ID": {
         "type": "string",
@@ -21343,9 +21319,6 @@
             "$ref": "#/components/schemas/session.asset.removed"
           },
           {
-            "$ref": "#/components/schemas/env_secret.updated"
-          },
-          {
             "$ref": "#/components/schemas/SessionStatusUpdated"
           },
           {
@@ -21489,7 +21462,6 @@
             "session.asset.added": "#/components/schemas/session.asset.added",
             "session.asset.updated": "#/components/schemas/session.asset.updated",
             "session.asset.removed": "#/components/schemas/session.asset.removed",
-            "env_secret.updated": "#/components/schemas/env_secret.updated",
             "session.status": "#/components/schemas/SessionStatusUpdated",
             "session.idle": "#/components/schemas/session.idle",
             "tui.prompt.append": "#/components/schemas/tui.prompt.append",
@@ -22045,55 +22017,6 @@
             "required": [
               "integrationID",
               "credentialID"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "required": [
-          "id",
-          "created",
-          "type",
-          "data"
-        ],
-        "additionalProperties": false
-      },
-      "env_secret.updated": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "$ref": "#/components/schemas/Event.ID"
-          },
-          "created": {
-            "type": "number"
-          },
-          "metadata": {
-            "type": "object"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "env_secret.updated"
-            ]
-          },
-          "location": {
-            "$ref": "#/components/schemas/Location.Ref"
-          },
-          "data": {
-            "type": "object",
-            "properties": {
-              "name": {
-                "$ref": "#/components/schemas/EnvSecret.Name"
-              },
-              "scope": {
-                "$ref": "#/components/schemas/EnvSecret.Scope"
-              },
-              "projectID": {
-                "$ref": "#/components/schemas/Project.ID"
-              }
-            },
-            "required": [
-              "name",
-              "scope"
             ],
             "additionalProperties": false
           }

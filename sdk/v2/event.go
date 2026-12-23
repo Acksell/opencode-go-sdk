@@ -1124,295 +1124,6 @@ func (c *CredentialUpdatedData) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// POSIX-style uppercase environment variable name (e.g. ELEVENLABS_API_KEY).
-type EnvSecretName = string
-
-type EnvSecretScope string
-
-const (
-	EnvSecretScopeGlobal  EnvSecretScope = "global"
-	EnvSecretScopeProject EnvSecretScope = "project"
-)
-
-func NewEnvSecretScopeFromString(s string) (EnvSecretScope, error) {
-	switch s {
-	case "global":
-		return EnvSecretScopeGlobal, nil
-	case "project":
-		return EnvSecretScopeProject, nil
-	}
-	var t EnvSecretScope
-	return "", fmt.Errorf("%s is not a valid %T", s, t)
-}
-
-func (e EnvSecretScope) Ptr() *EnvSecretScope {
-	return &e
-}
-
-var (
-	envSecretUpdatedFieldID       = big.NewInt(1 << 0)
-	envSecretUpdatedFieldCreated  = big.NewInt(1 << 1)
-	envSecretUpdatedFieldMetadata = big.NewInt(1 << 2)
-	envSecretUpdatedFieldLocation = big.NewInt(1 << 3)
-	envSecretUpdatedFieldData     = big.NewInt(1 << 4)
-)
-
-type EnvSecretUpdated struct {
-	ID       EventID               `json:"id" url:"id"`
-	Created  float64               `json:"created" url:"created"`
-	Metadata map[string]any        `json:"metadata,omitempty" url:"metadata,omitempty"`
-	Location *LocationRef          `json:"location,omitempty" url:"location,omitempty"`
-	Data     *EnvSecretUpdatedData `json:"data" url:"data"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (e *EnvSecretUpdated) GetID() EventID {
-	if e == nil {
-		return ""
-	}
-	return e.ID
-}
-
-func (e *EnvSecretUpdated) GetCreated() float64 {
-	if e == nil {
-		return 0
-	}
-	return e.Created
-}
-
-func (e *EnvSecretUpdated) GetMetadata() map[string]any {
-	if e == nil {
-		return nil
-	}
-	return e.Metadata
-}
-
-func (e *EnvSecretUpdated) GetLocation() *LocationRef {
-	if e == nil {
-		return nil
-	}
-	return e.Location
-}
-
-func (e *EnvSecretUpdated) GetData() *EnvSecretUpdatedData {
-	if e == nil {
-		return nil
-	}
-	return e.Data
-}
-
-func (e *EnvSecretUpdated) GetExtraProperties() map[string]interface{} {
-	if e == nil {
-		return nil
-	}
-	return e.extraProperties
-}
-
-func (e *EnvSecretUpdated) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
-	}
-	e.explicitFields.Or(e.explicitFields, field)
-}
-
-// SetID sets the ID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EnvSecretUpdated) SetID(id EventID) {
-	e.ID = id
-	e.require(envSecretUpdatedFieldID)
-}
-
-// SetCreated sets the Created field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EnvSecretUpdated) SetCreated(created float64) {
-	e.Created = created
-	e.require(envSecretUpdatedFieldCreated)
-}
-
-// SetMetadata sets the Metadata field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EnvSecretUpdated) SetMetadata(metadata map[string]any) {
-	e.Metadata = metadata
-	e.require(envSecretUpdatedFieldMetadata)
-}
-
-// SetLocation sets the Location field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EnvSecretUpdated) SetLocation(location *LocationRef) {
-	e.Location = location
-	e.require(envSecretUpdatedFieldLocation)
-}
-
-// SetData sets the Data field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EnvSecretUpdated) SetData(data *EnvSecretUpdatedData) {
-	e.Data = data
-	e.require(envSecretUpdatedFieldData)
-}
-
-func (e *EnvSecretUpdated) UnmarshalJSON(data []byte) error {
-	type unmarshaler EnvSecretUpdated
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*e = EnvSecretUpdated(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *e)
-	if err != nil {
-		return err
-	}
-	e.extraProperties = extraProperties
-	e.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (e *EnvSecretUpdated) MarshalJSON() ([]byte, error) {
-	type embed EnvSecretUpdated
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*e),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (e *EnvSecretUpdated) String() string {
-	if e == nil {
-		return "<nil>"
-	}
-	if len(e.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(e); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", e)
-}
-
-var (
-	envSecretUpdatedDataFieldName      = big.NewInt(1 << 0)
-	envSecretUpdatedDataFieldScope     = big.NewInt(1 << 1)
-	envSecretUpdatedDataFieldProjectID = big.NewInt(1 << 2)
-)
-
-type EnvSecretUpdatedData struct {
-	Name      EnvSecretName  `json:"name" url:"name"`
-	Scope     EnvSecretScope `json:"scope" url:"scope"`
-	ProjectID *ProjectID     `json:"projectID,omitempty" url:"projectID,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (e *EnvSecretUpdatedData) GetName() EnvSecretName {
-	if e == nil {
-		return ""
-	}
-	return e.Name
-}
-
-func (e *EnvSecretUpdatedData) GetScope() EnvSecretScope {
-	if e == nil {
-		return ""
-	}
-	return e.Scope
-}
-
-func (e *EnvSecretUpdatedData) GetProjectID() *ProjectID {
-	if e == nil {
-		return nil
-	}
-	return e.ProjectID
-}
-
-func (e *EnvSecretUpdatedData) GetExtraProperties() map[string]interface{} {
-	if e == nil {
-		return nil
-	}
-	return e.extraProperties
-}
-
-func (e *EnvSecretUpdatedData) require(field *big.Int) {
-	if e.explicitFields == nil {
-		e.explicitFields = big.NewInt(0)
-	}
-	e.explicitFields.Or(e.explicitFields, field)
-}
-
-// SetName sets the Name field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EnvSecretUpdatedData) SetName(name EnvSecretName) {
-	e.Name = name
-	e.require(envSecretUpdatedDataFieldName)
-}
-
-// SetScope sets the Scope field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EnvSecretUpdatedData) SetScope(scope EnvSecretScope) {
-	e.Scope = scope
-	e.require(envSecretUpdatedDataFieldScope)
-}
-
-// SetProjectID sets the ProjectID field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (e *EnvSecretUpdatedData) SetProjectID(projectID *ProjectID) {
-	e.ProjectID = projectID
-	e.require(envSecretUpdatedDataFieldProjectID)
-}
-
-func (e *EnvSecretUpdatedData) UnmarshalJSON(data []byte) error {
-	type unmarshaler EnvSecretUpdatedData
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*e = EnvSecretUpdatedData(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *e)
-	if err != nil {
-		return err
-	}
-	e.extraProperties = extraProperties
-	e.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (e *EnvSecretUpdatedData) MarshalJSON() ([]byte, error) {
-	type embed EnvSecretUpdatedData
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*e),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (e *EnvSecretUpdatedData) String() string {
-	if e == nil {
-		return "<nil>"
-	}
-	if len(e.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(e); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", e)
-}
-
 type EventSubscribeRequestTypes struct {
 	EventSubscribeRequestTypesZero        EventSubscribeRequestTypesZero
 	String                                string
@@ -1674,7 +1385,6 @@ const (
 	EventSubscribeRequestTypesTwoItemZeroSessionAssetAdded           EventSubscribeRequestTypesTwoItemZero = "session.asset.added"
 	EventSubscribeRequestTypesTwoItemZeroSessionAssetUpdated         EventSubscribeRequestTypesTwoItemZero = "session.asset.updated"
 	EventSubscribeRequestTypesTwoItemZeroSessionAssetRemoved         EventSubscribeRequestTypesTwoItemZero = "session.asset.removed"
-	EventSubscribeRequestTypesTwoItemZeroEnvSecretUpdated            EventSubscribeRequestTypesTwoItemZero = "env_secret.updated"
 	EventSubscribeRequestTypesTwoItemZeroSessionStatus               EventSubscribeRequestTypesTwoItemZero = "session.status"
 	EventSubscribeRequestTypesTwoItemZeroSessionIdle                 EventSubscribeRequestTypesTwoItemZero = "session.idle"
 	EventSubscribeRequestTypesTwoItemZeroTuiPromptAppend             EventSubscribeRequestTypesTwoItemZero = "tui.prompt.append"
@@ -1875,8 +1585,6 @@ func NewEventSubscribeRequestTypesTwoItemZeroFromString(s string) (EventSubscrib
 		return EventSubscribeRequestTypesTwoItemZeroSessionAssetUpdated, nil
 	case "session.asset.removed":
 		return EventSubscribeRequestTypesTwoItemZeroSessionAssetRemoved, nil
-	case "env_secret.updated":
-		return EventSubscribeRequestTypesTwoItemZeroEnvSecretUpdated, nil
 	case "session.status":
 		return EventSubscribeRequestTypesTwoItemZeroSessionStatus, nil
 	case "session.idle":
@@ -2005,7 +1713,6 @@ const (
 	EventSubscribeRequestTypesZeroSessionAssetAdded           EventSubscribeRequestTypesZero = "session.asset.added"
 	EventSubscribeRequestTypesZeroSessionAssetUpdated         EventSubscribeRequestTypesZero = "session.asset.updated"
 	EventSubscribeRequestTypesZeroSessionAssetRemoved         EventSubscribeRequestTypesZero = "session.asset.removed"
-	EventSubscribeRequestTypesZeroEnvSecretUpdated            EventSubscribeRequestTypesZero = "env_secret.updated"
 	EventSubscribeRequestTypesZeroSessionStatus               EventSubscribeRequestTypesZero = "session.status"
 	EventSubscribeRequestTypesZeroSessionIdle                 EventSubscribeRequestTypesZero = "session.idle"
 	EventSubscribeRequestTypesZeroTuiPromptAppend             EventSubscribeRequestTypesZero = "tui.prompt.append"
@@ -2206,8 +1913,6 @@ func NewEventSubscribeRequestTypesZeroFromString(s string) (EventSubscribeReques
 		return EventSubscribeRequestTypesZeroSessionAssetUpdated, nil
 	case "session.asset.removed":
 		return EventSubscribeRequestTypesZeroSessionAssetRemoved, nil
-	case "env_secret.updated":
-		return EventSubscribeRequestTypesZeroEnvSecretUpdated, nil
 	case "session.status":
 		return EventSubscribeRequestTypesZeroSessionStatus, nil
 	case "session.idle":
@@ -19041,7 +18746,6 @@ type V2Event struct {
 	SessionAssetAdded           *SessionAssetAdded
 	SessionAssetUpdated         *SessionAssetUpdated
 	SessionAssetRemoved         *SessionAssetRemoved
-	EnvSecretUpdated            *EnvSecretUpdated
 	SessionStatus               *SessionStatusUpdated
 	SessionIdle                 *SessionIdle
 	TuiPromptAppend             *TuiPromptAppend
@@ -19709,13 +19413,6 @@ func (v *V2Event) GetSessionAssetRemoved() *SessionAssetRemoved {
 		return nil
 	}
 	return v.SessionAssetRemoved
-}
-
-func (v *V2Event) GetEnvSecretUpdated() *EnvSecretUpdated {
-	if v == nil {
-		return nil
-	}
-	return v.EnvSecretUpdated
 }
 
 func (v *V2Event) GetSessionStatus() *SessionStatusUpdated {
@@ -20394,12 +20091,6 @@ func (v *V2Event) UnmarshalJSON(data []byte) error {
 			return err
 		}
 		v.SessionAssetRemoved = value
-	case "env_secret.updated":
-		value := new(EnvSecretUpdated)
-		if err := json.Unmarshal(data, &value); err != nil {
-			return err
-		}
-		v.EnvSecretUpdated = value
 	case "session.status":
 		value := new(SessionStatusUpdated)
 		if err := json.Unmarshal(data, &value); err != nil {
@@ -20780,9 +20471,6 @@ func (v V2Event) MarshalJSON() ([]byte, error) {
 	if v.SessionAssetRemoved != nil {
 		return internal.MarshalJSONWithExtraProperty(v.SessionAssetRemoved, "type", "session.asset.removed")
 	}
-	if v.EnvSecretUpdated != nil {
-		return internal.MarshalJSONWithExtraProperty(v.EnvSecretUpdated, "type", "env_secret.updated")
-	}
 	if v.SessionStatus != nil {
 		return internal.MarshalJSONWithExtraProperty(v.SessionStatus, "type", "session.status")
 	}
@@ -20927,7 +20615,6 @@ type V2EventVisitor interface {
 	VisitSessionAssetAdded(*SessionAssetAdded) error
 	VisitSessionAssetUpdated(*SessionAssetUpdated) error
 	VisitSessionAssetRemoved(*SessionAssetRemoved) error
-	VisitEnvSecretUpdated(*EnvSecretUpdated) error
 	VisitSessionStatus(*SessionStatusUpdated) error
 	VisitSessionIdle(*SessionIdle) error
 	VisitTuiPromptAppend(*TuiPromptAppend) error
@@ -21222,9 +20909,6 @@ func (v *V2Event) Accept(visitor V2EventVisitor) error {
 	}
 	if v.SessionAssetRemoved != nil {
 		return visitor.VisitSessionAssetRemoved(v.SessionAssetRemoved)
-	}
-	if v.EnvSecretUpdated != nil {
-		return visitor.VisitEnvSecretUpdated(v.EnvSecretUpdated)
 	}
 	if v.SessionStatus != nil {
 		return visitor.VisitSessionStatus(v.SessionStatus)
@@ -21557,9 +21241,6 @@ func (v *V2Event) validate() error {
 	}
 	if v.SessionAssetRemoved != nil {
 		fields = append(fields, "session.asset.removed")
-	}
-	if v.EnvSecretUpdated != nil {
-		fields = append(fields, "env_secret.updated")
 	}
 	if v.SessionStatus != nil {
 		fields = append(fields, "session.status")

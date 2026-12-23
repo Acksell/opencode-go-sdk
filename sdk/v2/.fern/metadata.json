@@ -8,7 +8,7 @@
     },
     "retryStatusCodes": "legacy"
   },
-  "originGitCommit": "7b42a49471afa459fe66a8405c620cb60f3f808c",
+  "originGitCommit": "40f55644196e8e181d440459da46f9a8677c5752",
   "originGitCommitIsDirty": true,
   "invokedBy": "ci",
   "ciProvider": "github"
