@@ -1096,6 +1096,198 @@ client.Session.Fork(
 </dl>
 </details>
 
+<details><summary><code>client.Session.ExperimentalSessionSideList(SessionID) -> *v2.ExperimentalSessionSideListResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+List the session's /btw side threads, newest first. Experimental: may change without compatibility guarantees.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &v2.ExperimentalSessionSideListRequest{
+        SessionID: "sessionID",
+    }
+client.Session.ExperimentalSessionSideList(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sessionID:** `v2.SessionID` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Session.ExperimentalSessionSideCreate(SessionID, request) -> *v2.ExperimentalSessionSideCreateResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Fork the session's current context into a /btw side thread, titled and prompted with the question. The thread blocks edit tools (shell follows the session's rules), can hand work to the session, and is listed only with its session's side threads. Returns once the question is queued. Experimental: may change without compatibility guarantees.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &v2.ExperimentalSessionSideCreateRequest{
+        SessionID: "sessionID",
+        Question: "question",
+    }
+client.Session.ExperimentalSessionSideCreate(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sessionID:** `v2.SessionID` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**question:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Session.ExperimentalSessionSideMetadata(SessionID) -> *v2.ExperimentalSessionSideMetadataResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Return the main session and current selection of a /btw thread, or null for an ordinary session or fork. Experimental: may change without compatibility guarantees.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &v2.ExperimentalSessionSideMetadataRequest{
+        SessionID: "sessionID",
+    }
+client.Session.ExperimentalSessionSideMetadata(
+        context.TODO(),
+        request,
+    )
+}
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sessionID:** `v2.SessionID` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Session.Switchagent(SessionID, request) -> error</code></summary>
 <dl>
 <dd>

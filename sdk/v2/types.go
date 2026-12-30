@@ -3468,7 +3468,8 @@ var (
 	modelCompatibilityFieldSupportsThinkingBlockBinding = big.NewInt(1 << 9)
 	modelCompatibilityFieldSupportsEffortUpdates        = big.NewInt(1 << 10)
 	modelCompatibilityFieldSupportsSystemUpdates        = big.NewInt(1 << 11)
-	modelCompatibilityFieldMediaInput                   = big.NewInt(1 << 12)
+	modelCompatibilityFieldSupportsToolUpdates          = big.NewInt(1 << 12)
+	modelCompatibilityFieldMediaInput                   = big.NewInt(1 << 13)
 )
 
 type ModelCompatibility struct {
@@ -3484,6 +3485,7 @@ type ModelCompatibility struct {
 	SupportsThinkingBlockBinding *bool                `json:"supportsThinkingBlockBinding,omitempty" url:"supportsThinkingBlockBinding,omitempty"`
 	SupportsEffortUpdates        *bool                `json:"supportsEffortUpdates,omitempty" url:"supportsEffortUpdates,omitempty"`
 	SupportsSystemUpdates        *bool                `json:"supportsSystemUpdates,omitempty" url:"supportsSystemUpdates,omitempty"`
+	SupportsToolUpdates          []ModelToolUpdate    `json:"supportsToolUpdates,omitempty" url:"supportsToolUpdates,omitempty"`
 	MediaInput                   *ModelMediaInput     `json:"mediaInput,omitempty" url:"mediaInput,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -3575,6 +3577,13 @@ func (m *ModelCompatibility) GetSupportsSystemUpdates() *bool {
 		return nil
 	}
 	return m.SupportsSystemUpdates
+}
+
+func (m *ModelCompatibility) GetSupportsToolUpdates() []ModelToolUpdate {
+	if m == nil {
+		return nil
+	}
+	return m.SupportsToolUpdates
 }
 
 func (m *ModelCompatibility) GetMediaInput() *ModelMediaInput {
@@ -3680,6 +3689,13 @@ func (m *ModelCompatibility) SetSupportsEffortUpdates(supportsEffortUpdates *boo
 func (m *ModelCompatibility) SetSupportsSystemUpdates(supportsSystemUpdates *bool) {
 	m.SupportsSystemUpdates = supportsSystemUpdates
 	m.require(modelCompatibilityFieldSupportsSystemUpdates)
+}
+
+// SetSupportsToolUpdates sets the SupportsToolUpdates field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (m *ModelCompatibility) SetSupportsToolUpdates(supportsToolUpdates []ModelToolUpdate) {
+	m.SupportsToolUpdates = supportsToolUpdates
+	m.require(modelCompatibilityFieldSupportsToolUpdates)
 }
 
 // SetMediaInput sets the MediaInput field and marks it as non-optional;
@@ -4142,6 +4158,31 @@ func (m *ModelRef) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", m)
+}
+
+type ModelToolUpdate string
+
+const (
+	ModelToolUpdateAdd     ModelToolUpdate = "add"
+	ModelToolUpdateRemove  ModelToolUpdate = "remove"
+	ModelToolUpdateReplace ModelToolUpdate = "replace"
+)
+
+func NewModelToolUpdateFromString(s string) (ModelToolUpdate, error) {
+	switch s {
+	case "add":
+		return ModelToolUpdateAdd, nil
+	case "remove":
+		return ModelToolUpdateRemove, nil
+	case "replace":
+		return ModelToolUpdateReplace, nil
+	}
+	var t ModelToolUpdate
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (m ModelToolUpdate) Ptr() *ModelToolUpdate {
+	return &m
 }
 
 type ModelType struct {

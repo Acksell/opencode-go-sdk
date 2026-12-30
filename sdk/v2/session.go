@@ -901,6 +901,111 @@ func (e *ExperimentalSessionLogRequest) SetFollow(follow *ExperimentalSessionLog
 }
 
 var (
+	experimentalSessionSideCreateRequestFieldSessionID = big.NewInt(1 << 0)
+	experimentalSessionSideCreateRequestFieldQuestion  = big.NewInt(1 << 1)
+)
+
+type ExperimentalSessionSideCreateRequest struct {
+	SessionID SessionID `json:"-" url:"-"`
+	Question  string    `json:"question" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (e *ExperimentalSessionSideCreateRequest) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetSessionID sets the SessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionSideCreateRequest) SetSessionID(sessionID SessionID) {
+	e.SessionID = sessionID
+	e.require(experimentalSessionSideCreateRequestFieldSessionID)
+}
+
+// SetQuestion sets the Question field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionSideCreateRequest) SetQuestion(question string) {
+	e.Question = question
+	e.require(experimentalSessionSideCreateRequestFieldQuestion)
+}
+
+func (e *ExperimentalSessionSideCreateRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler ExperimentalSessionSideCreateRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*e = ExperimentalSessionSideCreateRequest(body)
+	return nil
+}
+
+func (e *ExperimentalSessionSideCreateRequest) MarshalJSON() ([]byte, error) {
+	type embed ExperimentalSessionSideCreateRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	experimentalSessionSideListRequestFieldSessionID = big.NewInt(1 << 0)
+)
+
+type ExperimentalSessionSideListRequest struct {
+	SessionID SessionID `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (e *ExperimentalSessionSideListRequest) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetSessionID sets the SessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionSideListRequest) SetSessionID(sessionID SessionID) {
+	e.SessionID = sessionID
+	e.require(experimentalSessionSideListRequestFieldSessionID)
+}
+
+var (
+	experimentalSessionSideMetadataRequestFieldSessionID = big.NewInt(1 << 0)
+)
+
+type ExperimentalSessionSideMetadataRequest struct {
+	SessionID SessionID `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (e *ExperimentalSessionSideMetadataRequest) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetSessionID sets the SessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionSideMetadataRequest) SetSessionID(sessionID SessionID) {
+	e.SessionID = sessionID
+	e.require(experimentalSessionSideMetadataRequestFieldSessionID)
+}
+
+var (
 	experimentalSessionSkillRequestFieldSessionID = big.NewInt(1 << 0)
 	experimentalSessionSkillRequestFieldID        = big.NewInt(1 << 1)
 	experimentalSessionSkillRequestFieldResume    = big.NewInt(1 << 2)
@@ -18640,6 +18745,374 @@ func NewExperimentalSessionLogRequestFollowFromString(s string) (ExperimentalSes
 
 func (e ExperimentalSessionLogRequestFollow) Ptr() *ExperimentalSessionLogRequestFollow {
 	return &e
+}
+
+var (
+	experimentalSessionSideCreateResponseFieldData = big.NewInt(1 << 0)
+)
+
+type ExperimentalSessionSideCreateResponse struct {
+	Data *SessionInfo `json:"data" url:"data"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ExperimentalSessionSideCreateResponse) GetData() *SessionInfo {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *ExperimentalSessionSideCreateResponse) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ExperimentalSessionSideCreateResponse) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionSideCreateResponse) SetData(data *SessionInfo) {
+	e.Data = data
+	e.require(experimentalSessionSideCreateResponseFieldData)
+}
+
+func (e *ExperimentalSessionSideCreateResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ExperimentalSessionSideCreateResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ExperimentalSessionSideCreateResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ExperimentalSessionSideCreateResponse) MarshalJSON() ([]byte, error) {
+	type embed ExperimentalSessionSideCreateResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ExperimentalSessionSideCreateResponse) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	experimentalSessionSideListResponseFieldData = big.NewInt(1 << 0)
+)
+
+type ExperimentalSessionSideListResponse struct {
+	Data []*SessionInfo `json:"data" url:"data"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ExperimentalSessionSideListResponse) GetData() []*SessionInfo {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *ExperimentalSessionSideListResponse) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ExperimentalSessionSideListResponse) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionSideListResponse) SetData(data []*SessionInfo) {
+	e.Data = data
+	e.require(experimentalSessionSideListResponseFieldData)
+}
+
+func (e *ExperimentalSessionSideListResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ExperimentalSessionSideListResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ExperimentalSessionSideListResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ExperimentalSessionSideListResponse) MarshalJSON() ([]byte, error) {
+	type embed ExperimentalSessionSideListResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ExperimentalSessionSideListResponse) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	experimentalSessionSideMetadataResponseFieldData = big.NewInt(1 << 0)
+)
+
+type ExperimentalSessionSideMetadataResponse struct {
+	Data *ExperimentalSessionSideMetadataResponseData `json:"data,omitempty" url:"data,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ExperimentalSessionSideMetadataResponse) GetData() *ExperimentalSessionSideMetadataResponseData {
+	if e == nil {
+		return nil
+	}
+	return e.Data
+}
+
+func (e *ExperimentalSessionSideMetadataResponse) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ExperimentalSessionSideMetadataResponse) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionSideMetadataResponse) SetData(data *ExperimentalSessionSideMetadataResponseData) {
+	e.Data = data
+	e.require(experimentalSessionSideMetadataResponseFieldData)
+}
+
+func (e *ExperimentalSessionSideMetadataResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ExperimentalSessionSideMetadataResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ExperimentalSessionSideMetadataResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ExperimentalSessionSideMetadataResponse) MarshalJSON() ([]byte, error) {
+	type embed ExperimentalSessionSideMetadataResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ExperimentalSessionSideMetadataResponse) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
+}
+
+var (
+	experimentalSessionSideMetadataResponseDataFieldMainSessionID = big.NewInt(1 << 0)
+	experimentalSessionSideMetadataResponseDataFieldAgent         = big.NewInt(1 << 1)
+	experimentalSessionSideMetadataResponseDataFieldModel         = big.NewInt(1 << 2)
+)
+
+type ExperimentalSessionSideMetadataResponseData struct {
+	MainSessionID SessionID `json:"mainSessionID" url:"mainSessionID"`
+	Agent         *AgentID  `json:"agent,omitempty" url:"agent,omitempty"`
+	Model         *ModelRef `json:"model,omitempty" url:"model,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (e *ExperimentalSessionSideMetadataResponseData) GetMainSessionID() SessionID {
+	if e == nil {
+		return ""
+	}
+	return e.MainSessionID
+}
+
+func (e *ExperimentalSessionSideMetadataResponseData) GetAgent() *AgentID {
+	if e == nil {
+		return nil
+	}
+	return e.Agent
+}
+
+func (e *ExperimentalSessionSideMetadataResponseData) GetModel() *ModelRef {
+	if e == nil {
+		return nil
+	}
+	return e.Model
+}
+
+func (e *ExperimentalSessionSideMetadataResponseData) GetExtraProperties() map[string]interface{} {
+	if e == nil {
+		return nil
+	}
+	return e.extraProperties
+}
+
+func (e *ExperimentalSessionSideMetadataResponseData) require(field *big.Int) {
+	if e.explicitFields == nil {
+		e.explicitFields = big.NewInt(0)
+	}
+	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetMainSessionID sets the MainSessionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionSideMetadataResponseData) SetMainSessionID(mainSessionID SessionID) {
+	e.MainSessionID = mainSessionID
+	e.require(experimentalSessionSideMetadataResponseDataFieldMainSessionID)
+}
+
+// SetAgent sets the Agent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionSideMetadataResponseData) SetAgent(agent *AgentID) {
+	e.Agent = agent
+	e.require(experimentalSessionSideMetadataResponseDataFieldAgent)
+}
+
+// SetModel sets the Model field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *ExperimentalSessionSideMetadataResponseData) SetModel(model *ModelRef) {
+	e.Model = model
+	e.require(experimentalSessionSideMetadataResponseDataFieldModel)
+}
+
+func (e *ExperimentalSessionSideMetadataResponseData) UnmarshalJSON(data []byte) error {
+	type unmarshaler ExperimentalSessionSideMetadataResponseData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*e = ExperimentalSessionSideMetadataResponseData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *e)
+	if err != nil {
+		return err
+	}
+	e.extraProperties = extraProperties
+	e.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (e *ExperimentalSessionSideMetadataResponseData) MarshalJSON() ([]byte, error) {
+	type embed ExperimentalSessionSideMetadataResponseData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*e),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, e.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (e *ExperimentalSessionSideMetadataResponseData) String() string {
+	if e == nil {
+		return "<nil>"
+	}
+	if len(e.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(e.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(e); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", e)
 }
 
 type ExperimentalSessionStatsRequestTools string

@@ -338,6 +338,82 @@ func TestSessionForkWithWireMock(
 	VerifyRequestCount(t, "TestSessionForkWithWireMock", "POST", "/api/session/sessionID/fork", nil, 1)
 }
 
+func TestSessionExperimentalSessionSideListWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &v2.ExperimentalSessionSideListRequest{
+		SessionID: "sessionID",
+	}
+	_, invocationErr := client.Session.ExperimentalSessionSideList(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSessionExperimentalSessionSideListWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSessionExperimentalSessionSideListWithWireMock", "GET", "/api/experimental/session/sessionID/side", nil, 1)
+}
+
+func TestSessionExperimentalSessionSideCreateWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &v2.ExperimentalSessionSideCreateRequest{
+		SessionID: "sessionID",
+		Question:  "question",
+	}
+	_, invocationErr := client.Session.ExperimentalSessionSideCreate(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSessionExperimentalSessionSideCreateWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSessionExperimentalSessionSideCreateWithWireMock", "POST", "/api/experimental/session/sessionID/side", nil, 1)
+}
+
+func TestSessionExperimentalSessionSideMetadataWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+	)
+	request := &v2.ExperimentalSessionSideMetadataRequest{
+		SessionID: "sessionID",
+	}
+	_, invocationErr := client.Session.ExperimentalSessionSideMetadata(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSessionExperimentalSessionSideMetadataWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSessionExperimentalSessionSideMetadataWithWireMock", "GET", "/api/experimental/session/sessionID/side/metadata", nil, 1)
+}
+
 func TestSessionSwitchagentWithWireMock(
 	t *testing.T,
 ) {

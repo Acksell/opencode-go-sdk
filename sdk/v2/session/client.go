@@ -202,6 +202,57 @@ func (c *Client) Fork(
 	return response.Body, nil
 }
 
+// List the session's /btw side threads, newest first. Experimental: may change without compatibility guarantees.
+func (c *Client) ExperimentalSessionSideList(
+	ctx context.Context,
+	request *v2.ExperimentalSessionSideListRequest,
+	opts ...option.RequestOption,
+) (*v2.ExperimentalSessionSideListResponse, error) {
+	response, err := c.WithRawResponse.ExperimentalSessionSideList(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Fork the session's current context into a /btw side thread, titled and prompted with the question. The thread blocks edit tools (shell follows the session's rules), can hand work to the session, and is listed only with its session's side threads. Returns once the question is queued. Experimental: may change without compatibility guarantees.
+func (c *Client) ExperimentalSessionSideCreate(
+	ctx context.Context,
+	request *v2.ExperimentalSessionSideCreateRequest,
+	opts ...option.RequestOption,
+) (*v2.ExperimentalSessionSideCreateResponse, error) {
+	response, err := c.WithRawResponse.ExperimentalSessionSideCreate(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Return the main session and current selection of a /btw thread, or null for an ordinary session or fork. Experimental: may change without compatibility guarantees.
+func (c *Client) ExperimentalSessionSideMetadata(
+	ctx context.Context,
+	request *v2.ExperimentalSessionSideMetadataRequest,
+	opts ...option.RequestOption,
+) (*v2.ExperimentalSessionSideMetadataResponse, error) {
+	response, err := c.WithRawResponse.ExperimentalSessionSideMetadata(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Change the agent the session uses from its next model call on.
 func (c *Client) Switchagent(
 	ctx context.Context,

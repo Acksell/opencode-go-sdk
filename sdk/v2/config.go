@@ -2707,32 +2707,28 @@ var (
 	configInfoEncodedExperimentalFieldConsoleWatches       = big.NewInt(1 << 8)
 	configInfoEncodedExperimentalFieldModelPromotions      = big.NewInt(1 << 9)
 	configInfoEncodedExperimentalFieldModelSpeeds          = big.NewInt(1 << 10)
-	configInfoEncodedExperimentalFieldFullCodemode         = big.NewInt(1 << 11)
-	configInfoEncodedExperimentalFieldSubagentJoin         = big.NewInt(1 << 12)
+	configInfoEncodedExperimentalFieldToolUpdates          = big.NewInt(1 << 11)
+	configInfoEncodedExperimentalFieldFullCodemode         = big.NewInt(1 << 12)
 	configInfoEncodedExperimentalFieldCodemodeRepl         = big.NewInt(1 << 13)
-	configInfoEncodedExperimentalFieldCodemodeShellTimeout = big.NewInt(1 << 14)
-	configInfoEncodedExperimentalFieldCodemodeAgents       = big.NewInt(1 << 15)
-	configInfoEncodedExperimentalFieldMachines             = big.NewInt(1 << 16)
-	configInfoEncodedExperimentalFieldHomeMemory           = big.NewInt(1 << 17)
-	configInfoEncodedExperimentalFieldProjectOverlay       = big.NewInt(1 << 18)
-	configInfoEncodedExperimentalFieldOpencodeAPI          = big.NewInt(1 << 19)
-	configInfoEncodedExperimentalFieldCompactionJobs       = big.NewInt(1 << 20)
-	configInfoEncodedExperimentalFieldSqliteFts            = big.NewInt(1 << 21)
-	configInfoEncodedExperimentalFieldLitellmGateways      = big.NewInt(1 << 22)
-	configInfoEncodedExperimentalFieldPortkey              = big.NewInt(1 << 23)
-	configInfoEncodedExperimentalFieldBifrost              = big.NewInt(1 << 24)
-	configInfoEncodedExperimentalFieldBrowserStreamTunnel  = big.NewInt(1 << 25)
-	configInfoEncodedExperimentalFieldRichMedia            = big.NewInt(1 << 26)
-	configInfoEncodedExperimentalFieldMcpApps              = big.NewInt(1 << 27)
-	configInfoEncodedExperimentalFieldNoProject            = big.NewInt(1 << 28)
-	configInfoEncodedExperimentalFieldSidebarMultiSelect   = big.NewInt(1 << 29)
-	configInfoEncodedExperimentalFieldVideoGenerate        = big.NewInt(1 << 30)
-	configInfoEncodedExperimentalFieldPartRows             = big.NewInt(1 << 31)
-	configInfoEncodedExperimentalFieldImageGenerate        = big.NewInt(1 << 32)
-	configInfoEncodedExperimentalFieldSubagentDepth        = big.NewInt(1 << 33)
-	configInfoEncodedExperimentalFieldLocationIdleTimeout  = big.NewInt(1 << 34)
-	configInfoEncodedExperimentalFieldMachineRelays        = big.NewInt(1 << 35)
-	configInfoEncodedExperimentalFieldPolicies             = big.NewInt(1 << 36)
+	configInfoEncodedExperimentalFieldCodemodeAgents       = big.NewInt(1 << 14)
+	configInfoEncodedExperimentalFieldMachines             = big.NewInt(1 << 15)
+	configInfoEncodedExperimentalFieldHomeMemory           = big.NewInt(1 << 16)
+	configInfoEncodedExperimentalFieldProjectOverlay       = big.NewInt(1 << 17)
+	configInfoEncodedExperimentalFieldSqliteFts            = big.NewInt(1 << 18)
+	configInfoEncodedExperimentalFieldPortkey              = big.NewInt(1 << 19)
+	configInfoEncodedExperimentalFieldBifrost              = big.NewInt(1 << 20)
+	configInfoEncodedExperimentalFieldBrowserStreamTunnel  = big.NewInt(1 << 21)
+	configInfoEncodedExperimentalFieldRichMedia            = big.NewInt(1 << 22)
+	configInfoEncodedExperimentalFieldMcpApps              = big.NewInt(1 << 23)
+	configInfoEncodedExperimentalFieldSidebarMultiSelect   = big.NewInt(1 << 24)
+	configInfoEncodedExperimentalFieldSideThreads          = big.NewInt(1 << 25)
+	configInfoEncodedExperimentalFieldVideoGenerate        = big.NewInt(1 << 26)
+	configInfoEncodedExperimentalFieldPartRows             = big.NewInt(1 << 27)
+	configInfoEncodedExperimentalFieldImageGenerate        = big.NewInt(1 << 28)
+	configInfoEncodedExperimentalFieldSubagentDepth        = big.NewInt(1 << 29)
+	configInfoEncodedExperimentalFieldLocationIdleTimeout  = big.NewInt(1 << 30)
+	configInfoEncodedExperimentalFieldMachineRelays        = big.NewInt(1 << 31)
+	configInfoEncodedExperimentalFieldPolicies             = big.NewInt(1 << 32)
 )
 
 type ConfigInfoEncodedExperimental struct {
@@ -2747,25 +2743,21 @@ type ConfigInfoEncodedExperimental struct {
 	ConsoleWatches       *bool                                             `json:"console_watches,omitempty" url:"console_watches,omitempty"`
 	ModelPromotions      *bool                                             `json:"model_promotions,omitempty" url:"model_promotions,omitempty"`
 	ModelSpeeds          *bool                                             `json:"model_speeds,omitempty" url:"model_speeds,omitempty"`
+	ToolUpdates          *bool                                             `json:"tool_updates,omitempty" url:"tool_updates,omitempty"`
 	FullCodemode         *bool                                             `json:"full_codemode,omitempty" url:"full_codemode,omitempty"`
-	SubagentJoin         *bool                                             `json:"subagent_join,omitempty" url:"subagent_join,omitempty"`
 	CodemodeRepl         *bool                                             `json:"codemode_repl,omitempty" url:"codemode_repl,omitempty"`
-	CodemodeShellTimeout *bool                                             `json:"codemode_shell_timeout,omitempty" url:"codemode_shell_timeout,omitempty"`
 	CodemodeAgents       *bool                                             `json:"codemode_agents,omitempty" url:"codemode_agents,omitempty"`
 	Machines             *bool                                             `json:"machines,omitempty" url:"machines,omitempty"`
 	HomeMemory           *bool                                             `json:"home_memory,omitempty" url:"home_memory,omitempty"`
 	ProjectOverlay       *bool                                             `json:"project_overlay,omitempty" url:"project_overlay,omitempty"`
-	OpencodeAPI          *bool                                             `json:"opencode_api,omitempty" url:"opencode_api,omitempty"`
-	CompactionJobs       *bool                                             `json:"compaction_jobs,omitempty" url:"compaction_jobs,omitempty"`
 	SqliteFts            *bool                                             `json:"sqlite_fts,omitempty" url:"sqlite_fts,omitempty"`
-	LitellmGateways      *bool                                             `json:"litellm_gateways,omitempty" url:"litellm_gateways,omitempty"`
 	Portkey              *bool                                             `json:"portkey,omitempty" url:"portkey,omitempty"`
 	Bifrost              *bool                                             `json:"bifrost,omitempty" url:"bifrost,omitempty"`
 	BrowserStreamTunnel  *bool                                             `json:"browser_stream_tunnel,omitempty" url:"browser_stream_tunnel,omitempty"`
 	RichMedia            *bool                                             `json:"rich_media,omitempty" url:"rich_media,omitempty"`
 	McpApps              *bool                                             `json:"mcp_apps,omitempty" url:"mcp_apps,omitempty"`
-	NoProject            *bool                                             `json:"no_project,omitempty" url:"no_project,omitempty"`
 	SidebarMultiSelect   *bool                                             `json:"sidebar_multi_select,omitempty" url:"sidebar_multi_select,omitempty"`
+	SideThreads          *bool                                             `json:"side_threads,omitempty" url:"side_threads,omitempty"`
 	VideoGenerate        *ConfigInfoEncodedExperimentalVideoGenerate       `json:"video_generate,omitempty" url:"video_generate,omitempty"`
 	PartRows             *bool                                             `json:"part_rows,omitempty" url:"part_rows,omitempty"`
 	ImageGenerate        *ConfigInfoEncodedExperimentalImageGenerate       `json:"image_generate,omitempty" url:"image_generate,omitempty"`
@@ -2858,6 +2850,13 @@ func (c *ConfigInfoEncodedExperimental) GetModelSpeeds() *bool {
 	return c.ModelSpeeds
 }
 
+func (c *ConfigInfoEncodedExperimental) GetToolUpdates() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ToolUpdates
+}
+
 func (c *ConfigInfoEncodedExperimental) GetFullCodemode() *bool {
 	if c == nil {
 		return nil
@@ -2865,25 +2864,11 @@ func (c *ConfigInfoEncodedExperimental) GetFullCodemode() *bool {
 	return c.FullCodemode
 }
 
-func (c *ConfigInfoEncodedExperimental) GetSubagentJoin() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.SubagentJoin
-}
-
 func (c *ConfigInfoEncodedExperimental) GetCodemodeRepl() *bool {
 	if c == nil {
 		return nil
 	}
 	return c.CodemodeRepl
-}
-
-func (c *ConfigInfoEncodedExperimental) GetCodemodeShellTimeout() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.CodemodeShellTimeout
 }
 
 func (c *ConfigInfoEncodedExperimental) GetCodemodeAgents() *bool {
@@ -2914,32 +2899,11 @@ func (c *ConfigInfoEncodedExperimental) GetProjectOverlay() *bool {
 	return c.ProjectOverlay
 }
 
-func (c *ConfigInfoEncodedExperimental) GetOpencodeAPI() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.OpencodeAPI
-}
-
-func (c *ConfigInfoEncodedExperimental) GetCompactionJobs() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.CompactionJobs
-}
-
 func (c *ConfigInfoEncodedExperimental) GetSqliteFts() *bool {
 	if c == nil {
 		return nil
 	}
 	return c.SqliteFts
-}
-
-func (c *ConfigInfoEncodedExperimental) GetLitellmGateways() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.LitellmGateways
 }
 
 func (c *ConfigInfoEncodedExperimental) GetPortkey() *bool {
@@ -2977,18 +2941,18 @@ func (c *ConfigInfoEncodedExperimental) GetMcpApps() *bool {
 	return c.McpApps
 }
 
-func (c *ConfigInfoEncodedExperimental) GetNoProject() *bool {
-	if c == nil {
-		return nil
-	}
-	return c.NoProject
-}
-
 func (c *ConfigInfoEncodedExperimental) GetSidebarMultiSelect() *bool {
 	if c == nil {
 		return nil
 	}
 	return c.SidebarMultiSelect
+}
+
+func (c *ConfigInfoEncodedExperimental) GetSideThreads() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.SideThreads
 }
 
 func (c *ConfigInfoEncodedExperimental) GetVideoGenerate() *ConfigInfoEncodedExperimentalVideoGenerate {
@@ -3131,6 +3095,13 @@ func (c *ConfigInfoEncodedExperimental) SetModelSpeeds(modelSpeeds *bool) {
 	c.require(configInfoEncodedExperimentalFieldModelSpeeds)
 }
 
+// SetToolUpdates sets the ToolUpdates field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetToolUpdates(toolUpdates *bool) {
+	c.ToolUpdates = toolUpdates
+	c.require(configInfoEncodedExperimentalFieldToolUpdates)
+}
+
 // SetFullCodemode sets the FullCodemode field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigInfoEncodedExperimental) SetFullCodemode(fullCodemode *bool) {
@@ -3138,25 +3109,11 @@ func (c *ConfigInfoEncodedExperimental) SetFullCodemode(fullCodemode *bool) {
 	c.require(configInfoEncodedExperimentalFieldFullCodemode)
 }
 
-// SetSubagentJoin sets the SubagentJoin field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetSubagentJoin(subagentJoin *bool) {
-	c.SubagentJoin = subagentJoin
-	c.require(configInfoEncodedExperimentalFieldSubagentJoin)
-}
-
 // SetCodemodeRepl sets the CodemodeRepl field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigInfoEncodedExperimental) SetCodemodeRepl(codemodeRepl *bool) {
 	c.CodemodeRepl = codemodeRepl
 	c.require(configInfoEncodedExperimentalFieldCodemodeRepl)
-}
-
-// SetCodemodeShellTimeout sets the CodemodeShellTimeout field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetCodemodeShellTimeout(codemodeShellTimeout *bool) {
-	c.CodemodeShellTimeout = codemodeShellTimeout
-	c.require(configInfoEncodedExperimentalFieldCodemodeShellTimeout)
 }
 
 // SetCodemodeAgents sets the CodemodeAgents field and marks it as non-optional;
@@ -3187,32 +3144,11 @@ func (c *ConfigInfoEncodedExperimental) SetProjectOverlay(projectOverlay *bool) 
 	c.require(configInfoEncodedExperimentalFieldProjectOverlay)
 }
 
-// SetOpencodeAPI sets the OpencodeAPI field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetOpencodeAPI(opencodeAPI *bool) {
-	c.OpencodeAPI = opencodeAPI
-	c.require(configInfoEncodedExperimentalFieldOpencodeAPI)
-}
-
-// SetCompactionJobs sets the CompactionJobs field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetCompactionJobs(compactionJobs *bool) {
-	c.CompactionJobs = compactionJobs
-	c.require(configInfoEncodedExperimentalFieldCompactionJobs)
-}
-
 // SetSqliteFts sets the SqliteFts field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigInfoEncodedExperimental) SetSqliteFts(sqliteFts *bool) {
 	c.SqliteFts = sqliteFts
 	c.require(configInfoEncodedExperimentalFieldSqliteFts)
-}
-
-// SetLitellmGateways sets the LitellmGateways field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetLitellmGateways(litellmGateways *bool) {
-	c.LitellmGateways = litellmGateways
-	c.require(configInfoEncodedExperimentalFieldLitellmGateways)
 }
 
 // SetPortkey sets the Portkey field and marks it as non-optional;
@@ -3250,18 +3186,18 @@ func (c *ConfigInfoEncodedExperimental) SetMcpApps(mcpApps *bool) {
 	c.require(configInfoEncodedExperimentalFieldMcpApps)
 }
 
-// SetNoProject sets the NoProject field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigInfoEncodedExperimental) SetNoProject(noProject *bool) {
-	c.NoProject = noProject
-	c.require(configInfoEncodedExperimentalFieldNoProject)
-}
-
 // SetSidebarMultiSelect sets the SidebarMultiSelect field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *ConfigInfoEncodedExperimental) SetSidebarMultiSelect(sidebarMultiSelect *bool) {
 	c.SidebarMultiSelect = sidebarMultiSelect
 	c.require(configInfoEncodedExperimentalFieldSidebarMultiSelect)
+}
+
+// SetSideThreads sets the SideThreads field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigInfoEncodedExperimental) SetSideThreads(sideThreads *bool) {
+	c.SideThreads = sideThreads
+	c.require(configInfoEncodedExperimentalFieldSideThreads)
 }
 
 // SetVideoGenerate sets the VideoGenerate field and marks it as non-optional;

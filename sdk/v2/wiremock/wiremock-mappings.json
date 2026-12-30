@@ -427,6 +427,99 @@
       }
     },
     {
+      "id": "d0f732a0-1549-434b-a943-538acabbca1c",
+      "name": "List side threads - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/side",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": [\n    {\n      \"id\": \"id\",\n      \"parentID\": \"parentID\",\n      \"fork\": {\n        \"sessionID\": \"sessionID\",\n        \"boundary\": {\n          \"messageID\": \"messageID\",\n          \"type\": \"before\"\n        }\n      },\n      \"projectID\": \"projectID\",\n      \"agent\": \"agent\",\n      \"model\": {\n        \"id\": \"id\",\n        \"providerID\": \"providerID\"\n      },\n      \"cost\": 1.1,\n      \"tokens\": {\n        \"input\": 1.1,\n        \"output\": 1.1,\n        \"reasoning\": 1.1,\n        \"cache\": {\n          \"read\": 1.1,\n          \"write\": 1.1\n        }\n      },\n      \"outcome\": \"succeeded\",\n      \"time\": {\n        \"created\": 1.1,\n        \"updated\": 1.1\n      },\n      \"title\": \"title\",\n      \"subpath\": \"subpath\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"permissions\": [\n        {\n          \"action\": \"action\",\n          \"resource\": \"resource\",\n          \"effect\": \"allow\"\n        }\n      ],\n      \"revert\": {\n        \"messageID\": \"messageID\"\n      },\n      \"location\": {\n        \"directory\": \"directory\"\n      }\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d0f732a0-1549-434b-a943-538acabbca1c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "3fb63637-4879-44f8-ae9c-9258ab35d167",
+      "name": "Ask a side question - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/side",
+        "method": "POST",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"id\",\n    \"parentID\": \"parentID\",\n    \"fork\": {\n      \"sessionID\": \"sessionID\",\n      \"boundary\": {\n        \"messageID\": \"messageID\",\n        \"type\": \"before\"\n      }\n    },\n    \"projectID\": \"projectID\",\n    \"agent\": \"agent\",\n    \"model\": {\n      \"id\": \"id\",\n      \"providerID\": \"providerID\",\n      \"variant\": \"variant\"\n    },\n    \"cost\": 1.1,\n    \"tokens\": {\n      \"input\": 1.1,\n      \"output\": 1.1,\n      \"reasoning\": 1.1,\n      \"cache\": {\n        \"read\": 1.1,\n        \"write\": 1.1\n      }\n    },\n    \"outcome\": \"succeeded\",\n    \"time\": {\n      \"created\": 1.1,\n      \"updated\": 1.1,\n      \"busy\": 1.1,\n      \"idle\": 1.1,\n      \"viewed\": 1.1,\n      \"archived\": 1.1\n    },\n    \"title\": \"title\",\n    \"subpath\": \"subpath\",\n    \"metadata\": {\n      \"key\": \"value\"\n    },\n    \"permissions\": [\n      {\n        \"action\": \"action\",\n        \"resource\": \"resource\",\n        \"effect\": \"allow\"\n      }\n    ],\n    \"revert\": {\n      \"messageID\": \"messageID\",\n      \"partID\": \"partID\",\n      \"snapshot\": \"snapshot\",\n      \"files\": [\n        {\n          \"file\": \"file\",\n          \"patch\": \"patch\",\n          \"additions\": 1,\n          \"deletions\": 1,\n          \"status\": \"added\"\n        }\n      ]\n    },\n    \"location\": {\n      \"directory\": \"directory\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "3fb63637-4879-44f8-ae9c-9258ab35d167",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "3d2f2418-0c74-41dc-afe4-adcd1d32028e",
+      "name": "Get side thread metadata - default",
+      "request": {
+        "urlPathTemplate": "/api/experimental/session/{sessionID}/side/metadata",
+        "method": "GET",
+        "pathParameters": {
+          "sessionID": {
+            "equalTo": "sessionID"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"mainSessionID\": \"mainSessionID\",\n    \"agent\": \"agent\",\n    \"model\": {\n      \"id\": \"id\",\n      \"providerID\": \"providerID\",\n      \"variant\": \"variant\"\n    }\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "3d2f2418-0c74-41dc-afe4-adcd1d32028e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "33c7c726-f6c9-4423-9591-df78e42731d6",
       "name": "Switch session agent - default",
       "request": {
@@ -1633,7 +1726,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"modelID\": \"modelID\",\n    \"providerID\": \"providerID\",\n    \"canonical\": \"canonical\",\n    \"type\": \"chat\",\n    \"family\": \"family\",\n    \"name\": \"name\",\n    \"compatibility\": {\n      \"reasoningField\": \"reasoning\",\n      \"requireReasoning\": true,\n      \"maxTokensField\": \"max_completion_tokens\",\n      \"requireFinishReason\": true,\n      \"requireAssistantAfterTool\": true,\n      \"supportsPromptCacheKey\": true,\n      \"streamUsage\": true,\n      \"cacheFormat\": \"anthropic\",\n      \"requireSignature\": true,\n      \"supportsThinkingBlockBinding\": true,\n      \"supportsEffortUpdates\": true,\n      \"supportsSystemUpdates\": true,\n      \"mediaInput\": \"assets\"\n    },\n    \"package\": \"package\",\n    \"realtime\": {\n      \"protocol\": \"protocol\",\n      \"transports\": [\n        \"webrtc\"\n      ],\n      \"auth\": \"ephemeral\"\n    },\n    \"settings\": {\n      \"compaction\": {\n        \"type\": \"summary\"\n      },\n      \"encoding\": \"zstd\"\n    },\n    \"headers\": {\n      \"key\": \"value\"\n    },\n    \"body\": {\n      \"key\": \"value\"\n    },\n    \"capabilities\": {\n      \"tools\": true,\n      \"freeform\": [\n        \"text\"\n      ],\n      \"input\": [\n        \"input\"\n      ],\n      \"output\": [\n        \"output\"\n      ],\n      \"temperature\": true\n    },\n    \"variants\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"experimental\": {\n      \"speed\": {\n        \"base\": \"base\",\n        \"id\": \"id\",\n        \"faster\": true\n      },\n      \"promotion\": {\n        \"factor\": 1.1,\n        \"until\": \"until\"\n      },\n      \"defaultVariant\": \"defaultVariant\"\n    },\n    \"time\": {\n      \"released\": 1.1\n    },\n    \"cost\": [\n      {\n        \"input\": 1.1,\n        \"output\": 1.1,\n        \"cache\": {\n          \"read\": 1.1,\n          \"write\": 1.1\n        }\n      }\n    ],\n    \"status\": \"alpha\",\n    \"enabled\": true,\n    \"limit\": {\n      \"context\": 1,\n      \"input\": 1,\n      \"output\": 1\n    }\n  }\n}",
+        "body": "{\n  \"location\": {\n    \"directory\": \"directory\"\n  },\n  \"data\": {\n    \"id\": \"id\",\n    \"modelID\": \"modelID\",\n    \"providerID\": \"providerID\",\n    \"canonical\": \"canonical\",\n    \"type\": \"chat\",\n    \"family\": \"family\",\n    \"name\": \"name\",\n    \"compatibility\": {\n      \"reasoningField\": \"reasoning\",\n      \"requireReasoning\": true,\n      \"maxTokensField\": \"max_completion_tokens\",\n      \"requireFinishReason\": true,\n      \"requireAssistantAfterTool\": true,\n      \"supportsPromptCacheKey\": true,\n      \"streamUsage\": true,\n      \"cacheFormat\": \"anthropic\",\n      \"requireSignature\": true,\n      \"supportsThinkingBlockBinding\": true,\n      \"supportsEffortUpdates\": true,\n      \"supportsSystemUpdates\": true,\n      \"supportsToolUpdates\": [\n        \"add\"\n      ],\n      \"mediaInput\": \"assets\"\n    },\n    \"package\": \"package\",\n    \"realtime\": {\n      \"protocol\": \"protocol\",\n      \"transports\": [\n        \"webrtc\"\n      ],\n      \"auth\": \"ephemeral\"\n    },\n    \"settings\": {\n      \"compaction\": {\n        \"type\": \"summary\"\n      },\n      \"encoding\": \"zstd\"\n    },\n    \"headers\": {\n      \"key\": \"value\"\n    },\n    \"body\": {\n      \"key\": \"value\"\n    },\n    \"capabilities\": {\n      \"tools\": true,\n      \"freeform\": [\n        \"text\"\n      ],\n      \"input\": [\n        \"input\"\n      ],\n      \"output\": [\n        \"output\"\n      ],\n      \"temperature\": true\n    },\n    \"variants\": [\n      {\n        \"id\": \"id\"\n      }\n    ],\n    \"experimental\": {\n      \"speed\": {\n        \"base\": \"base\",\n        \"id\": \"id\",\n        \"faster\": true\n      },\n      \"promotion\": {\n        \"factor\": 1.1,\n        \"until\": \"until\"\n      },\n      \"defaultVariant\": \"defaultVariant\"\n    },\n    \"time\": {\n      \"released\": 1.1\n    },\n    \"cost\": [\n      {\n        \"input\": 1.1,\n        \"output\": 1.1,\n        \"cache\": {\n          \"read\": 1.1,\n          \"write\": 1.1\n        }\n      }\n    ],\n    \"status\": \"alpha\",\n    \"enabled\": true,\n    \"limit\": {\n      \"context\": 1,\n      \"input\": 1,\n      \"output\": 1\n    }\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3383,6 +3476,6 @@
     }
   ],
   "meta": {
-    "total": 113
+    "total": 116
   }
 }

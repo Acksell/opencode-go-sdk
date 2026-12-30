@@ -1505,6 +1505,279 @@
         }
       }
     },
+    "/api/experimental/session/{sessionID}/side": {
+      "post": {
+        "tags": [
+          "session"
+        ],
+        "operationId": "experimental.session.side.create",
+        "parameters": [
+          {
+            "name": "sessionID",
+            "in": "path",
+            "schema": {
+              "$ref": "#/components/schemas/Session.ID"
+            },
+            "required": true
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Session.Info"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "SessionNotFoundError | LocationNotFoundError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "description": "Fork the session's current context into a /btw side thread, titled and prompted with the question. The thread blocks edit tools (shell follows the session's rules), can hand work to the session, and is listed only with its session's side threads. Returns once the question is queued. Experimental: may change without compatibility guarantees.",
+        "summary": "Ask a side question",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "question"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      },
+      "get": {
+        "tags": [
+          "session"
+        ],
+        "operationId": "experimental.session.side.list",
+        "parameters": [
+          {
+            "name": "sessionID",
+            "in": "path",
+            "schema": {
+              "$ref": "#/components/schemas/Session.ID"
+            },
+            "required": true
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Session.Info"
+                      }
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "SessionNotFoundError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "description": "List the session's /btw side threads, newest first. Experimental: may change without compatibility guarantees.",
+        "summary": "List side threads"
+      }
+    },
+    "/api/experimental/session/{sessionID}/side/metadata": {
+      "get": {
+        "tags": [
+          "session"
+        ],
+        "operationId": "experimental.session.side.metadata",
+        "parameters": [
+          {
+            "name": "sessionID",
+            "in": "path",
+            "schema": {
+              "$ref": "#/components/schemas/Session.ID"
+            },
+            "required": true
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "mainSessionID": {
+                              "$ref": "#/components/schemas/Session.ID"
+                            },
+                            "agent": {
+                              "anyOf": [
+                                {
+                                  "$ref": "#/components/schemas/Agent.ID"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "model": {
+                              "anyOf": [
+                                {
+                                  "$ref": "#/components/schemas/Model.Ref"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          },
+                          "required": [
+                            "mainSessionID"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "SessionNotFoundError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return the main session and current selection of a /btw thread, or null for an ordinary session or fork. Experimental: may change without compatibility guarantees.",
+        "summary": "Get side thread metadata"
+      }
+    },
     "/api/session/{sessionID}/agent": {
       "post": {
         "tags": [
@@ -12016,16 +12289,13 @@
               "model_speeds": {
                 "type": "boolean"
               },
+              "tool_updates": {
+                "type": "boolean"
+              },
               "full_codemode": {
                 "type": "boolean"
               },
-              "subagent_join": {
-                "type": "boolean"
-              },
               "codemode_repl": {
-                "type": "boolean"
-              },
-              "codemode_shell_timeout": {
                 "type": "boolean"
               },
               "codemode_agents": {
@@ -12040,16 +12310,7 @@
               "project_overlay": {
                 "type": "boolean"
               },
-              "opencode_api": {
-                "type": "boolean"
-              },
-              "compaction_jobs": {
-                "type": "boolean"
-              },
               "sqlite_fts": {
-                "type": "boolean"
-              },
-              "litellm_gateways": {
                 "type": "boolean"
               },
               "portkey": {
@@ -12067,10 +12328,10 @@
               "mcp_apps": {
                 "type": "boolean"
               },
-              "no_project": {
+              "sidebar_multi_select": {
                 "type": "boolean"
               },
-              "sidebar_multi_select": {
+              "side_threads": {
                 "type": "boolean"
               },
               "video_generate": {
@@ -15967,6 +16228,12 @@
           "supportsSystemUpdates": {
             "type": "boolean"
           },
+          "supportsToolUpdates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Model.ToolUpdate"
+            }
+          },
           "mediaInput": {
             "$ref": "#/components/schemas/Model.MediaInput"
           }
@@ -16304,6 +16571,14 @@
           "faster"
         ],
         "additionalProperties": false
+      },
+      "Model.ToolUpdate": {
+        "type": "string",
+        "enum": [
+          "add",
+          "remove",
+          "replace"
+        ]
       },
       "Model.Type": {
         "anyOf": [

@@ -6524,6 +6524,14 @@ func TestSettersModelCompatibility(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSupportsToolUpdates", func(t *testing.T) {
+		obj := &ModelCompatibility{}
+		var fernTestValueSupportsToolUpdates []ModelToolUpdate
+		obj.SetSupportsToolUpdates(fernTestValueSupportsToolUpdates)
+		assert.Equal(t, fernTestValueSupportsToolUpdates, obj.SupportsToolUpdates)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetMediaInput", func(t *testing.T) {
 		obj := &ModelCompatibility{}
 		var fernTestValueMediaInput *ModelMediaInput
@@ -6931,6 +6939,39 @@ func TestGettersModelCompatibility(t *testing.T) {
 		_ = obj.GetSupportsSystemUpdates() // Should return zero value
 	})
 
+	t.Run("GetSupportsToolUpdates", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ModelCompatibility{}
+		var expected []ModelToolUpdate
+		obj.SupportsToolUpdates = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSupportsToolUpdates(), "getter should return the property value")
+	})
+
+	t.Run("GetSupportsToolUpdates_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ModelCompatibility{}
+		obj.SupportsToolUpdates = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSupportsToolUpdates(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSupportsToolUpdates_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ModelCompatibility
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSupportsToolUpdates() // Should return zero value
+	})
+
 	t.Run("GetMediaInput", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -7316,6 +7357,37 @@ func TestSettersMarkExplicitModelCompatibility(t *testing.T) {
 
 		// Act
 		obj.SetSupportsSystemUpdates(fernTestValueSupportsSystemUpdates)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSupportsToolUpdates_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ModelCompatibility{}
+		var fernTestValueSupportsToolUpdates []ModelToolUpdate
+
+		// Act
+		obj.SetSupportsToolUpdates(fernTestValueSupportsToolUpdates)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -70565,6 +70637,42 @@ func TestEnumModelReasoningFieldZero(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewModelReasoningFieldZeroFromString("reasoning")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumModelToolUpdate(t *testing.T) {
+	t.Run("NewFromString_add", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewModelToolUpdateFromString("add")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ModelToolUpdate("add"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_remove", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewModelToolUpdateFromString("remove")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ModelToolUpdate("remove"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_replace", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewModelToolUpdateFromString("replace")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ModelToolUpdate("replace"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewModelToolUpdateFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewModelToolUpdateFromString("add")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
